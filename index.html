@@ -15,7 +15,7 @@
 <link rel="preload" href="fonts/Unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/avif" imagesrcset="images/hero-m-800.avif 800w, images/hero-m-1200.avif 1200w" imagesizes="100vw" media="(max-width: 700px)">
 <link rel="preload" as="image" type="image/avif" imagesrcset="images/hero-960.avif 960w, images/hero-1600.avif 1600w, images/hero-2400.avif 2400w, images/hero-3200.avif 3200w" imagesizes="100vw" media="(min-width: 701px)">
-<link rel="stylesheet" href="styles.css?v=202611280813">
+<link rel="stylesheet" href="styles.css?v=202611301005">
 </head>
 <body>
 <header class="topbar" id="topbar">
@@ -35,10 +35,11 @@
       <source media="(max-width: 700px)" type="image/webp" srcset="images/hero-m-800.webp 800w, images/hero-m-1200.webp 1200w" sizes="100vw">
       <source type="image/avif" srcset="images/hero-960.avif 960w, images/hero-1600.avif 1600w, images/hero-2400.avif 2400w, images/hero-3200.avif 3200w" sizes="100vw">
       <source type="image/webp" srcset="images/hero-960.webp 960w, images/hero-1600.webp 1600w, images/hero-2400.webp 2400w, images/hero-3200.webp 3200w" sizes="100vw">
-      <img src="images/hero-1600.jpg" alt="Бирюзовая лагуна и белый пляж острова Хон Ной в бухте Нячанга" width="1600" height="1067" fetchpriority="high" decoding="async">
+      <img src="images/hero-1600.jpg" alt="Остров Хон Там в бухте Нячанга: белая коса пляжа и бирюзовая вода" width="1600" height="1067" fetchpriority="high" decoding="async">
     </picture>
     <div class="hero-shimmer" aria-hidden="true"></div>
   </div>
+  <div class="hero-scrim" aria-hidden="true"></div>
   <div class="hero-glow" aria-hidden="true"></div>
   <canvas class="hero-bokeh" id="heroBokeh" aria-hidden="true"></canvas>
   <div class="hero-in">
@@ -58,7 +59,7 @@
       <li><b>Под вас</b>море, горы, чилл или тусовки</li>
     </ul>
   </div>
-  <p class="hero-credit">Остров Хон Ной, бухта Нячанга · фото: Minh Duc Ly (public domain)</p>
+  <p class="hero-credit">Остров Хон Там, бухта Нячанга · фото: <a href="https://commons.wikimedia.org/wiki/File:Khu_ngh%E1%BB%89_d%C6%B0%E1%BB%A1ng_tr%C3%AAn_%C4%91%E1%BA%A3o_H%C3%B2n_T%E1%BA%B1m.jpg" target="_blank" rel="noopener">Phanmin / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" target="_blank" rel="noopener">CC BY-SA 4.0</a>, цветокоррекция и кадрирование — наши</p>
 </section>
 
 <!-- ============ ЧТО РЕШАЕМ ============ -->
@@ -365,7 +366,7 @@
     </nav>
   </div>
   <p class="credits small">Мы не являемся туроператором или турагентом, не продаём туристский продукт и не оказываем услуги лицензированного гида. Цены на сайте — ориентиры «от», не публичная оферта. <span data-operator></span><br>
-  Фото: Wikimedia Commons — Minh Duc Ly (public domain, обработка), Kevin King (CC BY 2.0), Tuong Lam Photos (CC BY-SA 4.0), Shyamal (CC BY-SA 4.0), Diego Delso (CC BY-SA 3.0), Philip Nalangan (CC BY 4.0), Reinhard Onasch (CC BY-SA 3.0).</p>
+  Фото: Wikimedia Commons — Phanmin (CC BY-SA 4.0; главный фон — остров Хон Там, обработка), Kevin King (CC BY 2.0), Tuong Lam Photos (CC BY-SA 4.0), Shyamal (CC BY-SA 4.0), Diego Delso (CC BY-SA 3.0), Philip Nalangan (CC BY 4.0), Reinhard Onasch (CC BY-SA 3.0).</p>
 </footer>
 
 <div class="mbar" id="mbar">
@@ -374,8 +375,8 @@
   <a class="btn primary grow" href="#plan">✨ Собрать поездку</a>
 </div>
 
-<script src="config.js?v=202611280813"></script>
-<script src="programs.js?v=202611280813"></script>
-<script src="app.js?v=202611280813"></script>
+<script src="config.js?v=202611301005"></script>
+<script src="programs.js?v=202611301005"></script>
+<script src="app.js?v=202611301005"></script>
 </body>
 </html>

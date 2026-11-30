@@ -468,3 +468,14 @@ input[type=range]{flex:1;accent-color:var(--coral);height:30px}
   .mapx{grid-template-columns:1.25fr 1fr;align-items:start}
   .mapx-shots{position:relative}
 }
+
+/* ===== v7: читаемость текста на светлом фото (пляж/песок) ===== */
+.hero-scrim{position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(3,28,44,.45) 0%,rgba(3,28,44,.3) 38%,rgba(3,28,44,.08) 62%,rgba(3,28,44,0) 80%)}
+@media (min-width:720px){
+  .hero-scrim{background:
+    radial-gradient(60% 70% at 20% 42%,rgba(3,28,44,.42) 0%,rgba(3,28,44,.2) 50%,rgba(3,28,44,0) 78%),
+    linear-gradient(180deg,rgba(3,28,44,.12) 0%,rgba(3,28,44,0) 25%)}
+}
+.hero .lead{text-shadow:0 2px 14px rgba(3,28,44,.55)}
+.hero-credit a{color:inherit;text-decoration:underline;text-decoration-thickness:1px}
