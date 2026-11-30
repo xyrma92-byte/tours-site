@@ -30,22 +30,26 @@ function fillStatic() {
   const P = CFG.prices || {};
   $$('[data-price]').forEach(e => { const v = get(P, e.dataset.price); if (v != null) e.textContent = money(v); });
   $$('[data-unit]').forEach(e => { const p = P[e.dataset.unit]; if (p) e.textContent = p.unit; });
-  $$('[data-pricecell]').forEach(e => { const p = P[e.dataset.pricecell]; if (p) e.textContent = 'от ' + money(p.from) + (p.unit === 'за день' ? '/день' : ''); });
+  $$('[data-pricecell]').forEach(e => { const p = P[e.dataset.pricecell]; if (p) e.textContent = p.unit === 'за день' ? money(p.from) + '/день' : (p.from === p.to ? '' : 'от ') + money(p.from); });
+  $$('[data-vipcell]').forEach(e => { if (CFG.vip) e.textContent = 'от ' + money(CFG.vip.from || 0); });
   $$('[data-guidepp]').forEach(e => e.textContent = get(CFG, 'payment.guidePrepayPercent') ?? 100);
   $$('[data-tourpp]').forEach(e => e.textContent = get(CFG, 'payment.tourPrepayPercent') ?? 30);
-  $$('[data-group-note]').forEach(e => e.textContent = `Сопровождение — за группу до ${CFG.groupIncluded || 4} человек, каждый следующий +${money(CFG.extraPersonPerDay || 0)} в день.`);
+  $$('[data-group-note]').forEach(e => e.textContent = `Сопровождение — за группу до ${CFG.groupIncluded || 4} человек, каждый следующий +${money(CFG.extraPersonPerDay || 0)} в день. Транспорт, такси и входные билеты — отдельно.`);
   const al = $('#addonsList');
   $$('[data-cfg-text]').forEach(e => { const v = CFG[e.dataset.cfgText]; if (v) e.textContent = v; });
   const vp = $('#vipPack');
   if (vp) { if (!CFG.vip) vp.remove(); else { const v = CFG.vip; vp.innerHTML = `<span class="ribbon">VIP</span>
     <div class="vip-head"><div class="pack-top"><span class="pack-ico">👑</span><h3>${esc(v.title)}</h3><p class="pack-sub">${esc(v.sub || '')}</p></div>
-    <p class="price vip-price"><b>${esc(v.priceLabel)}</b></p></div>
+    <p class="price vip-price"><small>от</small> <b>${money(v.from || 0)}</b> <small>за организацию</small><span class="vip-pn">${esc(v.priceNote || '')}</span></p></div>
     <ul class="ticks vip-ticks">${(v.items || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     <div class="vip-foot"><p class="pack-note">${esc(v.note || '')}</p><a class="btn primary" href="#plan" data-pick="vip">Обсудить VIP</a></div>`; } }
   if (al) al.innerHTML = (CFG.addons || []).map(a => `<div class="addon"><span class="ti">${ADDON_ICON[a.id] || '➕'}</span><div><b>${esc(a.title)}</b><small>${esc(a.note || '')}</small></div><div class="ap">${addonPrice(a)}<small>${esc(a.unit || '')}</small></div></div>`).join('');
 }
 const ADDON_ICON = { visa: '🛂', housing: '🏠', car: '🚗', bike: '🛵', transfer: '✈️', cash: '📶', flights: '🎫' };
-const addonPrice = a => a.price ? 'от ' + money(a.price) : (a.priceText || 'бесплатно');
+const addonPrice = a => a.price ? money(a.price) : (a.priceText || 'бесплатно');
+const addonCost = a => a.extraPerPerson ? a.price + Math.max(0, people() - (a.baseFor || 2)) * a.extraPerPerson : a.perPerson ? a.price * people() : a.price;
+const isGuideOnly = () => S.pack === 'guide' || S.pack === 'express';
+const vipFrom = () => 'от ' + money((CFG.vip || {}).from || 0);
 const VIP = CFG.vip || null;
 const isVip = () => S.pack === 'vip';
 
@@ -86,6 +90,7 @@ const HELP = [
   { id: 'eat', label: '🍽️ Где поесть и купаться' }, { id: 'company', label: '🤝 Просто компания' }
 ];
 const PACKS = [
+  { id: 'express', icon: '⚡', label: 'Экспресс-гайд', sub: 'Поездка на 3–5 дней: маршрут по дням и ключевые места, поедете сами' },
   { id: 'guide', icon: '📘', label: 'Соберём тур — гайд', sub: 'Личный план со всеми адресами и маршрутами, поедете сами' },
   { id: 'partial', icon: '📍', label: 'Тур с нами — частично', sub: 'Встречаемся в нужных точках: помогаем и подсказываем на месте' },
   { id: 'full', icon: '🧭', label: 'Тур с нами — полностью', sub: 'Целые дни вместе, вся логистика на нас' }
@@ -96,14 +101,14 @@ const STARTER = CFG.starter || { tiers: [] };
 const STIER = Object.fromEntries((STARTER.tiers || []).map(t => [t.id, t]));
 (STARTER.tiers || []).forEach(t => PACKS.push({ id: t.id, icon: t.icon, label: `Освоиться: «${t.title}»`, sub: (t.id === 'start' ? 'виза, SIM, деньги, байк, встреча' : 'всё из «Старт» + банк, жильё, приложения, город, 14 дней чата') + ' — без гайда' }));
 const isStarter = () => !!STIER[S.pack];
-const starterRange = t => `≈ ${money(t.from)}–${money(t.to).replace(CUR, '')}`;
+const starterRange = t => t.from === t.to ? money(t.from) : `≈ ${money(t.from)}–${money(t.to).replace(CUR, '')}`;
 function starterChecklist() {
   const t = STIER[S.pack]; if (!t) return [];
   let items = t.items.slice();
   if (t.id === 'startplus') { items = STIER.start.items.concat(items.filter(x => !/^Всё из/.test(x))); if (!S.kids) items = items.filter(x => !/^Для семей/.test(x)); }
   return items;
 }
-function prepayPct() { const pay = CFG.payment || {}; return S.pack === 'guide' ? (pay.guidePrepayPercent ?? 100) : isStarter() ? (pay.starterPrepayPercent ?? 50) : (pay.tourPrepayPercent ?? 30); }
+function prepayPct() { const pay = CFG.payment || {}; return isGuideOnly() ? (pay.guidePrepayPercent ?? 100) : isStarter() ? (pay.starterPrepayPercent ?? 50) : (pay.tourPrepayPercent ?? 30); }
 const CITIZEN = [{ id: 'ru', label: 'Россия' }, { id: 'by', label: 'Беларусь' }, { id: 'kz', label: 'Казахстан' }, { id: 'other', label: 'Другое' }];
 const DREAMS = ['Хотим море без волн и тихий район для детей', 'Ищем квартиру на 2 месяца недалеко от моря', 'Мечтаем встретить рассвет у Ангкор-Вата', 'Хочу прокатиться на байке по горам', 'Первый раз в Азии, немного страшно'];
 const COUNTRIES = { vn: '🇻🇳 Вьетнам', th: '🇹🇭 Таиланд', id: '🇮🇩 Бали', kh: '🇰🇭 Камбоджа' };
@@ -298,11 +303,11 @@ const STEPS = [
     <div class="chips">${HELP.map(h => chip('help', h, S.help.includes(h.id))).join('')}</div>` },
   { title: 'Как поедем?', hint: 'Сами по нашему гайду, вместе с нами — или только помощь устроиться.', render: () => {
     const PR = CFG.prices || {};
-    return `<div class="opts">${PACKS.map(p => opt('pack', p, S.pack === p.id, STIER[p.id] ? starterRange(STIER[p.id]) : p.id === 'vip' ? 'цена индивидуально' : PR[p.id] ? 'от ' + money(PR[p.id].from) + (p.id === 'guide' ? '' : '/день') : '')).join('')}</div>
+    return `<div class="opts">${PACKS.map(p => opt('pack', p, S.pack === p.id, STIER[p.id] ? starterRange(STIER[p.id]) : p.id === 'vip' ? vipFrom() : p.id === 'express' ? money(PR.express.from) : PR[p.id] ? (p.id === 'guide' ? 'от ' + money(PR[p.id].from) : money(PR[p.id].from) + '/день') : '')).join('')}</div>
     ${isStarter() ? `<p class="muted small" style="margin:8px 0 0">💡 «${esc(STIER[S.pack].title)}» — ${esc(STARTER.priceLabel || 'ориентировочная цена')} ${starterRange(STIER[S.pack])} ${esc(STIER[S.pack].unit)}. Без гайда и программы по дням.</p>` : ''}<p class="err" data-err></p>
-    ${isVip() ? `<p class="muted small" style="margin:8px 0 0">👑 ${esc(VIP.priceLabel)}. Поможем с авиабилетами, отелями, трансферами и поиском экскурсий: всё оформляем на ваше имя, оплата — напрямую поставщикам. Состав и стоимость согласуем на созвоне.</p>` : ''}
-    <div class="q" id="daysQ" ${S.pack && S.pack !== 'guide' && !isStarter() && !isVip() ? '' : 'hidden'} style="margin-top:16px"><span class="ql">Сколько дней с нами?</span>${stepper('daysWithUs', 1, 30)}<p class="muted small" id="daysHint"></p></div>
-    <fieldset class="q" style="margin-top:12px"><legend>Дополнительно</legend><div class="chips">${(CFG.addons || []).map(a => chip('addons', { id: a.id, label: (ADDON_ICON[a.id] || '') + ' ' + a.title + ' · ' + (a.price ? money(a.price) : (a.priceText || 'бесплатно')) }, S.addons.includes(a.id))).join('')}</div></fieldset>`; },
+    ${isVip() ? `<p class="muted small" style="margin:8px 0 0">👑 ${esc(VIP.priceLabel)}; ${esc(VIP.priceNote || '')}. Поможем с авиабилетами, отелями, трансферами и поиском экскурсий: всё оформляем на ваше имя, оплата — напрямую поставщикам. Точную стоимость согласуем на созвоне.</p>` : ''}
+    <div class="q" id="daysQ" ${S.pack && !isGuideOnly() && !isStarter() && !isVip() ? '' : 'hidden'} style="margin-top:16px"><span class="ql">Сколько дней с нами?</span>${stepper('daysWithUs', 1, 30)}<p class="muted small" id="daysHint"></p></div>
+    <fieldset class="q" style="margin-top:12px"><legend>Дополнительно</legend><div class="chips">${(CFG.addons || []).map(a => chip('addons', { id: a.id, label: (ADDON_ICON[a.id] || '') + ' ' + a.title + ' · ' + addonPrice(a) }, S.addons.includes(a.id))).join('')}</div></fieldset>`; },
     valid: () => S.pack ? '' : 'Выберите формат поездки' },
   { title: 'Расскажите о поездке мечты', hint: 'Своими словами: что важно, чего боитесь, что точно хотите увидеть.', render: () => `
     <div class="dream-ideas">${DREAMS.map(d => `<button type="button" data-idea="${esc(d)}">+ ${esc(d)}</button>`).join('')}</div>
@@ -331,7 +336,7 @@ function stopsListAuto() { const keep = S.places; S.places = []; const r = stops
 function renderContact() {
   const pay = CFG.payment || {}, est = estimate();
   const pp = prepayPct();
-  const methods = (pay.methods || []).filter(m => !(m.id === 'cash' && S.pack === 'guide'));
+  const methods = (pay.methods || []).filter(m => !(m.id === 'cash' && isGuideOnly()));
   return `
   <label class="f"><span>Ваше имя</span><input type="text" data-k="name" value="${esc(S.name)}" autocomplete="name" placeholder="Анна"></label>
   <fieldset class="q"><legend>Где удобнее связаться</legend><div class="chips">${[{ id: 'telegram', label: '✈️ Telegram' }, { id: 'whatsapp', label: '💬 WhatsApp' }, { id: 'call', label: '📞 Звонок' }].map(m => chip('messenger', m, S.messenger === m.id)).join('')}</div></fieldset>
@@ -339,10 +344,10 @@ function renderContact() {
   <label class="f"><span>Email <span class="muted small">(необязательно)</span></span><input type="email" data-k="email" value="${esc(S.email)}" autocomplete="email" placeholder="you@mail.ru"></label></div>
   <div class="pay">
     <h4>💳 Оплата: сейчас платить не нужно</h4>
-    <p>Сначала мы свяжемся в течение ${CFG.responseHours || 24} ч, согласуем программу и точную цену. ${S.pack === 'guide' ? `Гайд оплачивается после согласования (${pp}%), готовый план пришлём в течение 2–4 дней.` : isStarter() ? `«${esc(STIER[S.pack].title)}»: ${pp}% после согласования, остаток — по прилёте.` : isVip() ? `${esc(VIP.title)}: стоимость организации и предоплату согласуем индивидуально; билеты, отели и экскурсии оформляем на ваше имя только после вашего подтверждения.` : `Для брони дат — предоплата ${pp}%, остаток на месте.`} Отели, аренда и билеты оплачиваются отдельно, напрямую. <b>${esc((CFG.payment || {}).payNote || 'Реквизиты для перевода пришлём в Telegram после подтверждения.')}</b></p>
+    <p>Сначала мы свяжемся в течение ${CFG.responseHours || 24} ч, согласуем программу и точную цену. ${isGuideOnly() ? `${S.pack === 'express' ? 'Экспресс-гайд' : 'Гайд'} оплачивается после согласования (${pp}%), готовый план пришлём в течение ${S.pack === 'express' ? '1–2' : '2–4'} дней.` : isStarter() ? `«${esc(STIER[S.pack].title)}»: ${pp}% после согласования, остаток — по прилёте.` : isVip() ? `${esc(VIP.title)}: организация ${vipFrom()}, точную сумму и предоплату согласуем на созвоне; билеты, отели и экскурсии оформляем на ваше имя только после вашего подтверждения.` : `Для брони дат — предоплата ${pp}%, остаток на месте.`} Отели, аренда и билеты оплачиваются отдельно, напрямую. <b>${esc((CFG.payment || {}).payNote || 'Реквизиты для перевода пришлём в Telegram после подтверждения.')}</b></p>
     <span class="ql small" style="font-weight:800">Как вам удобнее оплатить?</span>
     <div class="pm">${methods.map(m => `<label><input type="radio" name="pm" data-k="payMethod" value="${m.id}" ${S.payMethod === m.id ? 'checked' : ''}><span>${esc(m.title)}<small>${esc(m.details || 'реквизиты пришлём в Telegram после подтверждения')}</small></span></label>`).join('')}</div>
-    <div class="pay-total"><span>Ориентир за наши услуги</span><b>${isVip() ? 'по запросу' : est.total ? 'от ' + money(est.total) : '—'}</b></div>
+    <div class="pay-total"><span>Ориентир за наши услуги</span><b>${est.total ? 'от ' + money(est.total) : '—'}</b></div>
     ${est.total && !isVip() ? `<p class="muted small" style="margin:6px 0 0">Предоплата после подтверждения: ≈ ${money(est.total * pp / 100)} (${pp}%). Точную сумму назовём на созвоне.</p>` : ''}
   </div>
   <label class="check"><input type="checkbox" data-k="consent" ${S.consent ? 'checked' : ''}> <span>Даю <a href="consent.html" target="_blank">согласие на обработку персональных данных</a> и принимаю <a href="privacy.html" target="_blank">политику</a> и <a href="terms.html" target="_blank">условия</a></span></label>
@@ -411,9 +416,10 @@ function estimate() {
   let total = 0, max = 0;
   if (!S.pack) return { total: 0, items };
   const covered = isStarter() ? ((STARTER.covers || {})[S.pack] || []) : [];
-  if (S.pack === 'guide') { const g = guidePrice(); total += g; max += g; items.push(['Персональный гайд', g]); }
+  if (S.pack === 'express') { const g = (get(CFG, 'prices.express.from') || 79) + Math.max(0, stopsList().length - 1) * (CFG.extraCityGuide || 0); total += g; max += g; items.push(['Экспресс-гайд (3–5 дней)', g]); }
+  else if (S.pack === 'guide') { const g = guidePrice(); total += g; max += g; items.push(['Персональный гайд', g]); }
   else if (isStarter()) { const t = STIER[S.pack]; total += t.from; max += t.to; items.push([`${STARTER.title}: «${t.title}» (${STARTER.priceLabel || 'ориентировочно'})`, t.from]); }
-  else if (isVip()) { items.push([`${VIP.title} (${VIP.priceLabel.toLowerCase()})`, 0]); return { total: 0, max: 0, items, vip: true }; }
+  else if (isVip()) { const v = VIP.from || 0; total += v; max += v; items.push([`${VIP.title}: организация (${VIP.priceNote || 'услуги отдельно'})`, v]); }
   else {
     const p = PR[S.pack] || { from: 0, to: 0 }, d = S.daysWithUs;
     const extra = Math.max(0, people() - (CFG.groupIncluded || 4)) * (CFG.extraPersonPerDay || 0);
@@ -421,7 +427,7 @@ function estimate() {
     items.push([`${S.pack === 'full' ? 'Полное' : 'Частичное'} сопровождение, ${d} ${plural(d, 'день', 'дня', 'дней')}`, (p.from + extra) * d]);
     items.push(['Гайд по всей поездке (🎁 входит)', 0]);
   }
-  (CFG.addons || []).filter(a => S.addons.includes(a.id) && !covered.includes(a.id)).forEach(a => { const v = (a.perPerson || a.id === 'visa') ? a.price * people() : a.price; total += v; max += v; items.push([a.title, v]); });
+  (CFG.addons || []).filter(a => S.addons.includes(a.id) && !covered.includes(a.id)).forEach(a => { const v = addonCost(a); total += v; max += v; items.push([a.title, v]); });
   return { total, max: Math.max(max, total), items };
 }
 function seasonNotes(stops) {
@@ -458,7 +464,7 @@ function planText() {
   if (!isStarter() && p.stops.length > 1 && !S.concepts.includes('vntrip')) p.lines.forEach(l => L.push(`${l.d}${l.s ? ' (' + l.s.replace(/^\S+ /, '') + ')' : ''}: ${l.t}`));
   if (isStarter()) L.push('', `Пакет «${STARTER.title}: ${STIER[S.pack].title}» — чек-лист первых дней:`, ...starterChecklist().map(x => '☐ ' + x));
   else L.push('', programText());
-  if (isVip()) L.push('', `${VIP.title} — ${VIP.priceLabel.toLowerCase()}:`, ...VIP.items.map(x => '• ' + x));
+  if (isVip()) L.push('', `${VIP.title} — ${VIP.priceLabel}; ${VIP.priceNote || ''}:`, ...VIP.items.map(x => '• ' + x));
   return L.join('\n');
 }
 
@@ -551,7 +557,7 @@ function renderAI(immediate) {
     const seas = noTrip ? [] : seasonNotes(p.stops), vis = visaNotes(noTrip ? ['nt'] : p.stops), bud = noTrip ? [] : budgetNotes(p.stops);
     const top3 = r.slice(0, 4);
     const tags = [nightsLabel(S.nights), `${S.adults} взр.${S.kids ? ' + ' + S.kids + ' дет.' : ''}`, noTrip ? '' : money(S.budget) + (S.budgetPer === 'person' ? '/чел.' : ''), noTrip ? '' : TIER[tier()], S.startDate ? new Date(S.startDate).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) + (S.flexible ? ' ±' : '') : ''].filter(Boolean);
-    const withUs = isVip() ? `<p class="small" style="margin:8px 0 0;color:#bfe5e7">👑 Под ключ: помогаем с авиабилетами, отелями, трансферами и поиском экскурсий, сопровождаем. Всё на ваше имя, оплата — напрямую поставщикам.</p>` : S.pack && S.pack !== 'guide' ? `<p class="small" style="margin:8px 0 0;color:#bfe5e7">👥 ${S.pack === 'full' ? 'Целые дни вместе' : 'Встречаемся в ключевых точках'}: ${S.daysWithUs} ${plural(S.daysWithUs, 'день', 'дня', 'дней')}.</p>` : '';
+    const withUs = isVip() ? `<p class="small" style="margin:8px 0 0;color:#bfe5e7">👑 Под ключ: помогаем с авиабилетами, отелями, трансферами и поиском экскурсий, сопровождаем. Всё на ваше имя, оплата — напрямую поставщикам.</p>` : S.pack && !isGuideOnly() && !isStarter() ? `<p class="small" style="margin:8px 0 0;color:#bfe5e7">👥 ${S.pack === 'full' ? 'Целые дни вместе' : 'Встречаемся в ключевых точках'}: ${S.daysWithUs} ${plural(S.daysWithUs, 'день', 'дня', 'дней')}. Транспорт и билеты — отдельно.</p>` : '';
     const progHtml = st ? `<div class="ai-sec"><h5>Первые дни: чек-лист · «${esc(STIER[S.pack].title)}»</h5><ul class="ai-check">${starterChecklist().map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="ai-note">🧳 Без гайда и программы по дням: помогаем устроиться — виза, связь, деньги, транспорт${S.pack === 'startplus' ? ', жильё и быт' : ''}. Порядок и даты согласуем после заявки.</p></div>` : `<div class="ai-sec"><h5>Программа-набросок · ${esc(pg.title)}</h5><ul class="ai-days ai-prog">${pgShow.map((d, i) => `<li><b>День ${i + 1}</b>${d.c ? `<span class="muted-l small">${esc(d.c)} · </span>` : ''}${d.icon || ''} ${esc(d.h)}<small>${esc(d.x)}</small></li>`).join('')}${pgMore > 0 ? `<li class="muted-l">…и ещё ${pgMore} ${plural(pgMore, 'день', 'дня', 'дней')} — распишем в гайде</li>` : ''}</ul>${withUs}<p class="ai-note">📘 Это только набросок. После заявки обсудим всё вместе, а после оплаты напишем подробный гайд под вас: по дням, с адресами, таймингом и ценами.</p></div>`;
     body.innerHTML = `
       <div class="ai-concept">${noTrip ? `<span>🧳 ${esc(STARTER.title)}</span>` : cn.map(k => `<span>${CNAME[k].icon} ${esc(CNAME[k].label)}</span>`).join('<i>+</i>')}</div>
@@ -566,7 +572,7 @@ function renderAI(immediate) {
       ${vis.length ? `<div class="ai-sec"><h5>Визы</h5><ul class="ai-list">${vis.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
       ${seas.length ? `<div class="ai-sec"><h5>Сезон</h5><ul class="ai-list">${seas.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
       ${S.dream.trim() ? `<div class="ai-sec"><h5>Ваша мечта</h5><p style="margin:0;font-style:italic">«${esc(S.dream.trim().slice(0, 220))}${S.dream.length > 220 ? '…' : ''}»</p></div>` : ''}
-      ${pack ? `<div class="ai-est"><span>${pack.icon} ${esc(pack.label)}<small>${st ? esc(STARTER.priceLabel || 'ориентировочная цена') + ', госпошлины, аренда и такси — отдельно' : isVip() ? 'смету соберём на созвоне' : 'ориентир за наши услуги, без жилья и билетов'}</small></span><b${isVip() ? ' class="sm"' : ''}>${st ? starterRange({ from: est.total, to: est.max }) : isVip() ? 'по запросу' : 'от ' + money(est.total)}</b></div>` : '<p class="ai-foot">Выберите формат поездки, и я посчитаю ориентир по цене.</p>'}
+      ${pack ? `<div class="ai-est"><span>${pack.icon} ${esc(pack.label)}<small>${st ? esc(STARTER.priceLabel || 'ориентировочная цена') + ', госпошлины, аренда и такси — отдельно' : isVip() ? 'за организацию; услуги, билеты и отели — отдельно' : 'ориентир за наши услуги, без жилья и билетов'}</small></span><b>${st ? starterRange({ from: est.total, to: est.max }) : 'от ' + money(est.total)}</b></div>` : '<p class="ai-foot">Выберите формат поездки, и я посчитаю ориентир по цене.</p>'}
       <p class="ai-foot">Черновик собран автоматически по вашим ответам. Подробный гайд под вас готовим вручную после обсуждения и оплаты.</p>`;
     const tEl = $('#aiTitle');
     if (T !== lastTitle && !immediate) typeText(tEl, T); else tEl.textContent = T;
@@ -652,9 +658,9 @@ function orderText(o) {
   L.push(`Кто: ${S.adults} взр.${S.kids ? ', ' + S.kids + ' дет. ' + S.kidsAges : ''}; гражданство: ${(CITIZEN.find(c => c.id === S.citizenship) || {}).label}`);
   L.push(`Места: ${S.places.length ? S.places.map(p => P[p].name).join(', ') : 'рекомендация ИИ — ' + stopsList().map(p => P[p].name).join(', ')}`);
   L.push(`Помощь: ${S.help.map(i => (HELP.find(x => x.id === i) || {}).label).join(', ') || '—'}`);
-  L.push(`Пакет: ${(PACKS.find(p => p.id === S.pack) || {}).label}${isStarter() ? ' (без гайда), ' + (STARTER.priceLabel || 'ориентировочно') + ' ' + starterRange(STIER[S.pack]) : isVip() ? ' — ' + VIP.priceLabel.toLowerCase() : S.pack !== 'guide' ? ', дней с нами: ' + S.daysWithUs : ''}`);
+  L.push(`Пакет: ${(PACKS.find(p => p.id === S.pack) || {}).label}${isStarter() ? ' (без гайда), ' + (STARTER.priceLabel || 'ориентировочно') + ' ' + starterRange(STIER[S.pack]) : isVip() ? ' — ' + VIP.priceLabel + ', ' + (VIP.priceNote || '') : !isGuideOnly() ? ', дней с нами: ' + S.daysWithUs : ''}`);
   L.push(`Доп.: ${(CFG.addons || []).filter(a => S.addons.includes(a.id)).map(a => a.title).join(', ') || '—'}`);
-  L.push(`Оплата: ${((get(CFG, 'payment.methods') || []).find(m => m.id === S.payMethod) || {}).title || 'обсудим'}; ориентир: ${isVip() ? 'индивидуально' : 'от ' + money(o.estimate.total)}`);
+  L.push(`Оплата: ${((get(CFG, 'payment.methods') || []).find(m => m.id === S.payMethod) || {}).title || 'обсудим'}; ориентир: от ${money(o.estimate.total)}`);
   if (S.dream.trim()) L.push('', 'Мечта: ' + S.dream.trim());
   L.push('', '— ИИ-черновик —', o.planText);
   return L.join('\n');
@@ -818,7 +824,7 @@ function init() {
   $('#wzNext').onclick = () => go(1);
   $('#wzBack').onclick = () => go(-1);
   $('#aiToggle').onclick = () => { if (matchMedia('(min-width:1000px)').matches) return; const p = $('#aiPanel'); p.classList.toggle('collapsed'); $('#aiToggle').setAttribute('aria-expanded', !p.classList.contains('collapsed')); };
-  $$('[data-pick]').forEach(a => a.addEventListener('click', () => { S.pack = a.dataset.pick; if (S.pack !== 'guide' && !S.daysWithUs) S.daysWithUs = 3; save(); step = STEPS.findIndex(x => x.title === 'Как поедем?'); renderStep(); renderAI(); }));
+  $$('[data-pick]').forEach(a => a.addEventListener('click', () => { S.pack = a.dataset.pick; if (!isGuideOnly() && !S.daysWithUs) S.daysWithUs = 3; save(); step = STEPS.findIndex(x => x.title === 'Как поедем?'); renderStep(); renderAI(); }));
   if (!matchMedia('(min-width:1000px)').matches) { $('#aiPanel').classList.add('collapsed'); $('#aiToggle').setAttribute('aria-expanded', 'false'); }
   renderStep(); renderAI(true);
   // мобильная панель прячется, когда видна анкета (чтобы не закрывать кнопки)
