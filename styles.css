@@ -479,3 +479,28 @@ input[type=range]{flex:1;accent-color:var(--coral);height:30px}
 }
 .hero .lead{text-shadow:0 2px 14px rgba(3,28,44,.55)}
 .hero-credit a{color:inherit;text-decoration:underline;text-decoration-thickness:1px}
+
+/* ===== v8: VIP «под ключ» + доп. услуги ===== */
+.pack.vip{background:linear-gradient(150deg,#1d1608 0%,#3a2a0c 55%,#0a2f38 100%);color:#fff;border:1px solid rgba(255,200,90,.45);box-shadow:0 26px 50px -30px rgba(60,40,0,.8)}
+.pack.vip .ribbon{background:linear-gradient(135deg,#ffd27a,#ffb347);color:#2b1d00}
+.pack.vip .pack-ico{background:rgba(255,210,122,.15)}
+.pack.vip .pack-sub,.pack.vip .pack-note{color:#f3dcae}
+.pack.vip .ticks li::before{color:#ffd27a}
+.pack.vip .vip-price b{font-size:1.15rem;line-height:1.25;color:#ffd27a;font-family:Unbounded,sans-serif;font-weight:600}
+.pack.vip .btn.primary{background:linear-gradient(135deg,#ffd27a,#ffb347);color:#2b1d00}
+.vip-foot{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+@media (min-width:720px){
+  .pack.vip{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.4fr;gap:6px 28px;align-items:start}
+  .pack.vip .vip-ticks{columns:2;column-gap:24px;margin:0}
+  .pack.vip .vip-ticks li{break-inside:avoid}
+  .pack.vip .vip-foot{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}
+  .pack.vip .vip-foot .pack-note{margin:0}
+}
+#extras .addons{margin-top:18px}
+.addon .ap{font-size:.95rem}
+.ai .ai-est b.sm{font-size:1rem}
+/* v8: навигация в одну строку на средних экранах */
+.nav a{white-space:nowrap}
+@media (max-width:1439px){.nav{gap:14px;margin-left:10px}.nav a{font-size:.86rem}}
+@media (max-width:1279px){.nav a[href="#destinations"],.nav a[href="#about"]{display:none}}
+@media (max-width:1099px){.nav a[href="#programs"],.nav a[href="#how"]{display:none}}
