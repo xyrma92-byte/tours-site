@@ -504,3 +504,5 @@ input[type=range]{flex:1;accent-color:var(--coral);height:30px}
 @media (max-width:1439px){.nav{gap:14px;margin-left:10px}.nav a{font-size:.86rem}}
 @media (max-width:1279px){.nav a[href="#destinations"],.nav a[href="#about"]{display:none}}
 @media (max-width:1099px){.nav a[href="#programs"],.nav a[href="#how"]{display:none}}
+.pack.vip .btn{white-space:nowrap}
+.pay-total b{white-space:nowrap}

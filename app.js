@@ -87,10 +87,10 @@ const HELP = [
 ];
 const PACKS = [
   { id: 'guide', icon: '📘', label: 'Соберём тур — гайд', sub: 'Личный план со всеми адресами и маршрутами, поедете сами' },
-  { id: 'partial', icon: '📍', label: 'Тур с нами — частично', sub: 'Встречаемся в нужных точках и привозим вас туда' },
+  { id: 'partial', icon: '📍', label: 'Тур с нами — частично', sub: 'Встречаемся в нужных точках: помогаем и подсказываем на месте' },
   { id: 'full', icon: '🧭', label: 'Тур с нами — полностью', sub: 'Целые дни вместе, вся логистика на нас' }
 ];
-if (CFG.vip) PACKS.push({ id: 'vip', icon: '👑', label: CFG.vip.title, sub: 'Билеты, отели, трансферы, развлечения и сопровождение — всё на нас' });
+if (CFG.vip) PACKS.push({ id: 'vip', icon: '👑', label: CFG.vip.title, sub: 'Поможем с авиабилетами, отелями, трансферами и поиском экскурсий, плюс сопровождение' });
 // пакет «Освоиться во Вьетнаме» (без гайда) — тексты и цены в config.js → starter
 const STARTER = CFG.starter || { tiers: [] };
 const STIER = Object.fromEntries((STARTER.tiers || []).map(t => [t.id, t]));
@@ -128,7 +128,7 @@ const PLACES = [
     ideas: [I('старый город Хойан на рассвете', 'sights'), I('императорская цитадель Хюэ', 'sights'), I('као лау, бань ми и кулинарный класс', 'food'), I('пляж Ан Банг', 'sea', 'chill'), I('перевал Хайван на байке', 'active', 'mountains'), I('пошив одежды на заказ', 'city'), I('Мраморные горы и Ба На', 'sights', 'kids')] },
   { id: 'nt', c: 'vn', name: 'Нячанг', to: 'в Нячанг', cost: 1, good: [1, 2, 3, 4, 5, 6, 7, 8, 9], wet: 'октябрь–декабрь: дожди и волны', tags: { sea: 3, islands: 2, chill: 2, party: 1, food: 2, kids: 3, spa: 3, active: 2, city: 2, sights: 1, vntrip: 3 },
     why: 'наш дом: море, острова, грязи и всё под рукой', eve: 'прогулка по набережной и ужин с морепродуктами',
-    ideas: [I('острова на лодке: снорклинг у Хон Мун', 'islands', 'active', 'sea'), I('пляж Бай Зай — длинный и пустой', 'sea', 'seclusion', 'chill'), I('грязевые ванны и горячие источники', 'spa', 'chill', 'kids'), I('морепродукты на причале и ночной рынок', 'food'), I('VinWonders: аквапарк и океанариум', 'kids'), I('башни Понагар и пагода Лонг Шон', 'sights'), I('бары на крыше с видом на бухту', 'party', 'city'), I('дайвинг у Хон Мун', 'active', 'islands'), I('водопады Ба Хо', 'mountains', 'active'), I('кофейни и рынок Чо Дам', 'food', 'city')] },
+    ideas: [I('острова на лодке: снорклинг у островов залива', 'islands', 'active', 'sea'), I('пляж Бай Зай — длинный и пустой', 'sea', 'seclusion', 'chill'), I('грязевые ванны и горячие источники', 'spa', 'chill', 'kids'), I('морепродукты на причале и ночной рынок', 'food'), I('VinWonders: аквапарк и океанариум', 'kids'), I('башни Понагар и пагода Лонг Шон', 'sights'), I('бары на крыше с видом на бухту', 'party', 'city'), I('дайвинг у Хон Мун', 'active', 'islands'), I('водопады Ба Хо', 'mountains', 'active'), I('кофейни и рынок Чо Дам', 'food', 'city')] },
   { id: 'nvb', c: 'vn', name: 'Нинь Ван Бэй и Зоклет', to: 'в Нинь Ван Бэй', cost: 2, good: [1, 2, 3, 4, 5, 6, 7, 8, 9], wet: 'октябрь–декабрь: дожди', tags: { seclusion: 3, sea: 3, chill: 3, spa: 2, islands: 2, kids: 1 },
     why: 'тихие бухты в часе от Нячанга, виллы на воде', eve: 'ужин на закате у воды',
     ideas: [I('день на белом пляже Зоклет', 'sea', 'seclusion', 'kids'), I('вилла над водой в бухте Нинь Ван', 'seclusion', 'spa', 'chill'), I('каяк и снорклинг в бухте', 'islands', 'active'), I('спа-день в резорте', 'spa', 'chill')] },
@@ -300,7 +300,7 @@ const STEPS = [
     const PR = CFG.prices || {};
     return `<div class="opts">${PACKS.map(p => opt('pack', p, S.pack === p.id, STIER[p.id] ? starterRange(STIER[p.id]) : p.id === 'vip' ? 'цена индивидуально' : PR[p.id] ? 'от ' + money(PR[p.id].from) + (p.id === 'guide' ? '' : '/день') : '')).join('')}</div>
     ${isStarter() ? `<p class="muted small" style="margin:8px 0 0">💡 «${esc(STIER[S.pack].title)}» — ${esc(STARTER.priceLabel || 'ориентировочная цена')} ${starterRange(STIER[S.pack])} ${esc(STIER[S.pack].unit)}. Без гайда и программы по дням.</p>` : ''}<p class="err" data-err></p>
-    ${isVip() ? `<p class="muted small" style="margin:8px 0 0">👑 ${esc(VIP.priceLabel)}. Билеты, отели, трансферы и развлечения подберём и забронируем сами — состав и смету согласуем на созвоне.</p>` : ''}
+    ${isVip() ? `<p class="muted small" style="margin:8px 0 0">👑 ${esc(VIP.priceLabel)}. Поможем с авиабилетами, отелями, трансферами и поиском экскурсий: всё оформляем на ваше имя, оплата — напрямую поставщикам. Состав и стоимость согласуем на созвоне.</p>` : ''}
     <div class="q" id="daysQ" ${S.pack && S.pack !== 'guide' && !isStarter() && !isVip() ? '' : 'hidden'} style="margin-top:16px"><span class="ql">Сколько дней с нами?</span>${stepper('daysWithUs', 1, 30)}<p class="muted small" id="daysHint"></p></div>
     <fieldset class="q" style="margin-top:12px"><legend>Дополнительно</legend><div class="chips">${(CFG.addons || []).map(a => chip('addons', { id: a.id, label: (ADDON_ICON[a.id] || '') + ' ' + a.title + ' · ' + (a.price ? money(a.price) : (a.priceText || 'бесплатно')) }, S.addons.includes(a.id))).join('')}</div></fieldset>`; },
     valid: () => S.pack ? '' : 'Выберите формат поездки' },
@@ -339,11 +339,10 @@ function renderContact() {
   <label class="f"><span>Email <span class="muted small">(необязательно)</span></span><input type="email" data-k="email" value="${esc(S.email)}" autocomplete="email" placeholder="you@mail.ru"></label></div>
   <div class="pay">
     <h4>💳 Оплата: сейчас платить не нужно</h4>
-    <p>Сначала мы свяжемся в течение ${CFG.responseHours || 24} ч, согласуем программу и точную цену. ${S.pack === 'guide' ? `Гайд оплачивается после согласования (${pp}%), готовый план пришлём в течение 2–4 дней.` : isStarter() ? `«${esc(STIER[S.pack].title)}»: ${pp}% после согласования, остаток — по прилёте.` : isVip() ? `${esc(VIP.title)}: смету и предоплату согласуем индивидуально, билеты и отели бронируем после вашего подтверждения.` : `Для брони дат — предоплата ${pp}%, остаток на месте.`} Отели, аренда и билеты оплачиваются отдельно, напрямую.</p>
+    <p>Сначала мы свяжемся в течение ${CFG.responseHours || 24} ч, согласуем программу и точную цену. ${S.pack === 'guide' ? `Гайд оплачивается после согласования (${pp}%), готовый план пришлём в течение 2–4 дней.` : isStarter() ? `«${esc(STIER[S.pack].title)}»: ${pp}% после согласования, остаток — по прилёте.` : isVip() ? `${esc(VIP.title)}: стоимость организации и предоплату согласуем индивидуально; билеты, отели и экскурсии оформляем на ваше имя только после вашего подтверждения.` : `Для брони дат — предоплата ${pp}%, остаток на месте.`} Отели, аренда и билеты оплачиваются отдельно, напрямую. <b>${esc((CFG.payment || {}).payNote || 'Реквизиты для перевода пришлём в Telegram после подтверждения.')}</b></p>
     <span class="ql small" style="font-weight:800">Как вам удобнее оплатить?</span>
-    <div class="pm">${methods.map(m => `<label><input type="radio" name="pm" data-k="payMethod" value="${m.id}" ${S.payMethod === m.id ? 'checked' : ''}><span>${esc(m.title)}<small>${m.details ? esc(m.details) : m.id === 'sbp' && pay.bankDetails ? 'реквизиты появятся после отправки заявки' : 'реквизиты пришлём после подтверждения'}</small></span></label>`).join('')}</div>
-    ${pay.payLinkUrl ? `<p style="margin-top:10px"><a class="btn ghost" href="${esc(pay.payLinkUrl)}" target="_blank" rel="noopener">Оплатить по ссылке (после согласования)</a></p>` : ''}
-    <div class="pay-total"><span>Ориентир за наши услуги</span><b>${isVip() ? 'индивидуально' : est.total ? 'от ' + money(est.total) : '—'}</b></div>
+    <div class="pm">${methods.map(m => `<label><input type="radio" name="pm" data-k="payMethod" value="${m.id}" ${S.payMethod === m.id ? 'checked' : ''}><span>${esc(m.title)}<small>${esc(m.details || 'реквизиты пришлём в Telegram после подтверждения')}</small></span></label>`).join('')}</div>
+    <div class="pay-total"><span>Ориентир за наши услуги</span><b>${isVip() ? 'по запросу' : est.total ? 'от ' + money(est.total) : '—'}</b></div>
     ${est.total && !isVip() ? `<p class="muted small" style="margin:6px 0 0">Предоплата после подтверждения: ≈ ${money(est.total * pp / 100)} (${pp}%). Точную сумму назовём на созвоне.</p>` : ''}
   </div>
   <label class="check"><input type="checkbox" data-k="consent" ${S.consent ? 'checked' : ''}> <span>Даю <a href="consent.html" target="_blank">согласие на обработку персональных данных</a> и принимаю <a href="privacy.html" target="_blank">политику</a> и <a href="terms.html" target="_blank">условия</a></span></label>
@@ -420,7 +419,7 @@ function estimate() {
     const extra = Math.max(0, people() - (CFG.groupIncluded || 4)) * (CFG.extraPersonPerDay || 0);
     total += (p.from + extra) * d; max += (p.to + extra) * d;
     items.push([`${S.pack === 'full' ? 'Полное' : 'Частичное'} сопровождение, ${d} ${plural(d, 'день', 'дня', 'дней')}`, (p.from + extra) * d]);
-    items.push(['Гайд по всей поездке', 0]);
+    items.push(['Гайд по всей поездке (🎁 входит)', 0]);
   }
   (CFG.addons || []).filter(a => S.addons.includes(a.id) && !covered.includes(a.id)).forEach(a => { const v = (a.perPerson || a.id === 'visa') ? a.price * people() : a.price; total += v; max += v; items.push([a.title, v]); });
   return { total, max: Math.max(max, total), items };
@@ -547,12 +546,12 @@ function renderAI(immediate) {
     const tasks = [];
     HELP.filter(h => S.help.includes(h.id)).forEach(h => tasks.push(h.label));
     (CFG.addons || []).filter(a => S.addons.includes(a.id) && !HELP.some(h => h.addon === a.id && S.help.includes(h.id))).forEach(a => tasks.push((ADDON_ICON[a.id] || '') + ' ' + a.title));
-    if (isVip()) tasks.unshift('🎫 Авиабилеты — подберём и купим', '🏨 Отели — подбор и бронь', '🚐 Все трансферы', '🎟️ Развлечения на весь отпуск', '👥 Сопровождение');
+    if (isVip()) tasks.unshift('🎫 Помощь с покупкой авиабилетов', '🏨 Помощь с подбором и бронью отелей', '🚐 Помощь с трансферами', '🎟️ Поиск экскурсий через лицензированных партнёров', '👥 Сопровождение');
     const pack = PACKS.find(x => x.id === S.pack);
     const seas = noTrip ? [] : seasonNotes(p.stops), vis = visaNotes(noTrip ? ['nt'] : p.stops), bud = noTrip ? [] : budgetNotes(p.stops);
     const top3 = r.slice(0, 4);
     const tags = [nightsLabel(S.nights), `${S.adults} взр.${S.kids ? ' + ' + S.kids + ' дет.' : ''}`, noTrip ? '' : money(S.budget) + (S.budgetPer === 'person' ? '/чел.' : ''), noTrip ? '' : TIER[tier()], S.startDate ? new Date(S.startDate).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) + (S.flexible ? ' ±' : '') : ''].filter(Boolean);
-    const withUs = isVip() ? `<p class="small" style="margin:8px 0 0;color:#bfe5e7">👑 Под ключ: авиабилеты, отели, трансферы, развлечения и сопровождение — берём на себя.</p>` : S.pack && S.pack !== 'guide' ? `<p class="small" style="margin:8px 0 0;color:#bfe5e7">👥 ${S.pack === 'full' ? 'Целые дни вместе' : 'Встречаемся в ключевых точках'}: ${S.daysWithUs} ${plural(S.daysWithUs, 'день', 'дня', 'дней')}.</p>` : '';
+    const withUs = isVip() ? `<p class="small" style="margin:8px 0 0;color:#bfe5e7">👑 Под ключ: помогаем с авиабилетами, отелями, трансферами и поиском экскурсий, сопровождаем. Всё на ваше имя, оплата — напрямую поставщикам.</p>` : S.pack && S.pack !== 'guide' ? `<p class="small" style="margin:8px 0 0;color:#bfe5e7">👥 ${S.pack === 'full' ? 'Целые дни вместе' : 'Встречаемся в ключевых точках'}: ${S.daysWithUs} ${plural(S.daysWithUs, 'день', 'дня', 'дней')}.</p>` : '';
     const progHtml = st ? `<div class="ai-sec"><h5>Первые дни: чек-лист · «${esc(STIER[S.pack].title)}»</h5><ul class="ai-check">${starterChecklist().map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="ai-note">🧳 Без гайда и программы по дням: помогаем устроиться — виза, связь, деньги, транспорт${S.pack === 'startplus' ? ', жильё и быт' : ''}. Порядок и даты согласуем после заявки.</p></div>` : `<div class="ai-sec"><h5>Программа-набросок · ${esc(pg.title)}</h5><ul class="ai-days ai-prog">${pgShow.map((d, i) => `<li><b>День ${i + 1}</b>${d.c ? `<span class="muted-l small">${esc(d.c)} · </span>` : ''}${d.icon || ''} ${esc(d.h)}<small>${esc(d.x)}</small></li>`).join('')}${pgMore > 0 ? `<li class="muted-l">…и ещё ${pgMore} ${plural(pgMore, 'день', 'дня', 'дней')} — распишем в гайде</li>` : ''}</ul>${withUs}<p class="ai-note">📘 Это только набросок. После заявки обсудим всё вместе, а после оплаты напишем подробный гайд под вас: по дням, с адресами, таймингом и ценами.</p></div>`;
     body.innerHTML = `
       <div class="ai-concept">${noTrip ? `<span>🧳 ${esc(STARTER.title)}</span>` : cn.map(k => `<span>${CNAME[k].icon} ${esc(CNAME[k].label)}</span>`).join('<i>+</i>')}</div>
@@ -568,7 +567,7 @@ function renderAI(immediate) {
       ${seas.length ? `<div class="ai-sec"><h5>Сезон</h5><ul class="ai-list">${seas.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
       ${S.dream.trim() ? `<div class="ai-sec"><h5>Ваша мечта</h5><p style="margin:0;font-style:italic">«${esc(S.dream.trim().slice(0, 220))}${S.dream.length > 220 ? '…' : ''}»</p></div>` : ''}
       ${pack ? `<div class="ai-est"><span>${pack.icon} ${esc(pack.label)}<small>${st ? esc(STARTER.priceLabel || 'ориентировочная цена') + ', госпошлины, аренда и такси — отдельно' : isVip() ? 'смету соберём на созвоне' : 'ориентир за наши услуги, без жилья и билетов'}</small></span><b${isVip() ? ' class="sm"' : ''}>${st ? starterRange({ from: est.total, to: est.max }) : isVip() ? 'по запросу' : 'от ' + money(est.total)}</b></div>` : '<p class="ai-foot">Выберите формат поездки, и я посчитаю ориентир по цене.</p>'}
-      <p class="ai-foot">Черновик собран автоматически по вашим ответам. Подробный гайд под вас пишем после обсуждения и оплаты.</p>`;
+      <p class="ai-foot">Черновик собран автоматически по вашим ответам. Подробный гайд под вас готовим вручную после обсуждения и оплаты.</p>`;
     const tEl = $('#aiTitle');
     if (T !== lastTitle && !immediate) typeText(tEl, T); else tEl.textContent = T;
     lastTitle = T;
@@ -588,7 +587,7 @@ function renderStep() {
   $('#wzBar').style.width = ((step + 1) / STEPS.length * 100) + '%';
   $('#wzStepLbl').textContent = `Шаг ${step + 1} из ${STEPS.length}`;
   $('#wzBack').style.visibility = step ? 'visible' : 'hidden';
-  $('#wzNext').textContent = step === STEPS.length - 1 ? 'Отправить заявку ✨' : 'Далее →';
+  $('#wzNext').textContent = step === STEPS.length - 1 ? '✈️ Отправить заявку в Telegram' : 'Далее →';
   updateDaysHint();
 }
 function updateDaysHint() {
@@ -598,7 +597,7 @@ function updateDaysHint() {
 }
 function setErr(msg) { const e = $('[data-err]', $('#wzSteps')); if (e) e.textContent = msg; }
 function go(d) {
-  if (d > 0) { const v = STEPS[step].valid ? STEPS[step].valid() : ''; if (v) { setErr(v); return; } if (step === STEPS.length - 1) return submit(); }
+  if (d > 0) { const v = STEPS[step].valid ? STEPS[step].valid() : ''; if (v) { setErr(v); return; } if (step === STEPS.length - 1) return submit({ openTelegram: true }); }
   step = Math.max(0, Math.min(STEPS.length - 1, step + d));
   renderStep(); renderAI();
   const top = $('#plan').getBoundingClientRect().top + scrollY - 70;
@@ -660,41 +659,36 @@ function orderText(o) {
   L.push('', '— ИИ-черновик —', o.planText);
   return L.join('\n');
 }
-function bankBlock(id, est) {
-  const pay = CFG.payment || {}, b = pay.bankDetails;
-  if (!b || !(b.account || b.cardNumber) || (S.payMethod && S.payMethod !== 'sbp')) return '';
-  const pp = prepayPct();
-  const rows = [['Получатель', b.recipient], ['Номер карты', b.cardNumber], ['Счёт', b.account], ['Банк', b.bank], ['БИК', b.bik], ['Корр. счёт', b.corrAccount], ['ИНН банка', b.bankInn], ['КПП банка', b.bankKpp], ['Назначение', (b.purpose || '').replace('{id}', id)]].filter(r => r[1]);
-  return `<div class="bank"><h4>💳 Реквизиты для оплаты</h4>
-    <p class="small" style="margin:0"><b>Переводите только после того, как мы согласуем с вами программу и сумму.</b> Предоплата — ${pp}%${est.total ? ', ориентир ≈ ' + money(est.total * pp / 100) : ''}; точную сумму пришлём в сообщении.</p>
-    <table>${rows.map(r => `<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td></tr>`).join('')}</table></div>`;
-}
-function submit() {
+function submit(opts) {
   const d = new Date(), pad = n => String(n).padStart(2, '0');
   const id = 'T' + pad(d.getDate()) + pad(d.getMonth() + 1) + String(d.getFullYear()).slice(2) + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
   const est = estimate();
   const o = { id, createdAt: d.toISOString(), answers: Object.assign(clone(S), { stops: stopsList(), tier: tier(), perPersonDay: Math.round(perPersonDay()) }), estimate: est, planText: planText(), page: location.href };
   o.text = orderText(o);
   try { const h = JSON.parse(localStorage.getItem('tours-orders') || '[]'); h.push({ id, createdAt: o.createdAt, pack: S.pack }); localStorage.setItem('tours-orders', JSON.stringify(h.slice(-20))); } catch (e) {}
-  let sent = false;
-  if (CFG.appsScriptUrl) {
-    const body = JSON.stringify({ order: o });
-    try { fetch(CFG.appsScriptUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }).catch(err => console.warn('Apps Script', err)); sent = true; }
-    catch (e) { try { navigator.sendBeacon(CFG.appsScriptUrl, body); sent = true; } catch (e2) {} }
-  }
+  const tg = CFG.telegram || '#';
   const wa = (CFG.whatsapp || '') + '?text=' + encodeURIComponent(o.text.slice(0, 3500));
+  const toTelegram = btn => {
+    let ok = false;
+    try { const ta = document.createElement('textarea'); ta.value = o.text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (e) {}
+    if (!ok && navigator.clipboard) { navigator.clipboard.writeText(o.text).catch(() => {}); ok = true; }
+    window.open(tg, '_blank', 'noopener');
+    if (btn) btn.textContent = ok ? '✓ Текст скопирован — вставьте его в чат' : '✈️ Открыли Telegram — скопируйте текст ниже';
+    const st = $('#tgState'); if (st) st.textContent = ok ? 'Текст заявки уже скопирован: в открывшемся чате нажмите «Вставить» и отправьте.' : 'Скопируйте текст заявки ниже и отправьте его в открывшийся чат.';
+  };
   const done = $('#done');
-  done.innerHTML = `<div class="big-ok">🌴</div><h3>${sent ? 'Заявка отправлена!' : 'Заявка готова!'}</h3>
-    <p>Номер заявки <b>${id}</b>. ${sent ? `Мы напишем вам в течение ${CFG.responseHours || 24} часов.` : 'Отправьте её нам в Telegram или WhatsApp, так мы сразу увидим все ответы.'}</p>
-    <p class="muted small">Сейчас платить не нужно: сначала согласуем программу и точную сумму.</p>
-    <div class="cta-row"><a class="btn wa" href="${esc(wa)}" target="_blank" rel="noopener">💬 Отправить в WhatsApp</a><button class="btn tg" type="button" id="copyTg">✈️ Скопировать и открыть Telegram</button></div>
-    ${bankBlock(id, est)}
+  done.innerHTML = `<div class="big-ok">🌴</div><h3>Заявка готова — отправьте её нам в Telegram</h3>
+    <p>Номер заявки <b>${id}</b>. Нажмите кнопку: откроется чат с нами, а текст заявки скопируется — останется вставить и отправить. Ответим в течение ${CFG.responseHours || 24} часов.</p>
+    <p class="small" id="tgState" style="font-weight:700"></p>
+    <div class="cta-row"><button class="btn tg big" type="button" id="sendTg">✈️ Отправить заявку в Telegram</button><a class="btn ghost" href="${esc(wa)}" target="_blank" rel="noopener">💬 или в WhatsApp</a></div>
+    <p class="muted small">Сейчас платить не нужно: сначала согласуем программу и точную сумму. ${esc((CFG.payment || {}).payNote || '')}</p>
     <details><summary class="small" style="cursor:pointer;font-weight:800">Текст заявки</summary><pre id="orderPre">${esc(o.text)}</pre></details>
     <p><button class="btn ghost" type="button" id="restart">Заполнить новую анкету</button></p>`;
   $('#wizard').hidden = true; done.hidden = false;
   scrollTo({ top: $('#plan').getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' });
-  $('#copyTg').onclick = async () => { try { await navigator.clipboard.writeText(o.text); } catch (e) {} $('#copyTg').textContent = '✓ Скопировано — вставьте в чат'; window.open(CFG.telegram, '_blank', 'noopener'); };
+  $('#sendTg').onclick = () => toTelegram($('#sendTg'));
   $('#restart').onclick = () => { S = clone(DEF); save(); step = 0; done.hidden = true; $('#wizard').hidden = false; renderStep(); renderAI(true); };
+  if (opts && opts.openTelegram) toTelegram($('#sendTg'));
   window.__lastOrder = o;
 }
 
