@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xyrma92-byte.github.io/tours-site/sitemap.xml

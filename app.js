@@ -23,7 +23,7 @@ function fillStatic() {
   $$('[data-email]').forEach(e => e.textContent = CFG.email || '');
   $$('[data-email-link]').forEach(e => e.href = 'mailto:' + (CFG.email || ''));
   $$('[data-tg]').forEach(e => e.href = CFG.telegram || '#');
-  $$('[data-insta]').forEach(e => { const u = CFG[e.dataset.insta]; if (u) e.href = u; else e.hidden = true; });
+  $$('[data-insta]').forEach(e => { let u = CFG[e.dataset.insta]; if (u) { e.href = u.replace('://instagram.com', '://www.instagram.com'); } else e.hidden = true; });
   $$('[data-wa]').forEach(e => e.href = (CFG.whatsapp || '#') + (CFG.whatsapp ? '?text=' + encodeURIComponent(e.dataset.wa || '') : ''));
   $$('[data-operator]').forEach(e => e.textContent = [CFG.operator, CFG.operatorIds].filter(Boolean).join(', '));
   $$('[data-site]').forEach(e => e.textContent = CFG.siteUrl || '[адрес сайта — будет указан после выбора домена]');
@@ -34,6 +34,7 @@ function fillStatic() {
   $$('[data-vipcell]').forEach(e => { if (CFG.vip) e.textContent = 'от ' + money(CFG.vip.from || 0); });
   $$('[data-guidepp]').forEach(e => e.textContent = get(CFG, 'payment.guidePrepayPercent') ?? 100);
   $$('[data-tourpp]').forEach(e => e.textContent = get(CFG, 'payment.tourPrepayPercent') ?? 30);
+  $$('[data-guiderev]').forEach(e => e.textContent = CFG.guideRevisionsDays || 14);
   $$('[data-group-note]').forEach(e => e.textContent = `Сопровождение — за группу до ${CFG.groupIncluded || 4} человек, каждый следующий +${money(CFG.extraPersonPerDay || 0)} в день. Транспорт, такси и входные билеты — отдельно.`);
   const al = $('#addonsList');
   $$('[data-cfg-text]').forEach(e => { const v = CFG[e.dataset.cfgText]; if (v) e.textContent = v; });
@@ -49,6 +50,8 @@ const ADDON_ICON = { visa: '🛂', housing: '🏠', car: '🚗', bike: '🛵', t
 const addonPrice = a => a.price ? money(a.price) : (a.priceText || 'бесплатно');
 const addonCost = a => a.extraPerPerson ? a.price + Math.max(0, people() - (a.baseFor || 2)) * a.extraPerPerson : a.perPerson ? a.price * people() : a.price;
 const isGuideOnly = () => S.pack === 'guide' || S.pack === 'express';
+const expressOk = () => days() <= 5;
+function syncExpress() { if (S.pack === 'express' && !expressOk()) { S.pack = 'guide'; return true; } return false; }
 const vipFrom = () => 'от ' + money((CFG.vip || {}).from || 0);
 const VIP = CFG.vip || null;
 const isVip = () => S.pack === 'vip';
@@ -92,8 +95,8 @@ const HELP = [
 const PACKS = [
   { id: 'express', icon: '⚡', label: 'Экспресс-гайд', sub: 'Поездка на 3–5 дней: маршрут по дням и ключевые места, поедете сами' },
   { id: 'guide', icon: '📘', label: 'Соберём тур — гайд', sub: 'Личный план со всеми адресами и маршрутами, поедете сами' },
-  { id: 'partial', icon: '📍', label: 'Тур с нами — частично', sub: 'Встречаемся в нужных точках: помогаем и подсказываем на месте' },
-  { id: 'full', icon: '🧭', label: 'Тур с нами — полностью', sub: 'Целые дни вместе, вся логистика на нас' }
+  { id: 'partial', icon: '📍', label: 'С нами частично', sub: 'Встречаемся в нужных точках: помогаем и подсказываем на месте' },
+  { id: 'full', icon: '🧭', label: 'С нами полностью', sub: 'Целые дни вместе, вся логистика на нас' }
 ];
 if (CFG.vip) PACKS.push({ id: 'vip', icon: '👑', label: CFG.vip.title, sub: 'Поможем с авиабилетами, отелями, трансферами и поиском экскурсий, плюс сопровождение' });
 // пакет «Освоиться во Вьетнаме» (без гайда) — тексты и цены в config.js → starter
@@ -133,7 +136,7 @@ const PLACES = [
     ideas: [I('старый город Хойан на рассвете', 'sights'), I('императорская цитадель Хюэ', 'sights'), I('као лау, бань ми и кулинарный класс', 'food'), I('пляж Ан Банг', 'sea', 'chill'), I('перевал Хайван на байке', 'active', 'mountains'), I('пошив одежды на заказ', 'city'), I('Мраморные горы и Ба На', 'sights', 'kids')] },
   { id: 'nt', c: 'vn', name: 'Нячанг', to: 'в Нячанг', cost: 1, good: [1, 2, 3, 4, 5, 6, 7, 8, 9], wet: 'октябрь–декабрь: дожди и волны', tags: { sea: 3, islands: 2, chill: 2, party: 1, food: 2, kids: 3, spa: 3, active: 2, city: 2, sights: 1, vntrip: 3 },
     why: 'наш дом: море, острова, грязи и всё под рукой', eve: 'прогулка по набережной и ужин с морепродуктами',
-    ideas: [I('острова на лодке: снорклинг у островов залива', 'islands', 'active', 'sea'), I('пляж Бай Зай — длинный и пустой', 'sea', 'seclusion', 'chill'), I('грязевые ванны и горячие источники', 'spa', 'chill', 'kids'), I('морепродукты на причале и ночной рынок', 'food'), I('VinWonders: аквапарк и океанариум', 'kids'), I('башни Понагар и пагода Лонг Шон', 'sights'), I('бары на крыше с видом на бухту', 'party', 'city'), I('дайвинг у Хон Мун', 'active', 'islands'), I('водопады Ба Хо', 'mountains', 'active'), I('кофейни и рынок Чо Дам', 'food', 'city')] },
+    ideas: [I('острова на лодке: снорклинг у островов залива', 'islands', 'active', 'sea'), I('пляж Бай Зай — длинный и пустой', 'sea', 'seclusion', 'chill'), I('грязевые ванны и горячие источники', 'spa', 'chill', 'kids'), I('морепродукты на причале и ночной рынок', 'food'), I('VinWonders: аквапарк и океанариум', 'kids'), I('башни Понагар и пагода Лонг Шон', 'sights'), I('бары на крыше с видом на бухту', 'party', 'city'), I('водопады Ба Хо', 'mountains', 'active'), I('кофейни и рынок Чо Дам', 'food', 'city')] },
   { id: 'nvb', c: 'vn', name: 'Нинь Ван Бэй и Зоклет', to: 'в Нинь Ван Бэй', cost: 2, good: [1, 2, 3, 4, 5, 6, 7, 8, 9], wet: 'октябрь–декабрь: дожди', tags: { seclusion: 3, sea: 3, chill: 3, spa: 2, islands: 2, kids: 1 },
     why: 'тихие бухты в часе от Нячанга, виллы на воде', eve: 'ужин на закате у воды',
     ideas: [I('день на белом пляже Зоклет', 'sea', 'seclusion', 'kids'), I('вилла над водой в бухте Нинь Ван', 'seclusion', 'spa', 'chill'), I('каяк и снорклинг в бухте', 'islands', 'active'), I('спа-день в резорте', 'spa', 'chill')] },
@@ -287,7 +290,8 @@ const STEPS = [
     ${SLIDERS.map(s => `<div class="bal"><div class="bal-l"><span>${s.l}</span><span>${s.r}</span></div><input type="range" min="0" max="100" step="5" data-bal="${s.id}" value="${S.bal[s.id]}" aria-label="${esc(s.l + ' — ' + s.r)}" style="--v:${S.bal[s.id]}%"></div>`).join('')}
     <fieldset class="q" style="margin-top:18px"><legend>Формат</legend><div class="opts two">${FORMATS.map(f => opt('format', f, S.format === f.id)).join('')}</div></fieldset>` },
   { title: 'Бюджет и сколько дней', hint: 'Бюджет на всё, кроме авиабилетов: жильё, еда, транспорт, развлечения.', render: () => `
-    <div class="q"><span class="ql">Дней в поездке</span><div class="range-wrap"><input type="range" min="3" max="90" step="1" data-k="nights" value="${S.nights}" aria-label="Ночей"><span class="range-val" id="nightsVal">${nightsLabel(S.nights)}</span></div></div>
+    <div class="q"><span class="ql">Дней в поездке</span><div class="range-wrap"><input type="range" min="2" max="90" step="1" data-k="nights" value="${S.nights}" aria-label="Ночей"><span class="range-val" id="nightsVal">${nightsLabel(S.nights)} · ${days()} ${plural(days(), 'день', 'дня', 'дней')}</span></div></div>
+    ${window.__expressHint ? `<p class="hint-box">⚡ Экспресс-гайд за $79 доступен только для поездок на 3–5 дней. Сейчас у вас ${days()} ${plural(days(), 'день', 'дня', 'дней')} — укажите не больше 5 дней или на шаге формата выберите полный гайд, от $129.</p>` : ''}
     <div class="q"><span class="ql">Бюджет без перелёта</span>
       <div class="chips" style="margin-bottom:8px">${[{ id: 'total', label: 'на всех' }, { id: 'person', label: 'на человека' }].map(x => chip('budgetPer', x, S.budgetPer === x.id)).join('')}</div>
       <div class="range-wrap"><input type="range" min="0" max="${BUDGET_STEPS.length - 1}" step="1" data-budget value="${budgetIdx(S.budget)}" aria-label="Бюджет"><span class="range-val" id="budgetVal">${money(S.budget)}${S.budget >= 20000 ? '+' : ''}</span></div>
@@ -303,7 +307,9 @@ const STEPS = [
     <div class="chips">${HELP.map(h => chip('help', h, S.help.includes(h.id))).join('')}</div>` },
   { title: 'Как поедем?', hint: 'Сами по нашему гайду, вместе с нами — или только помощь устроиться.', render: () => {
     const PR = CFG.prices || {};
-    return `<div class="opts">${PACKS.map(p => opt('pack', p, S.pack === p.id, STIER[p.id] ? starterRange(STIER[p.id]) : p.id === 'vip' ? vipFrom() : p.id === 'express' ? money(PR.express.from) : PR[p.id] ? (p.id === 'guide' ? 'от ' + money(PR[p.id].from) : money(PR[p.id].from) + '/день') : '')).join('')}</div>
+    syncExpress();
+    const packs = PACKS.filter(p => p.id !== 'express' || expressOk());
+    return `${!expressOk() ? `<p class="hint-box">⚡ Экспресс-гайд за $79 — только для поездок на 3–5 дней. Для ваших ${days()} ${plural(days(), 'день', 'дня', 'дней')} подойдёт полный гайд, от $129.</p>` : ''}<div class="opts">${packs.map(p => opt('pack', p, S.pack === p.id, STIER[p.id] ? starterRange(STIER[p.id]) : p.id === 'vip' ? vipFrom() : p.id === 'express' ? money(PR.express.from) : PR[p.id] ? (p.id === 'guide' ? 'от ' + money(PR[p.id].from) : money(PR[p.id].from) + '/день') : '')).join('')}</div>
     ${isStarter() ? `<p class="muted small" style="margin:8px 0 0">💡 «${esc(STIER[S.pack].title)}» — ${esc(STARTER.priceLabel || 'ориентировочная цена')} ${starterRange(STIER[S.pack])} ${esc(STIER[S.pack].unit)}. Без гайда и программы по дням.</p>` : ''}<p class="err" data-err></p>
     ${isVip() ? `<p class="muted small" style="margin:8px 0 0">👑 ${esc(VIP.priceLabel)}; ${esc(VIP.priceNote || '')}. Поможем с авиабилетами, отелями, трансферами и поиском экскурсий: всё оформляем на ваше имя, оплата — напрямую поставщикам. Точную стоимость согласуем на созвоне.</p>` : ''}
     <div class="q" id="daysQ" ${S.pack && !isGuideOnly() && !isStarter() && !isVip() ? '' : 'hidden'} style="margin-top:16px"><span class="ql">Сколько дней с нами?</span>${stepper('daysWithUs', 1, 30)}<p class="muted small" id="daysHint"></p></div>
@@ -416,7 +422,8 @@ function estimate() {
   let total = 0, max = 0;
   if (!S.pack) return { total: 0, items };
   const covered = isStarter() ? ((STARTER.covers || {})[S.pack] || []) : [];
-  if (S.pack === 'express') { const g = (get(CFG, 'prices.express.from') || 79) + Math.max(0, stopsList().length - 1) * (CFG.extraCityGuide || 0); total += g; max += g; items.push(['Экспресс-гайд (3–5 дней)', g]); }
+  if (S.pack === 'express' && !expressOk()) { /* длиннее 5 дней — считаем как полный гайд */ const g = guidePrice(); total += g; max += g; items.push(['Персональный гайд (экспресс только до 5 дней)', g]); }
+  else if (S.pack === 'express') { const g = (get(CFG, 'prices.express.from') || 79) + Math.max(0, stopsList().length - 1) * (CFG.extraCityGuide || 0); total += g; max += g; items.push(['Экспресс-гайд (3–5 дней)', g]); }
   else if (S.pack === 'guide') { const g = guidePrice(); total += g; max += g; items.push(['Персональный гайд', g]); }
   else if (isStarter()) { const t = STIER[S.pack]; total += t.from; max += t.to; items.push([`${STARTER.title}: «${t.title}» (${STARTER.priceLabel || 'ориентировочно'})`, t.from]); }
   else if (isVip()) { const v = VIP.from || 0; total += v; max += v; items.push([`${VIP.title}: организация (${VIP.priceNote || 'услуги отдельно'})`, v]); }
@@ -641,7 +648,7 @@ function onInput(e) {
   if (t.hasAttribute('data-budget')) { S.budget = BUDGET_STEPS[+t.value]; $('#budgetVal').textContent = money(S.budget) + (S.budget >= 20000 ? '+' : ''); $('#budgetHint').textContent = budgetHint(); save(); renderAI(); return; }
   const k = t.dataset.k; if (!k) return;
   S[k] = t.type === 'checkbox' ? t.checked : t.type === 'range' || t.type === 'number' ? +t.value : t.value;
-  if (k === 'nights') { $('#nightsVal').textContent = nightsLabel(S.nights); const bh = $('#budgetHint'); if (bh) bh.textContent = budgetHint(); }
+  if (k === 'nights') { $('#nightsVal').textContent = nightsLabel(S.nights) + ' · ' + days() + ' ' + plural(days(), 'день', 'дня', 'дней'); const bh = $('#budgetHint'); if (bh) bh.textContent = budgetHint(); if (syncExpress()) save(); if (window.__expressHint && expressOk()) { window.__expressHint = false; } }
   if (k !== 'consent') save();
   setErr('');
   if (!['name', 'contact', 'email', 'consent', 'payMethod'].includes(k)) renderAI();
@@ -684,7 +691,7 @@ function submit(opts) {
   };
   const done = $('#done');
   done.innerHTML = `<div class="big-ok">🌴</div><h3>Заявка готова — отправьте её нам в Telegram</h3>
-    <p>Номер заявки <b>${id}</b>. Нажмите кнопку: откроется чат с нами, а текст заявки скопируется — останется вставить и отправить. Ответим в течение ${CFG.responseHours || 24} часов.</p>
+    <p>Номер заявки <b>${id}</b>. Нажмите кнопку: текст заявки скопируется, откроется чат с нами — <b>вставьте текст в чат</b> и отправьте. Ответим в течение ${CFG.responseHours || 24} часов.</p>
     <p class="small" id="tgState" style="font-weight:700"></p>
     <div class="cta-row"><button class="btn tg big" type="button" id="sendTg">✈️ Отправить заявку в Telegram</button><a class="btn ghost" href="${esc(wa)}" target="_blank" rel="noopener">💬 или в WhatsApp</a></div>
     <p class="muted small">Сейчас платить не нужно: сначала согласуем программу и точную сумму. ${esc((CFG.payment || {}).payNote || '')}</p>
@@ -824,13 +831,72 @@ function init() {
   $('#wzNext').onclick = () => go(1);
   $('#wzBack').onclick = () => go(-1);
   $('#aiToggle').onclick = () => { if (matchMedia('(min-width:1000px)').matches) return; const p = $('#aiPanel'); p.classList.toggle('collapsed'); $('#aiToggle').setAttribute('aria-expanded', !p.classList.contains('collapsed')); };
-  $$('[data-pick]').forEach(a => a.addEventListener('click', () => { S.pack = a.dataset.pick; if (!isGuideOnly() && !S.daysWithUs) S.daysWithUs = 3; save(); step = STEPS.findIndex(x => x.title === 'Как поедем?'); renderStep(); renderAI(); }));
+  $$('[data-pick]').forEach(a => a.addEventListener('click', () => {
+    const id = a.dataset.pick;
+    if (id === 'express' && !expressOk()) {
+      window.__expressHint = true;
+      S.pack = '';
+      save();
+      step = STEPS.findIndex(x => x.title === 'Бюджет и сколько дней');
+      renderStep(); renderAI();
+      const plan = $('#plan'); if (plan) scrollTo({ top: plan.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' });
+      return;
+    }
+    window.__expressHint = false;
+    S.pack = id; if (!isGuideOnly() && !S.daysWithUs) S.daysWithUs = 3; save(); step = STEPS.findIndex(x => x.title === 'Как поедем?'); renderStep(); renderAI();
+  }));
   if (!matchMedia('(min-width:1000px)').matches) { $('#aiPanel').classList.add('collapsed'); $('#aiToggle').setAttribute('aria-expanded', 'false'); }
   renderStep(); renderAI(true);
+  initNav();
+  revealSwipeHints();
+  loadAnalytics();
   // мобильная панель прячется, когда видна анкета (чтобы не закрывать кнопки)
   const mbar = $('#mbar');
-  if (mbar && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(x => mbar.classList.toggle('hide', x.isIntersecting)), { threshold: 0.05 }).observe($('#plan'));
+  if (mbar && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(x => {
+    mbar.classList.toggle('hide', x.isIntersecting);
+    document.body.classList.toggle('mbar-hidden', x.isIntersecting);
+  }), { threshold: 0.05 }).observe($('#plan'));
+}
+function initNav() {
+  const btn = $('#navToggle'), menu = $('#mobNav');
+  if (!btn || !menu) return;
+  const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Открыть меню'); document.body.classList.remove('nav-open'); };
+  const open = () => { menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-label', 'Закрыть меню'); document.body.classList.add('nav-open'); };
+  btn.addEventListener('click', () => { menu.hidden ? open() : close(); });
+  menu.addEventListener('click', e => { if (e.target.closest('a')) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  addEventListener('hashchange', close);
+}
+function revealSwipeHints() {
+  const mark = (el, hint) => {
+    if (!el || !hint) return;
+    const show = () => { hint.hidden = el.scrollWidth <= el.clientWidth + 8; };
+    show(); addEventListener('resize', show);
+  };
+  mark($('.compare-wrap'), $('.compare-hint'));
+  mark($('#pgTabs'), document.querySelector('#programs .swipe-hint'));
+}
+function loadAnalytics() {
+  const a = CFG.analytics || {};
+  const ym = String(a.yandexMetrikaId || '').trim();
+  const ga = String(a.googleAnalyticsId || '').trim();
+  if (ym && /^\d+$/.test(ym)) {
+    window.dataLayer = window.dataLayer || [];
+    const st = document.createElement('script');
+    st.text = `(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return;}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');ym(${ym},'init',{ssr:true,clickmap:true,referrer:document.referrer,accurateTrackBounce:true,trackLinks:true});`;
+    document.head.appendChild(st);
+    const nos = document.createElement('noscript');
+    nos.innerHTML = '<div><img src="https://mc.yandex.ru/watch/' + ym + '" style="position:absolute;left:-9999px" alt=""></div>';
+    document.body.appendChild(nos);
+  }
+  if (ga && /^(G|GT|UA)-/.test(ga)) {
+    const s1 = document.createElement('script'); s1.async = true; s1.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga);
+    document.head.appendChild(s1);
+    const s2 = document.createElement('script');
+    s2.text = "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','" + ga.replace(/[^A-Za-z0-9_-]/g, '') + "');";
+    document.head.appendChild(s2);
+  }
 }
 document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();
-window.__tours = { S: () => S, set: o => { S = Object.assign(clone(DEF), o); }, tier, buildPlan, buildProgram, programText, estimate, planText, ranked, stopsList };
+window.__tours = { S: () => S, set: o => { S = Object.assign(clone(DEF), o); }, tier, buildPlan, buildProgram, programText, estimate, planText, ranked, stopsList, expressOk, days, submit };
 })();
