@@ -570,3 +570,30 @@ body.nav-open{overflow:hidden}
 body.nav-open .topbar{z-index:46}
 body.nav-open .mbar,body.nav-open .fab-tg{visibility:hidden;pointer-events:none}
 .mob-nav .ghost-tg{background:#fff;color:#1d8fd0;border:2px solid #2aabee}
+
+/* ===== Сколько стоит отдых (карточки по уровням) ===== */
+.costs-caption{margin:6px 0 0;font-size:.95rem}
+.costs-caption b{color:var(--sea2)}
+.cost-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:20px}
+@media (min-width:640px){.cost-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:960px){.cost-grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1400px){.cost-grid{grid-template-columns:repeat(5,1fr);gap:12px}}
+.cost-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 6px 18px -14px rgba(12,59,70,.5)}
+.cost-card header{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center}
+.cost-card .ct{font-size:1.6rem;grid-row:span 2}
+.cost-card h3{margin:0;font-family:Unbounded;font-size:1.05rem}
+.cost-card header p{margin:0;font-size:.82rem;color:var(--muted,#5b7480)}
+.cost-total{margin:0;padding:10px 12px;background:var(--foam);border-radius:12px;display:flex;flex-direction:column;gap:2px}
+.cost-total small{font-size:.75rem;color:var(--muted,#5b7480)}
+.cost-total b{font-family:Unbounded;font-size:1.45rem;color:var(--sea2)}
+.cost-total span{font-size:.82rem}
+.cost-card dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:.88rem}
+.cost-card dt{color:#35505b}
+.cost-card dd{margin:0;text-align:right}
+.cost-card dd small{display:block;font-size:.72rem;color:var(--muted,#5b7480);max-width:170px;margin-left:auto}
+.cost-card details{font-size:.85rem;border-top:1px dashed var(--line);padding-top:8px}
+.cost-card summary{cursor:pointer;font-weight:700;color:var(--sea2)}
+.cost-card details dl{margin-top:8px}
+.cost-nolimit{margin:0;font-weight:800;font-size:.8rem;color:#8a3ffc}
+.cost-card.lv-luxury{border-color:#c79bf2;background:linear-gradient(180deg,#fff,#faf5ff)}
+.costs-more{margin-top:10px}

@@ -65,9 +65,15 @@ function fillStatic() {
     <div class="vip-foot"><p class="pack-note">${esc(v.note || '')}</p><a class="btn primary" href="#plan" data-pick="vip">Обсудить VIP</a></div>`; } }
   if (al) al.innerHTML = (CFG.addons || []).map(a => `<div class="addon"><span class="ti">${ADDON_ICON[a.id] || '➕'}</span><div><b>${esc(a.title)}</b><small>${esc(a.note || '')}</small></div><div class="ap">${addonPrice(a)}<small>${esc(a.unit || '')}</small></div></div>`).join('');
 }
-const ADDON_ICON = { visa: '🛂', housing: '🏠', car: '🚗', bike: '🛵', transfer: '✈️', cash: '📶', flights: '🎫' };
-const addonPrice = a => a.price ? money(a.price) : (a.priceText || 'бесплатно');
-const addonCost = a => a.extraPerPerson ? a.price + Math.max(0, people() - (a.baseFor || 2)) * a.extraPerPerson : a.perPerson ? a.price * people() : a.price;
+const ADDON_ICON = { visa: '🛂', housing: '🏠', car: '🚗', bike: '🛵', transfer: '✈️', cash: '📶', flights: '🎫', hotels: '🏨' };
+const addonPrice = a => a.price ? (a.perLeg || a.perCity ? 'от ' : '') + money(a.price) : (a.priceText || 'бесплатно');
+const addonCost = a => {
+  let v = a.extraPerPerson ? a.price + Math.max(0, people() - (a.baseFor || 2)) * a.extraPerPerson : a.perPerson ? a.price * people() : a.price;
+  if (a.perLeg) v *= Math.max(1, S.flightLegs || 2);                  // за каждый перелёт (направление)
+  if (a.perCity) v *= Math.max(1, stopsList().length);                // за каждый город
+  return v;
+};
+const addonLabel = a => a.perLeg ? `${a.title}: ${Math.max(1, S.flightLegs || 2)} ${plural(Math.max(1, S.flightLegs || 2), 'перелёт', 'перелёта', 'перелётов')} (билеты оплачиваете сами)` : a.perCity ? `${a.title}: ${Math.max(1, stopsList().length)} ${plural(Math.max(1, stopsList().length), 'город', 'города', 'городов')} (проживание оплачиваете сами)` : a.title;
 const isGuideOnly = () => S.pack === 'guide' || S.pack === 'express';
 const expressOk = () => days() <= 5;
 function syncExpress() { if (S.pack === 'express' && !expressOk()) { S.pack = 'guide'; return true; } return false; }
@@ -105,7 +111,7 @@ const FORMATS = [
   { id: 'work', icon: '💻', label: 'Удалёнка + отдых', sub: 'нужен интернет и рабочее место' }
 ];
 const HELP = [
-  { id: 'hotels', label: '🏨 Отели и авиабилеты', addon: 'flights' }, { id: 'housing', label: '🏠 Жильё на зимовку (все агрегаторы)', addon: 'housing' },
+  { id: 'flights', label: '🎫 Помощь с авиабилетами', addon: 'flights' }, { id: 'hotels', label: '🏨 Подбор и бронь отелей', addon: 'hotels' }, { id: 'housing', label: '🏠 Жильё на зимовку (все агрегаторы)', addon: 'housing' },
   { id: 'car', label: '🚗 Аренда машины', addon: 'car' }, { id: 'bike', label: '🛵 Аренда байка', addon: 'bike' },
   { id: 'transfer', label: '✈️ Встреча в аэропорту', addon: 'transfer' }, { id: 'cash', label: '📶 SIM и наличные / обмен', addon: 'cash' },
   { id: 'visa', label: '🛂 E-visa', addon: 'visa' }, { id: 'districts', label: '🗺️ Показать районы Нячанга' },
@@ -216,12 +222,12 @@ const MONTHS_IN = ['январе', 'феврале', 'марте', 'апреле
 
 /* ---------------- состояние ---------------- */
 const KEY = 'tours-draft-v2';
-const DEF = { concepts: [], bal: { act: 40, party: 30, city: 35 }, budget: 2000, budgetPer: 'total', nights: 10, startDate: '', flexible: false, format: 'vacation',
+const DEF = { concepts: [], bal: { act: 40, party: 30, city: 35 }, budget: 0, budgetTouched: false, flightLegs: 2, budgetPer: 'total', nights: 10, startDate: '', flexible: false, format: 'vacation',
   adults: 2, kids: 0, kidsAges: '', citizenship: 'ru', places: [], help: [], pack: '', daysWithUs: 3, addons: [], dream: '',
   name: '', messenger: 'telegram', contact: '', email: '', payMethod: '', consent: false };
 const clone = o => JSON.parse(JSON.stringify(o));
 let S = clone(DEF);
-try { const sv = JSON.parse(localStorage.getItem(KEY) || '{}'); Object.assign(S, sv); S.bal = Object.assign(clone(DEF.bal), sv.bal || {}); } catch (e) {}
+try { const sv = JSON.parse(localStorage.getItem(KEY) || '{}'); Object.assign(S, sv); if (sv.budgetTouched === undefined) S.budgetTouched = !!sv.budget && sv.budget !== 2000; S.bal = Object.assign(clone(DEF.bal), sv.bal || {}); } catch (e) {}
 S.consent = false;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 let step = 0;
@@ -230,8 +236,33 @@ let step = 0;
 const people = () => S.adults + S.kids;
 const days = () => S.nights + 1;
 function perPersonDay() { const tot = S.budgetPer === 'person' ? S.budget * people() : S.budget; return tot / people() / days(); }
-function tier() { const d = perPersonDay(); return d < 45 ? 'eco' : d < 120 ? 'comfort' : 'premium'; }
-const TIER = { eco: '🎒 Эконом', comfort: '🏨 Комфорт', premium: '🌺 Премиум' };
+/* ---------------- реальные цены на месте (config.js → costs) и бюджет по умолчанию ---------------- */
+const BUDGET_STEPS = (() => { const a = []; const r = (from, to, st) => { for (let v = from; v <= to; v += st) a.push(v); }; r(100, 2000, 100); r(2250, 5000, 250); r(5500, 10000, 500); r(11000, 20000, 1000); r(22500, 50000, 2500); r(55000, 100000, 5000); return a; })();
+const COSTS = CFG.costs || { levels: [] };
+const LEVELS = COSTS.levels || [];
+const lvlNo = l => l.food + l.transport + l.activities;                 // без жилья, на человека в день
+const lvlAll = l => lvlNo(l) + l.lodging.from / 2;                       // с жильём (ночь на двоих ÷ 2)
+const lvlNow = l => lvlNo(l) + (l.lodging.from / 2) * S.nights / days(); // то же для текущей длины поездки (ночей на одну меньше, чем дней)
+const lvlById = id => LEVELS.find(l => l.id === id) || LEVELS[1] || LEVELS[0] || null;
+function snapUp(v) { const i = BUDGET_STEPS.findIndex(x => x >= v); return i < 0 ? BUDGET_STEPS[BUDGET_STEPS.length - 1] : BUDGET_STEPS[i]; }
+// бюджет по умолчанию = уровень «Комфорт» × люди × (ночи × жильё/2 + дни × остальное), без перелёта и без наших услуг
+function defaultBudget() {
+  const l = lvlById(COSTS.defaultLevel); if (!l) return 0;
+  const perPerson = S.nights * l.lodging.from / 2 + days() * lvlNo(l);
+  return snapUp(S.budgetPer === 'person' ? perPerson : perPerson * people());
+}
+function tier() { const d = perPersonDay(); let t = LEVELS[0]; LEVELS.forEach(l => { if (d >= lvlNow(l)) t = l; }); return t ? t.id : 'eco'; }
+const TIER = Object.fromEntries(LEVELS.map(l => [l.id, l.tier + ' ' + l.name]));
+if (!S.budgetTouched || !S.budget) S.budget = defaultBudget();
+// пересчёт «Комфорта» при смене людей/ночей, пока человек сам не двигал ползунок
+function autoBudget() {
+  if (S.budgetTouched) return;
+  S.budget = defaultBudget();
+  const r = $('[data-budget]'); if (r) r.value = budgetIdx(S.budget);
+  const v = $('#budgetVal'); if (v) v.textContent = budgetLabel();
+  const bh = $('#budgetHint'); if (bh) bh.innerHTML = budgetHint();
+}
+const budgetLabel = () => money(S.budget) + (S.budget >= BUDGET_STEPS[BUDGET_STEPS.length - 1] ? '+' : '');
 function profile() {
   const w = {}; CONCEPTS.forEach(c => w[c.id] = S.concepts.includes(c.id) ? 1 : 0);
   const b = S.bal, a = b.act / 100, pa = b.party / 100, ci = b.city / 100;
@@ -292,11 +323,12 @@ const chip = (group, it, on, extra = '') => `<button type="button" class="chip" 
 const opt = (group, it, on, right = '') => `<button type="button" class="opt" data-g="${group}" data-v="${it.id}" aria-pressed="${on}"><span class="oi">${it.icon || ''}</span><span><b>${esc(it.label)}</b><small>${esc(it.sub || '')}</small></span>${right ? `<span class="op">${right}</span>` : ''}</button>`;
 const stepper = (key, min, max) => `<div class="stepper" data-step="${key}" data-min="${min}" data-max="${max}"><button type="button" data-d="-1" aria-label="меньше">−</button><output>${S[key]}</output><button type="button" data-d="1" aria-label="больше">+</button></div>`;
 const nightsLabel = n => n >= 90 ? '90+ ночей' : n + ' ' + plural(n, 'ночь', 'ночи', 'ночей');
-const BUDGET_STEPS = [300, 500, 700, 1000, 1300, 1600, 2000, 2500, 3000, 3500, 4000, 5000, 6000, 7000, 8000, 10000, 12000, 15000, 20000];
 const budgetIdx = v => { let i = BUDGET_STEPS.findIndex(x => x >= v); return i < 0 ? BUDGET_STEPS.length - 1 : i; };
 function budgetHint() {
-  const d = perPersonDay();
-  return `≈ ${money(d)} на человека в день · ${TIER[tier()]}`;
+  const d = perPersonDay(), l = lvlById(COSTS.defaultLevel), t = LEVELS.find(x => x.id === tier());
+  const base = `≈ ${money(d)} на человека в день · ${TIER[tier()] || ''}`;
+  if (!l) return base;
+  return base + (S.budgetTouched ? '' : `<br>Подставили уровень «${esc(l.name)}»: ${people()} ${plural(people(), 'человек', 'человека', 'человек')} × ${nightsLabel(S.nights)} по реальным ценам Нячанга (жильё от ${money(l.lodging.from)} за ночь на двоих, еда от ${money(l.food)} в день, транспорт и развлечения). Подвиньте ползунок, если хотите иначе. <a href="#costs">Все уровни и цены</a>`);
 }
 
 const STEPS = [
@@ -308,12 +340,12 @@ const STEPS = [
   { title: 'Найдём ваш баланс', hint: 'Подвиньте ползунки — где вы между крайностями?', render: () => `
     ${SLIDERS.map(s => `<div class="bal"><div class="bal-l"><span>${s.l}</span><span>${s.r}</span></div><input type="range" min="0" max="100" step="5" data-bal="${s.id}" value="${S.bal[s.id]}" aria-label="${esc(s.l + ' — ' + s.r)}" style="--v:${S.bal[s.id]}%"></div>`).join('')}
     <fieldset class="q" style="margin-top:18px"><legend>Формат</legend><div class="opts two">${FORMATS.map(f => opt('format', f, S.format === f.id)).join('')}</div></fieldset>` },
-  { title: 'Бюджет и сколько дней', hint: 'Бюджет на всё, кроме авиабилетов: жильё, еда, транспорт, развлечения.', render: () => `
+  { title: 'Бюджет и сколько дней', hint: 'Только траты на месте: жильё, еда, транспорт, развлечения. Без авиабилетов и без стоимости наших услуг.', render: () => `
     <div class="q"><span class="ql">Дней в поездке</span><div class="range-wrap"><input type="range" min="2" max="90" step="1" data-k="nights" value="${S.nights}" aria-label="Ночей"><span class="range-val" id="nightsVal">${nightsLabel(S.nights)} · ${days()} ${plural(days(), 'день', 'дня', 'дней')}</span></div></div>
     ${window.__expressHint ? `<p class="hint-box">⚡ Экспресс-гайд за $79 доступен только для поездок на 3–5 дней. Сейчас у вас ${days()} ${plural(days(), 'день', 'дня', 'дней')} — укажите не больше 5 дней или на шаге формата выберите полный гайд, от $129.</p>` : ''}
-    <div class="q"><span class="ql">Бюджет без перелёта</span>
+    <div class="q"><span class="ql">Бюджет на месте — без перелёта и без наших услуг</span>
       <div class="chips" style="margin-bottom:8px">${[{ id: 'total', label: 'на всех' }, { id: 'person', label: 'на человека' }].map(x => chip('budgetPer', x, S.budgetPer === x.id)).join('')}</div>
-      <div class="range-wrap"><input type="range" min="0" max="${BUDGET_STEPS.length - 1}" step="1" data-budget value="${budgetIdx(S.budget)}" aria-label="Бюджет"><span class="range-val" id="budgetVal">${money(S.budget)}${S.budget >= 20000 ? '+' : ''}</span></div>
+      <div class="range-wrap"><input type="range" min="0" max="${BUDGET_STEPS.length - 1}" step="1" data-budget value="${budgetIdx(S.budget)}" aria-label="Бюджет"><span class="range-val" id="budgetVal">${budgetLabel()}</span></div>
       <p class="muted small" id="budgetHint" style="margin:6px 0 0">${budgetHint()}</p></div>
     <div class="row2"><label class="f"><span>Примерная дата начала</span><input type="date" data-k="startDate" value="${esc(S.startDate)}"></label>
     <label class="check" style="align-self:end"><input type="checkbox" data-k="flexible" ${S.flexible ? 'checked' : ''}> Даты гибкие</label></div>` },
@@ -332,7 +364,9 @@ const STEPS = [
     ${isStarter() ? `<p class="muted small" style="margin:8px 0 0">💡 «${esc(STIER[S.pack].title)}» — ${esc(STARTER.priceLabel || 'ориентировочная цена')} ${starterRange(STIER[S.pack])} ${esc(STIER[S.pack].unit)}. Без гайда и программы по дням.</p>` : ''}<p class="err" data-err></p>
     ${isVip() ? `<p class="muted small" style="margin:8px 0 0">👑 ${esc(VIP.priceLabel)}; ${esc(VIP.priceNote || '')}. Поможем с авиабилетами, отелями, трансферами и поиском экскурсий: всё оформляем на ваше имя, оплата — напрямую поставщикам. Точную стоимость согласуем на созвоне.</p>` : ''}
     <div class="q" id="daysQ" ${S.pack && !isGuideOnly() && !isStarter() && !isVip() ? '' : 'hidden'} style="margin-top:16px"><span class="ql">Сколько дней с нами?</span>${stepper('daysWithUs', 1, 30)}<p class="muted small" id="daysHint"></p></div>
-    <fieldset class="q" style="margin-top:12px"><legend>Дополнительно</legend><div class="chips">${(CFG.addons || []).map(a => chip('addons', { id: a.id, label: (ADDON_ICON[a.id] || '') + ' ' + a.title + ' · ' + addonPrice(a) }, S.addons.includes(a.id))).join('')}</div></fieldset>`; },
+    <fieldset class="q" style="margin-top:12px"><legend>Дополнительно</legend><div class="chips">${(CFG.addons || []).map(a => chip('addons', { id: a.id, label: (ADDON_ICON[a.id] || '') + ' ' + a.title + ' · ' + addonPrice(a) }, S.addons.includes(a.id))).join('')}</div>
+      <div class="q" id="legsQ" ${S.addons.includes('flights') ? '' : 'hidden'} style="margin-top:12px"><span class="ql">Сколько перелётов (направлений)?</span>${stepper('flightLegs', 1, 8)}<p class="muted small">Туда и обратно — 2 перелёта. Цена помощи — от $25 за перелёт на 1–2 человека, +$8 за каждого следующего. Билеты вы оплачиваете сами напрямую авиакомпании, мы берём деньги только за подбор.</p></div>
+      <p class="muted small" id="hotelsQ" ${S.addons.includes('hotels') ? '' : 'hidden'} style="margin:10px 0 0">🏨 Подбор отелей — от $25 за один город (каждый следующий город тоже от $25), город = каждая остановка вашего маршрута. Проживание вы оплачиваете сами напрямую, мы берём деньги только за подбор.</p></fieldset>`; },
     valid: () => S.pack ? '' : 'Выберите формат поездки' },
   { title: 'Расскажите о поездке мечты', hint: 'Своими словами: что важно, чего боитесь, что точно хотите увидеть.', render: () => `
     <div class="dream-ideas">${DREAMS.map(d => `<button type="button" data-idea="${esc(d)}">+ ${esc(d)}</button>`).join('')}</div>
@@ -453,7 +487,7 @@ function estimate() {
     items.push([`${S.pack === 'full' ? 'Полное' : 'Частичное'} сопровождение, ${d} ${plural(d, 'день', 'дня', 'дней')}`, (p.from + extra) * d]);
     items.push(['Гайд по всей поездке (🎁 входит)', 0]);
   }
-  (CFG.addons || []).filter(a => S.addons.includes(a.id) && !covered.includes(a.id)).forEach(a => { const v = addonCost(a); total += v; max += v; items.push([a.title, v]); });
+  (CFG.addons || []).filter(a => S.addons.includes(a.id) && !covered.includes(a.id)).forEach(a => { const v = addonCost(a); total += v; max += v; items.push([addonLabel(a), v]); });
   return { total, max: Math.max(max, total), items };
 }
 function seasonNotes(stops) {
@@ -471,11 +505,14 @@ function visaNotes(stops) {
 }
 function budgetNotes(stops) {
   const t = tier(), d = perPersonDay(), out = [];
-  const dear = stops.filter(s => P[s].cost >= 2);
+  const dear = stops.filter(s => P[s].cost >= 2), l = LEVELS.find(x => x.id === t);
   if (t === 'eco' && dear.length) out.push(`При ${money(d)} в день на человека ${dear.map(s => P[s].name).join(', ')} — впритык; подскажем, где сэкономить.`);
-  if (t === 'premium') out.push('Бюджет позволяет виллы, частного водителя и рестораны — добавим «вау»-моменты.');
-  if (t === 'comfort') out.push('Хватит на хорошие отели 3–4*, кафе и такси/Grab.');
-  if (t === 'eco' && !dear.length) out.push('Реально: гестхаусы, стритфуд, байк — и ещё останется на острова.');
+  if (t === 'eco' && !dear.length) out.push('Реально: хостелы и отели 2–3★, местные кафе, Grab и автобус; на острова денег хватит.');
+  if (t === 'comfort') out.push('Хватит на хороший 3★ или апартаменты, кафе и рестораны, Grab.');
+  if (t === 'comfortplus') out.push('Хватит на 4★ у моря, рестораны, Grab или байк и платные экскурсии.');
+  if (t === 'premium') out.push('Хватит на 5★ в городе, рестораны отелей и частные поездки — добавим «вау»-моменты.');
+  if (t === 'luxury') out.push('Бюджет позволяет курорты и виллы с бассейном — добавим «вау»-моменты.');
+  if (l) out.push(`Цены на месте для уровня «${l.name}»: жильё от ${money(l.lodging.from)} за ночь на двоих, итого от ${money(Math.round(lvlAll(l)))} на человека в день с жильём (без перелёта и наших услуг).`);
   return out;
 }
 function title(stops) {
@@ -645,9 +682,11 @@ function onClick(e) {
       const i = S[g].indexOf(v); i >= 0 ? S[g].splice(i, 1) : S[g].push(v);
       if (g === 'help') { const h = HELP.find(x => x.id === v); if (h && h.addon) { const on = S.help.includes(v), ai = S.addons.indexOf(h.addon); if (on && ai < 0) S.addons.push(h.addon); if (!on && ai >= 0) S.addons.splice(ai, 1); } }
     } else S[g] = v;
+    if (g === 'budgetPer') autoBudget();
     save();
     if (['messenger', 'pack', 'places', 'budgetPer'].includes(g)) renderStep();
     else $$(`[data-g="${g}"]`).forEach(x => x.setAttribute('aria-pressed', Array.isArray(S[g]) ? S[g].includes(x.dataset.v) : S[g] === x.dataset.v));
+    const lq = $('#legsQ'); if (lq) lq.hidden = !S.addons.includes('flights'); const hq = $('#hotelsQ'); if (hq) hq.hidden = !S.addons.includes('hotels');
     setErr(''); renderAI(); return;
   }
   const sb = e.target.closest('[data-step] button');
@@ -656,6 +695,7 @@ function onClick(e) {
     S[k] = Math.max(+wr.dataset.min, Math.min(+wr.dataset.max, S[k] + +sb.dataset.d));
     $('output', wr).textContent = S[k];
     if (k === 'kids') $('#kidsAgesF').hidden = !S.kids;
+    if (k === 'adults' || k === 'kids') autoBudget();
     save(); updateDaysHint(); renderAI(); return;
   }
   const idea = e.target.closest('[data-idea]');
@@ -664,10 +704,10 @@ function onClick(e) {
 function onInput(e) {
   const t = e.target;
   if (t.dataset.bal) { S.bal[t.dataset.bal] = +t.value; t.style.setProperty('--v', t.value + '%'); save(); renderAI(); return; }
-  if (t.hasAttribute('data-budget')) { S.budget = BUDGET_STEPS[+t.value]; $('#budgetVal').textContent = money(S.budget) + (S.budget >= 20000 ? '+' : ''); $('#budgetHint').textContent = budgetHint(); save(); renderAI(); return; }
+  if (t.hasAttribute('data-budget')) { S.budget = BUDGET_STEPS[+t.value]; S.budgetTouched = true; $('#budgetVal').textContent = budgetLabel(); $('#budgetHint').innerHTML = budgetHint(); save(); renderAI(); return; }
   const k = t.dataset.k; if (!k) return;
   S[k] = t.type === 'checkbox' ? t.checked : t.type === 'range' || t.type === 'number' ? +t.value : t.value;
-  if (k === 'nights') { $('#nightsVal').textContent = nightsLabel(S.nights) + ' · ' + days() + ' ' + plural(days(), 'день', 'дня', 'дней'); const bh = $('#budgetHint'); if (bh) bh.textContent = budgetHint(); if (syncExpress()) save(); if (window.__expressHint && expressOk()) { window.__expressHint = false; } }
+  if (k === 'nights') { $('#nightsVal').textContent = nightsLabel(S.nights) + ' · ' + days() + ' ' + plural(days(), 'день', 'дня', 'дней'); autoBudget(); const bh = $('#budgetHint'); if (bh) bh.innerHTML = budgetHint(); if (syncExpress()) save(); if (window.__expressHint && expressOk()) { window.__expressHint = false; } }
   if (k !== 'consent') save();
   setErr('');
   if (!['name', 'contact', 'email', 'consent', 'payMethod'].includes(k)) renderAI();
@@ -679,13 +719,13 @@ function orderText(o) {
   L.push(`Имя: ${S.name}`, `Связь: ${({ telegram: 'Telegram', whatsapp: 'WhatsApp', call: 'Звонок' })[S.messenger]} ${S.contact}${S.email ? ', ' + S.email : ''}`);
   L.push(`Концепция: ${S.concepts.map(c => CNAME[c].label.replace(/\u00AD/g, '')).join(', ') || (isStarter() ? 'только «' + STARTER.title + '»' : '—')}`);
   L.push(`Баланс: активность ${S.bal.act}%, тусовки ${S.bal.party}%, города/места ${S.bal.city}%`);
-  L.push(`Бюджет без перелёта: ${money(S.budget)} ${S.budgetPer === 'person' ? 'на человека' : 'на всех'} (≈ ${money(perPersonDay())}/чел./день, ${TIER[tier()]})`);
+  L.push(`Бюджет на месте (без перелёта и без наших услуг): ${money(S.budget)} ${S.budgetPer === 'person' ? 'на человека' : 'на всех'} (≈ ${money(perPersonDay())}/чел./день, ${TIER[tier()]})`);
   L.push(`Даты: ${S.startDate || 'не указаны'}${S.flexible ? ' (гибко)' : ''}, ${nightsLabel(S.nights)}, формат: ${(FORMATS.find(f => f.id === S.format) || {}).label}`);
   L.push(`Кто: ${S.adults} взр.${S.kids ? ', ' + S.kids + ' дет. ' + S.kidsAges : ''}; гражданство: ${(CITIZEN.find(c => c.id === S.citizenship) || {}).label}`);
   L.push(`Места: ${S.places.length ? S.places.map(p => P[p].name).join(', ') : 'рекомендация ИИ — ' + stopsList().map(p => P[p].name).join(', ')}`);
   L.push(`Помощь: ${S.help.map(i => (HELP.find(x => x.id === i) || {}).label).join(', ') || '—'}`);
   L.push(`Пакет: ${(PACKS.find(p => p.id === S.pack) || {}).label}${isStarter() ? ' (без гайда), ' + (STARTER.priceLabel || 'ориентировочно') + ' ' + starterRange(STIER[S.pack]) : isVip() ? ' — ' + VIP.priceLabel + ', ' + (VIP.priceNote || '') : !isGuideOnly() ? ', дней с нами: ' + S.daysWithUs : ''}`);
-  L.push(`Доп.: ${(CFG.addons || []).filter(a => S.addons.includes(a.id)).map(a => a.title).join(', ') || '—'}`);
+  L.push(`Доп.: ${(CFG.addons || []).filter(a => S.addons.includes(a.id)).map(a => addonLabel(a)).join(', ') || '—'}`);
   L.push(`Оплата: ${((get(CFG, 'payment.methods') || []).find(m => m.id === S.payMethod) || {}).title || 'обсудим'}; ориентир: от ${money(o.estimate.total)}`);
   if (S.dream.trim()) L.push('', 'Мечта: ' + S.dream.trim());
   L.push('', '— ИИ-черновик —', o.planText);
@@ -699,7 +739,7 @@ function orderSummary(o) {
     `Пакет: ${cut(pk, 40)}${isStarter() || isVip() || isGuideOnly() ? '' : ', дней с нами: ' + S.daysWithUs}`,
     `Даты: ${S.startDate || 'не указаны'}${S.flexible ? ' (гибко)' : ''}, ${nightsLabel(S.nights)}; формат: ${cut((FORMATS.find(f => f.id === S.format) || {}).label, 30)}`,
     `Людей: ${S.adults} взр.${S.kids ? ' + ' + S.kids + ' дет.' : ''}`,
-    `Бюджет без перелёта: ${money(S.budget)} ${S.budgetPer === 'person' ? 'на человека' : 'на всех'} (≈ ${money(perPersonDay())}/чел./день, ${TIER[tier()]})`,
+    `Бюджет на месте (без перелёта и без наших услуг): ${money(S.budget)} ${S.budgetPer === 'person' ? 'на человека' : 'на всех'} (≈ ${money(perPersonDay())}/чел./день, ${TIER[tier()]})`,
     `Интересы: ${cut(interests, 220) || '—'}`,
     `Места: ${cut(S.places.length ? S.places.map(p => P[p].name).join(', ') : stopsList().map(p => P[p].name).join(', '), 120)}`,
     `Ориентир по нашим услугам: от ${money(o.estimate.total)}`];
@@ -853,8 +893,35 @@ function renderVideos() {
 }
 
 /* ---------------- init ---------------- */
+/* ---------------- блок «Сколько стоит отдых в Нячанге» (config.js → costs) ---------------- */
+function renderCosts() {
+  const box = $('#costGrid'); if (!box || !LEVELS.length) return;
+  const set = (id, t) => { const e = $(id); if (e) e.textContent = t || ''; };
+  set('#costsTitle', COSTS.title); set('#costsLead', COSTS.lead); set('#costsCap1', COSTS.captionTop); set('#costsCap2', COSTS.captionSeason);
+  const m = n => money(Math.round(n));
+  box.innerHTML = LEVELS.map(l => `<article class="cost-card lv-${esc(l.id)}">
+    <header><span class="ct">${esc(l.tier)}</span><h3>${esc(l.name)}</h3><p>${esc(l.desc)}</p></header>
+    <p class="cost-total"><small>с жильём, на человека в день</small><b>от ${m(lvlAll(l))}</b><span>без жилья — от ${m(lvlNo(l))}</span></p>
+    <dl>
+      <dt>🏨 Жильё, ночь на двоих</dt><dd><b>от ${money(l.lodging.from)}</b>${l.noLimit ? '<small>без верхнего предела: ' + esc(l.lodging.typical) + '</small>' : '<small>обычно ' + esc(l.lodging.typical) + '</small>'}</dd>
+      <dt>🍜 Еда, в день</dt><dd><b>от ${money(l.food)}</b></dd>
+      <dt>🛵 Транспорт, в день</dt><dd><b>от ${money(l.transport)}</b></dd>
+      <dt>🎟️ Развлечения, в день</dt><dd><b>от ${money(l.activities)}</b></dd>
+    </dl>
+    <details><summary>Ещё: трансфер, острова, VinWonders, спа, Далат</summary><dl>
+      <dt>✈️ Камрань → город</dt><dd>${esc(l.airport)}</dd>
+      <dt>🏝️ Острова</dt><dd>${esc(l.island)}</dd>
+      <dt>🎡 VinWonders</dt><dd>${esc(l.vinwonders)}</dd>
+      <dt>💆 Массаж / спа</dt><dd>${esc(l.spa)}</dd>
+      <dt>⛰️ Далат за день</dt><dd>${esc(l.dalat)}</dd>
+    </dl></details>
+    ${l.noLimit ? '<p class="cost-nolimit">Верхнего предела нет</p>' : ''}
+  </article>`).join('');
+  set('#costsNote', [COSTS.simNote, 'Развлечения «в среднем» — одна платная активность через день. ' + (COSTS.sourcesNote || '')].filter(Boolean).join(' '));
+}
+
 function init() {
-  fillStatic();
+  fillStatic(); renderCosts();
   try { heroFx(); } catch (e) { console.warn(e); }
   try { initPrograms(); } catch (e) { console.warn(e); }
   try { renderStarter(); renderVideos(); } catch (e) { console.warn(e); }
