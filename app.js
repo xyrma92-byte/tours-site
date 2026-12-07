@@ -10,10 +10,12 @@ const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&a
 const money = n => CUR + Math.round(n).toLocaleString('ru-RU');
 const plural = (n, a, b, c) => { n = Math.abs(n) % 100; const n1 = n % 10; if (n > 10 && n < 20) return c; if (n1 > 1 && n1 < 5) return b; if (n1 === 1) return a; return c; };
 const get = (o, path) => path.split('.').reduce((x, k) => (x || {})[k], o);
-// ссылка на чат с готовым текстом; длинный текст обрезаем, чтобы ссылка не ломалась
-const TG_MAX = 12000; // длина закодированного текста в URL (~2000 знаков кириллицы, меньше лимита сообщения 4096)
-function tgText(text) {
-  const tail = '\n…\n(полная заявка скопирована — вставьте её следующим сообщением)';
+// ссылка на чат с готовым текстом: t.me отвечает 404/400 на длинных адресах (проверено: 200 при ~3900 знаков, 400 при ~5900),
+// поэтому в ?text= кладём ТОЛЬКО короткое резюме (закодированное ≤ TG_MAX), а полный текст копируем в буфер
+const TG_MAX = 2500; // длина закодированного текста в URL
+const TG_TAIL = '\n…\n(полный текст заявки — следующим сообщением)';
+function tgText(text, tail) {
+  tail = tail == null ? TG_TAIL : tail;
   if (encodeURIComponent(text).length <= TG_MAX) return { text, cut: false };
   let lo = 0, hi = text.length;
   while (lo < hi) { const m = (lo + hi + 1) >> 1; if (encodeURIComponent(text.slice(0, m) + tail).length <= TG_MAX) lo = m; else hi = m - 1; }
@@ -689,34 +691,50 @@ function orderText(o) {
   L.push('', '— ИИ-черновик —', o.planText);
   return L.join('\n');
 }
+function orderSummary(o) {
+  const cut = (v, n) => { v = String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); return v.length > n ? v.slice(0, n - 1) + '…' : v; };
+  const pk = (PACKS.find(p => p.id === S.pack) || {}).label || '—';
+  const interests = (S.concepts.map(c => CNAME[c].label.replace(/\u00AD/g, '')).concat(S.help.map(i => ((HELP.find(x => x.id === i) || {}).label || '').replace(/^\S+\s/, '')).filter(Boolean))).slice(0, 8).join(', ');
+  const L = [`Заявка ${o.id}`, `Имя: ${cut(S.name, 40)}`, `Связь: ${({ telegram: 'Telegram', whatsapp: 'WhatsApp', call: 'Звонок' })[S.messenger]} ${cut(S.contact, 40)}`,
+    `Пакет: ${cut(pk, 40)}${isStarter() || isVip() || isGuideOnly() ? '' : ', дней с нами: ' + S.daysWithUs}`,
+    `Даты: ${S.startDate || 'не указаны'}${S.flexible ? ' (гибко)' : ''}, ${nightsLabel(S.nights)}; формат: ${cut((FORMATS.find(f => f.id === S.format) || {}).label, 30)}`,
+    `Людей: ${S.adults} взр.${S.kids ? ' + ' + S.kids + ' дет.' : ''}`,
+    `Бюджет без перелёта: ${money(S.budget)} ${S.budgetPer === 'person' ? 'на человека' : 'на всех'} (≈ ${money(perPersonDay())}/чел./день, ${TIER[tier()]})`,
+    `Интересы: ${cut(interests, 220) || '—'}`,
+    `Места: ${cut(S.places.length ? S.places.map(p => P[p].name).join(', ') : stopsList().map(p => P[p].name).join(', '), 120)}`,
+    `Ориентир по нашим услугам: от ${money(o.estimate.total)}`];
+  const full = L.join('\n') + TG_TAIL;
+  if (encodeURIComponent(full).length <= TG_MAX) return full;
+  return tgText(L.join('\n')).text;
+}
 function submit(opts) {
   const d = new Date(), pad = n => String(n).padStart(2, '0');
   const id = 'T' + pad(d.getDate()) + pad(d.getMonth() + 1) + String(d.getFullYear()).slice(2) + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
   const est = estimate();
   const o = { id, createdAt: d.toISOString(), answers: Object.assign(clone(S), { stops: stopsList(), tier: tier(), perPersonDay: Math.round(perPersonDay()) }), estimate: est, planText: planText(), page: location.href };
-  o.text = orderText(o);
+  o.text = orderText(o); o.summary = orderSummary(o);
   try { const h = JSON.parse(localStorage.getItem('tours-orders') || '[]'); h.push({ id, createdAt: o.createdAt, pack: S.pack }); localStorage.setItem('tours-orders', JSON.stringify(h.slice(-20))); } catch (e) {}
-  const tgT = tgText(o.text), tg = tgLink(o.text);
-  const wa = (CFG.whatsapp || '') + '?text=' + encodeURIComponent(o.text.slice(0, 3500));
+  const tg = tgLink(o.summary);
+  const wa = (CFG.whatsapp || '') + '?text=' + encodeURIComponent(o.summary);
+  const copyFull = () => { let ok = false; try { const ta = document.createElement('textarea'); ta.value = o.text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (e) {} if (!ok && navigator.clipboard) { navigator.clipboard.writeText(o.text).catch(() => {}); ok = true; } return ok; };
   const toTelegram = btn => {
-    let ok = false;
-    try { const ta = document.createElement('textarea'); ta.value = o.text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (e) {}
-    if (!ok && navigator.clipboard) { navigator.clipboard.writeText(o.text).catch(() => {}); ok = true; }
+    const ok = copyFull();
     window.open(tg, '_blank', 'noopener');
     if (btn) btn.textContent = '✈️ Открыть чат ещё раз';
-    const st = $('#tgState'); if (st) st.textContent = `Открыли чат с ${CFG.telegramUser || 'нами'}: текст заявки уже в поле сообщения — нажмите «Отправить».${tgT.cut ? ' Заявка длинная, в чат подставлено начало, а полный текст скопирован — вставьте его следующим сообщением.' : ''} ${ok ? 'Если поле пустое, текст скопирован в буфер — вставьте его в чат.' : 'Если поле пустое, скопируйте текст заявки ниже.'}`;
+    const st = $('#tgState'); if (st) st.textContent = `Открыли чат с ${CFG.telegramUser || 'нами'}: в поле сообщения — краткая заявка, нажмите «Отправить». ${ok ? 'Полный текст уже скопирован: вставьте его в чат вторым сообщением.' : 'Полный текст скопируйте кнопкой «Скопировать полную заявку» и вставьте в чат вторым сообщением.'}`;
   };
   const done = $('#done');
   done.innerHTML = `<div class="big-ok">🌴</div><h3>Заявка готова — отправьте её нам в Telegram</h3>
-    <p>Номер заявки <b>${id}</b>. Нажмите кнопку: откроется чат с ${esc(CFG.telegramUser || 'нами')}, и текст заявки <b>сразу подставится в сообщение</b> — останется нажать «Отправить». На всякий случай текст ещё и копируется: если поле окажется пустым, вставьте его в чат. Ответим в течение ${CFG.responseHours || 24} часов.</p>
+    <p>Номер заявки <b>${id}</b>. Нажмите кнопку: откроется чат с ${esc(CFG.telegramUser || 'нами')}, и <b>краткая заявка</b> (номер, пакет, даты, люди, бюджет, интересы, ваш контакт) подставится в сообщение — останется нажать «Отправить». <b>Полный текст</b> (с планом поездки) копируется в буфер: вставьте его в чат <b>вторым сообщением</b>. Если не скопировался, нажмите «📋 Скопировать полную заявку». Ответим в течение ${CFG.responseHours || 24} часов.</p>
     <p class="small" id="tgState" style="font-weight:700"></p>
-    <div class="cta-row"><button class="btn tg big" type="button" id="sendTg">✈️ Отправить заявку в Telegram</button><a class="btn ghost" href="${esc(wa)}" target="_blank" rel="noopener">💬 или в WhatsApp</a></div>
+    <div class="cta-row"><button class="btn tg big" type="button" id="sendTg">✈️ Отправить заявку в Telegram</button><button class="btn ghost" type="button" id="copyFull">📋 Скопировать полную заявку</button><a class="btn ghost" href="${esc(wa)}" target="_blank" rel="noopener">💬 или в WhatsApp</a></div>
     <p class="muted small">Сейчас платить не нужно: сначала согласуем программу и точную сумму. ${esc((CFG.payment || {}).payNote || '')}</p>
-    <details><summary class="small" style="cursor:pointer;font-weight:800">Текст заявки</summary><pre id="orderPre">${esc(o.text)}</pre></details>
+    <details><summary class="small" style="cursor:pointer;font-weight:800">Полный текст заявки</summary><pre id="orderPre">${esc(o.text)}</pre></details>
     <p><button class="btn ghost" type="button" id="restart">Заполнить новую анкету</button></p>`;
   $('#wizard').hidden = true; done.hidden = false;
   scrollTo({ top: $('#plan').getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' });
   $('#sendTg').onclick = () => toTelegram($('#sendTg'));
+  $('#copyFull').onclick = () => { const ok = copyFull(); const st = $('#tgState'); if (st) st.textContent = ok ? 'Полная заявка скопирована — вставьте её в чат вторым сообщением.' : 'Не удалось скопировать автоматически: откройте «Текст заявки» ниже и скопируйте вручную.'; };
   $('#restart').onclick = () => { S = clone(DEF); save(); step = 0; done.hidden = true; $('#wizard').hidden = false; renderStep(); renderAI(true); };
   if (opts && opts.openTelegram) toTelegram($('#sendTg'));
   window.__lastOrder = o;
