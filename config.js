@@ -11,7 +11,8 @@ window.SITE_CONFIG = {
   phone: "8 (964) 342-69-67",
   phoneHref: "tel:+79643426967",
   email: "iptns@mail.ru",
-  telegram: "https://t.me/+79643426967",  // лучше указать @username: https://t.me/username
+  telegram: "https://t.me/nikstaran",     // чат Никиты; сайт добавит ?text=… с текстом заявки
+  telegramUser: "@nikstaran",
   whatsapp: "https://wa.me/79643426967",  // сайт сам добавит ?text=… с текстом заявки
   instagram: "https://www.instagram.com/niks.taran",   // Instagram Никиты
   instagramWife: "https://www.instagram.com/irina_noskova_design", // Instagram Иры; пусто = ссылка скрыта
@@ -24,7 +25,7 @@ window.SITE_CONFIG = {
 
   // ===== Приём заявок =====
   // Без Google-таблиц: после анкеты клиент нажимает «Отправить заявку в Telegram» —
-  // текст заявки копируется, открывается чат по ссылке telegram (выше). WhatsApp — запасной вариант.
+  // открывается чат t.me/nikstaran?text=… с текстом заявки; текст ещё и копируется в буфер (запасной вариант). WhatsApp — тоже запасной.
 
   // Счётчик аналитики: оставьте пустым, пока нет ID. Когда появится — впишите, счётчик подключится сам.
   analytics: {
