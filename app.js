@@ -38,6 +38,8 @@ function fillStatic() {
   $$('[data-email-link]').forEach(e => e.href = 'mailto:' + (CFG.email || ''));
   $$('[data-tg]').forEach(e => e.href = tgLink(e.dataset.tg || ''));
   $$('[data-tg-user]').forEach(e => e.textContent = CFG.telegramUser || '');
+  $$('[data-tg2]').forEach(e => { if (CFG.telegram2) e.href = CFG.telegram2; else e.hidden = true; });
+  $$('[data-tg2-user]').forEach(e => e.textContent = CFG.telegram2User || '');
   $$('[data-insta]').forEach(e => { let u = CFG[e.dataset.insta]; if (u) { e.href = u.replace('://instagram.com', '://www.instagram.com'); } else e.hidden = true; });
   $$('[data-wa]').forEach(e => e.href = (CFG.whatsapp || '#') + (CFG.whatsapp ? '?text=' + encodeURIComponent(e.dataset.wa || '') : ''));
   $$('[data-operator]').forEach(e => e.textContent = [CFG.operator, CFG.operatorIds].filter(Boolean).join(', '));

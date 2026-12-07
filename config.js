@@ -13,6 +13,10 @@ window.SITE_CONFIG = {
   email: "iptns@mail.ru",
   telegram: "https://t.me/nikstaran",     // чат Никиты; сайт добавит ?text=… с текстом заявки
   telegramUser: "@nikstaran",
+  // второй контакт — Ира (Ирина Носкова). Заявки и плавающая кнопка по-прежнему идут Никите (telegram выше).
+  telegram2: "https://t.me/noskovairina1988",
+  telegram2User: "@noskovairina1988",
+  telegram2Name: "Ира",
   whatsapp: "https://wa.me/79643426967",  // сайт сам добавит ?text=… с текстом заявки
   instagram: "https://www.instagram.com/niks.taran",   // Instagram Никиты
   instagramWife: "https://www.instagram.com/irina_noskova_design", // Instagram Иры; пусто = ссылка скрыта
