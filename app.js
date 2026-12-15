@@ -353,7 +353,7 @@ const STEPS = [
     <div class="row2"><div class="q"><span class="ql">Взрослые</span>${stepper('adults', 1, 12)}</div><div class="q"><span class="ql">Дети</span>${stepper('kids', 0, 8)}</div></div>
     <label class="f" ${S.kids ? '' : 'hidden'} id="kidsAgesF"><span>Возраст детей</span><input type="text" data-k="kidsAges" value="${esc(S.kidsAges)}" placeholder="например: 4 и 9 лет"></label>
     <label class="f"><span>Гражданство (для визы)</span><select data-k="citizenship">${CITIZEN.map(c => `<option value="${c.id}" ${S.citizenship === c.id ? 'selected' : ''}>${c.label}</option>`).join('')}</select></label>` },
-  { title: 'Куда? ИИ уже подобрал', hint: 'Отмечены места с лучшим совпадением с вашей концепцией. Можно оставить как есть, выбрать свои или ничего — тогда возьмём рекомендации.', render: renderPlaces },
+  { title: 'Куда? ИИ уже подобрал', hint: 'Отмечены места с лучшим совпадением с вашей концепцией. Можно оставить как есть, отметить другие или ничего — тогда возьмём рекомендации.', render: renderPlaces },
   { title: 'С чем помочь?', hint: 'Всё, что отметите, возьмём на себя или распишем в гайде.', render: () => `
     <div class="chips">${HELP.map(h => chip('help', h, S.help.includes(h.id))).join('')}</div>` },
   { title: 'Как поедем?', hint: 'Сами по нашему гайду, вместе с нами — или только помощь устроиться.', render: () => {
@@ -368,7 +368,7 @@ const STEPS = [
       <div class="q" id="legsQ" ${S.addons.includes('flights') ? '' : 'hidden'} style="margin-top:12px"><span class="ql">Сколько перелётов (направлений)?</span>${stepper('flightLegs', 1, 8)}<p class="muted small">Туда и обратно — 2 перелёта. Цена помощи — от $25 за перелёт на 1–2 человека, +$8 за каждого следующего. Билеты вы оплачиваете сами напрямую авиакомпании, мы берём деньги только за подбор.</p></div>
       <p class="muted small" id="hotelsQ" ${S.addons.includes('hotels') ? '' : 'hidden'} style="margin:10px 0 0">🏨 Подбор отелей — от $25 за один город (каждый следующий город тоже от $25), город = каждая остановка вашего маршрута. Проживание вы оплачиваете сами напрямую, мы берём деньги только за подбор.</p></fieldset>`; },
     valid: () => S.pack ? '' : 'Выберите формат поездки' },
-  { title: 'Расскажите о поездке мечты', hint: 'Своими словами: что важно, чего боитесь, что точно хотите увидеть.', render: () => `
+  { title: 'Расскажите о поездке мечты', hint: 'Как угодно: что важно, чего боитесь, что точно хотите увидеть.', render: () => `
     <div class="dream-ideas">${DREAMS.map(d => `<button type="button" data-idea="${esc(d)}">+ ${esc(d)}</button>`).join('')}</div>
     <label class="f"><textarea data-k="dream" placeholder="Например: летим вдвоём в феврале, хотим тихий пляж, вкусную еду и пару дней в горах…">${esc(S.dream)}</textarea></label>` },
   { title: 'Контакты и оплата', hint: 'Оставьте контакт: напишем, обсудим детали и пришлём точную программу.', render: renderContact,
@@ -1097,9 +1097,9 @@ if (hero) {
   var destLead = function (key, lead) { var d = DST[key]; return d && d.help ? lead + ' ' + d.help : lead; };
   var D = [
     { kick: 'Вьетнам · Нячанг', name: 'Нячанг', lead: 'Живём здесь и поедем вместе. Жильё, байк, наличные, e-visa, где поесть и где купаться — на нас.', chips: [['Гайды от ' + ex, 1], ['Сопровождение от ' + pa + ' в день'], ['Говорим по-русски']] },
-    { kick: 'Индонезия · Бали', name: 'Бали', lead: destLead('bali', 'Рисовые террасы, сёрф, храмы и виллы. Сезон — апрель–октябрь.'), chips: destChips('bali', [['Соберём поездку под вас', 1]]) },
-    { kick: 'Таиланд · Пхукет и Краби', name: 'Таиланд', lead: destLead('thailand', 'Пхукет, Краби, острова. Удобно как первая Азия или вторая страна поездки.'), chips: destChips('thailand', [['Вьетнам + Таиланд — прямые рейсы', 1]]) },
-    { kick: 'Россия · Красная Поляна', name: 'Сочи', lead: 'Лыжный тур в Красную Поляну: 7 дней, ски-пассы, утренние занятия с инструктором, баня. Едем вместе с группой.', chips: ski ? [[ski + ' с человека', 1], ['3–10 января 2027'], ['7 дней']] : [['3–10 января 2027', 1], ['7 дней'], ['Роза Хутор']] }
+    { kick: 'Индонезия · Бали', name: 'Бали', lead: destLead('bali', 'Поможем собрать ваш личный тур — или отправимся вместе.'), chips: destChips('bali', [['Соберём поездку под вас', 1]]) },
+    { kick: 'Таиланд · Пхукет и Краби', name: 'Таиланд', lead: destLead('thailand', 'Соберём ваш личный тур — или отправимся вместе: ретрит или семейное путешествие.'), chips: destChips('thailand', [['Вьетнам + Таиланд — прямые рейсы', 1]]) },
+    { kick: 'Россия · Красная Поляна', name: 'Сочи', lead: 'Соберём индивидуальный тур: зимой — горнолыжка, летом покажем, где и как красиво отдохнуть.', chips: ski ? [[ski + ' с человека', 1], ['3–10 января 2027'], ['7 дней']] : [['3–10 января 2027', 1], ['7 дней'], ['Роза Хутор']] }
   ];
   $$('[data-dest-card]').forEach(function (e) {
     var d = DST[e.getAttribute('data-dest-card')]; if (!d || !d.packages) return;
