@@ -1072,15 +1072,24 @@ if (vip) {
 } else { var vs = $('.nx-strip[data-id="vip"]'); if (vs) vs.remove(); }
 
 function skiPrice() { var s = CFG.skiTour; return s && s.price ? Math.round(s.price).toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ' + (s.currency || '₽') : ''; }
+function skiRecruit() {
+  var s = CFG.skiTour;
+  if (!s || !s.price) return '';
+  var d = String(s.dates || '').replace(/\s+20\d{2}$/, '');
+  return d ? 'Сейчас идёт набор в группу на ' + d : 'Сейчас идёт набор в группу';
+}
 $$('[data-ski-price]').forEach(function (e) { var s = skiPrice(); if (s) e.textContent = s; else { var p = e.closest('i,em'); if (p) p.hidden = true; } });
+$$('[data-ski-note]').forEach(function (e) { var t = skiRecruit(); if (t) e.textContent = t; else e.hidden = true; });
 $$('[data-offer-note]').forEach(function (e) { if (CFG.offerNote) e.textContent = CFG.offerNote; });
 
 /* ---------- первый экран: направления ---------- */
 var hero = $('#hero');
 if (hero) {
-  var ski = skiPrice(); var ex = P.express ? money(P.express.from) : '', pa = P.partial ? money(P.partial.from) : '';
+  var ski = skiPrice(); var skiNote = skiRecruit(); var ex = P.express ? money(P.express.from) : '', pa = P.partial ? money(P.partial.from) : '';
   var DST = CFG.destinations || {};
+  var packHref = { express: '#pack-express', guide: '#pack-guide', partial: '#pack-partial', full: '#pack-full', vip: '#pack-vip' };
   var pkLabel = function (k, short) {
+    if (k === 'vip') { var vf = CFG.vip && CFG.vip.from; return vf ? (short ? 'VIP от ' : 'VIP под ключ от ') + money(vf) : ''; }
     var p = P[k]; if (!p) return '';
     if (k === 'express') return (short ? 'гайд от ' : 'Экспресс-гайд от ') + money(p.from);
     if (k === 'guide') return 'Гайд по маршруту ' + money(p.from) + (p.to && p.to !== p.from ? '–' + money(p.to) : '');
@@ -1088,37 +1097,72 @@ if (hero) {
     if (k === 'full') return short ? 'с нами от ' + money(p.from) + '/день' : 'С нами полностью от ' + money(p.from) + ' в день';
     return '';
   };
+  var heroPacks = function (key) {
+    var d = DST[key]; if (!d || !d.packages) return [];
+    var keys = d.packages.slice();
+    if ((key === 'bali' || key === 'thailand') && CFG.vip && CFG.vip.from) keys = keys.map(function (k) { return k === 'full' ? 'vip' : k; });
+    return keys;
+  };
+  var chip = function (text, sun, href) { return { text: text, sun: sun ? 1 : 0, href: href || '' }; };
   var destChips = function (key, fallback) {
-    var d = DST[key]; if (!d || !d.packages || !d.packages.length) return fallback;
-    var c = d.packages.map(function (k, i) { return [pkLabel(k), i === 0 ? 1 : 0]; }).filter(function (x) { return x[0]; });
-    if (d.help) c.push([d.helpShort || 'Помогаем со всем остальным']);
+    var keys = heroPacks(key); if (!keys.length) return fallback;
+    var c = keys.map(function (k, i) { var t = pkLabel(k); return t ? chip(t, i === 0, packHref[k]) : null; }).filter(Boolean);
+    var d = DST[key];
+    if (d && d.help) c.push(chip(d.helpShort || 'Помогаем со всем остальным', 0, '#extras'));
     return c;
   };
   var destLead = function (key, lead) { var d = DST[key]; return d && d.help ? lead + ' ' + d.help : lead; };
+  var skiDays = (CFG.skiTour && CFG.skiTour.days) ? CFG.skiTour.days + ' дней' : '7 дней';
+  var skiDates = (CFG.skiTour && CFG.skiTour.dates) || '3–10 января 2027';
   var D = [
-    { kick: 'Вьетнам · Нячанг', name: 'Нячанг', lead: 'Живём здесь и поедем вместе. Жильё, байк, наличные, e-visa, где поесть и где купаться — на нас.', chips: [['Гайды от ' + ex, 1], ['Сопровождение от ' + pa + ' в день'], ['Говорим по-русски']] },
-    { kick: 'Индонезия · Бали', name: 'Бали', lead: destLead('bali', 'Поможем собрать ваш личный тур — или отправимся вместе.'), chips: destChips('bali', [['Соберём поездку под вас', 1]]) },
-    { kick: 'Таиланд · Пхукет и Краби', name: 'Таиланд', lead: destLead('thailand', 'Соберём ваш личный тур — или отправимся вместе: ретрит или семейное путешествие.'), chips: destChips('thailand', [['Вьетнам + Таиланд — прямые рейсы', 1]]) },
-    { kick: 'Россия · Красная Поляна', name: 'Сочи', lead: 'Соберём индивидуальный тур: зимой — горнолыжка, летом покажем, где и как красиво отдохнуть.', chips: ski ? [[ski + ' с человека', 1], ['3–10 января 2027'], ['7 дней']] : [['3–10 января 2027', 1], ['7 дней'], ['Роза Хутор']] }
+    { kick: 'Вьетнам · Нячанг', name: 'Нячанг', lead: 'Живём здесь и поедем вместе. Жильё, байк, наличные, e-visa, где поесть и где купаться — на нас.', chips: [chip('Гайды от ' + ex, 1, '#pack-express'), chip('Сопровождение от ' + pa + ' в день', 0, '#pack-partial'), chip('Говорим по-русски')] },
+    { kick: 'Индонезия · Бали', name: 'Бали', lead: destLead('bali', 'Поможем собрать ваш личный тур — или отправимся вместе.'), chips: destChips('bali', [chip('Соберём поездку под вас', 1, '#packages')]) },
+    { kick: 'Таиланд · Пхукет и Краби', name: 'Таиланд', lead: destLead('thailand', 'Соберём ваш личный тур — или отправимся вместе: ретрит или семейное путешествие.'), chips: destChips('thailand', [chip('Вьетнам + Таиланд — прямые рейсы', 1, '#packages')]) },
+    { kick: 'Россия · Красная Поляна', name: 'Сочи', lead: 'Соберём индивидуальный тур: зимой — горнолыжка, летом покажем, где и как красиво отдохнуть.', recruit: skiNote, chips: ski ? [chip(ski + ' с человека', 1, '#ski-tour'), chip(skiDates, 0, '#ski-tour'), chip(skiDays, 0, '#ski-tour')] : [chip(skiDates, 1, '#ski-tour'), chip(skiDays, 0, '#ski-tour'), chip('Роза Хутор', 0, '#ski-tour')] }
   ];
   $$('[data-dest-card]').forEach(function (e) {
-    var d = DST[e.getAttribute('data-dest-card')]; if (!d || !d.packages) return;
-    var a = d.packages.indexOf('express') >= 0 ? 'express' : d.packages[0], b = d.packages.indexOf('full') >= 0 ? 'full' : '';
-    e.textContent = [pkLabel(a, true), b && b !== a ? pkLabel(b, true) : ''].filter(Boolean).join(' · ');
+    var key = e.getAttribute('data-dest-card');
+    var keys = heroPacks(key); if (!keys.length) return;
+    var a = keys.indexOf('express') >= 0 ? 'express' : keys[0];
+    var b = keys.indexOf('vip') >= 0 ? 'vip' : (keys.indexOf('full') >= 0 ? 'full' : '');
+    var bits = [];
+    if (a && pkLabel(a, true)) bits.push('<a class="nx-cardlink" href="' + packHref[a] + '">' + esc(pkLabel(a, true)) + '</a>');
+    if (b && b !== a && pkLabel(b, true)) bits.push('<a class="nx-cardlink" href="' + packHref[b] + '">' + esc(pkLabel(b, true)) + '</a>');
+    e.innerHTML = bits.join(' · ');
   });
   $$('[data-dest-price]').forEach(function (e) {
-    var d = DST[e.getAttribute('data-dest-price')]; if (!d || !d.packages) return;
-    e.textContent = d.packages.map(function (k) { return pkLabel(k); }).filter(Boolean).join(' · ');
+    var key = e.getAttribute('data-dest-price');
+    var keys = heroPacks(key); if (!keys.length) return;
+    e.textContent = keys.map(function (k) { return pkLabel(k); }).filter(Boolean).join(' · ');
   });
+  function fitPlace() {
+    var pl = $('#hPlace'); if (!pl) return;
+    var box = pl.parentElement; if (!box) return;
+    pl.style.fontSize = '';
+    var max = box.clientWidth; if (!max) return;
+    var size = parseFloat(getComputedStyle(pl).fontSize) || 40;
+    var guard = 0;
+    while (pl.scrollWidth > max + 1 && size > 22 && guard < 60) {
+      size -= 1;
+      pl.style.fontSize = size + 'px';
+      guard++;
+    }
+  }
   var layers = $$('.nx-layer', hero), cards = $$('.nx-dcard', hero), cur = 0, timer = null;
   var go = function (i, user) {
     i = (i + D.length) % D.length; cur = i; var d = D[i];
     layers.forEach(function (l, k) { l.classList.toggle('on', k === i); });
     cards.forEach(function (c, k) { c.classList.toggle('on', k === i); c.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
     $('#hKick').textContent = d.kick;
-    var pl = $('#hPlace'); pl.textContent = d.name; pl.classList.toggle('long', d.name.length > 6);
+    var pl = $('#hPlace'); pl.style.fontSize = ''; pl.textContent = d.name; pl.classList.toggle('long', d.name.length > 6);
     $('#hLead').textContent = d.lead;
-    $('#hMeta').innerHTML = d.chips.map(function (c) { return '<span class="nx-chip' + (c[1] ? ' sun' : '') + '">' + esc(c[0]) + '</span>'; }).join('');
+    $('#hMeta').innerHTML = d.chips.map(function (c) {
+      var cls = 'nx-chip' + (c.sun ? ' sun' : '');
+      return c.href ? '<a class="' + cls + '" href="' + esc(c.href) + '">' + esc(c.text) + '</a>' : '<span class="' + cls + '">' + esc(c.text) + '</span>';
+    }).join('');
+    var rec = $('#hRecruit');
+    if (rec) { rec.hidden = !d.recruit; rec.innerHTML = d.recruit ? '<a href="#ski-tour">' + esc(d.recruit) + '</a>' : ''; }
+    fitPlace();
     $('#hCount').innerHTML = '0' + (i + 1) + '<small> / 0' + D.length + '</small>';
     $('#hBar').style.transform = 'translateX(' + (i * 100) + '%)';
     var slot = layers[i] && $('.mslot', layers[i]), note = $('#hSlot');
@@ -1127,7 +1171,12 @@ if (hero) {
     if (mobile.matches && user) { var c = cards[i], wrap = c.parentNode; wrap.scrollTo({ left: c.offsetLeft - 18, behavior: 'smooth' }); }
     if (user && timer) { clearInterval(timer); timer = null; }
   };
-  cards.forEach(function (c, k) { c.addEventListener('click', function () { go(k, true); }); });
+  cards.forEach(function (c, k) {
+    c.addEventListener('click', function () { go(k, true); });
+    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(k, true); } });
+  });
+  addEventListener('resize', fitPlace);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPlace);
   var pv = $('#hPrev'), nx = $('#hNext');
   if (pv) pv.addEventListener('click', function () { go(cur - 1, true); });
   if (nx) nx.addEventListener('click', function () { go(cur + 1, true); });
@@ -1172,6 +1221,25 @@ if (acc) {
   addEventListener('resize', re); setTimeout(re, 400);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(re);
   if (q2.has('cmp')) { var cd = $('.nx-compare'); if (cd) cd.open = true; }
+  function markTarget(el) {
+    if (!el) return;
+    $$('.nx-picked').forEach(function (n) { n.classList.remove('nx-picked'); });
+    el.classList.add('nx-picked');
+    setTimeout(function () { el.classList.remove('nx-picked'); }, 2400);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#pack-"], a[href="#ski-tour"]');
+    if (!a) return;
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (!el) return;
+    if (el.classList.contains('nx-strip')) setOpen(el);
+    markTarget(el);
+  });
+  if (location.hash) {
+    var startEl = document.getElementById(location.hash.slice(1));
+    if (startEl && startEl.classList.contains('nx-strip')) setOpen(startEl);
+    if (startEl) markTarget(startEl);
+  }
 }
 
 /* ---------- шапка: прозрачная над первым экраном ---------- */
