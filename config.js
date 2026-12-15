@@ -39,6 +39,21 @@ window.SITE_CONFIG = {
 
   guideRevisionsDays: 14,        // бесплатные правки гайда после передачи
 
+  // ===== Лыжный тур в Красную Поляну (цену одобрил Никита 15.12.2026) =====
+  // Цена показывается на карточках «Сочи» и «Красная Поляна». price: 0 — цена скрыта.
+  skiTour: { title: "Лыжный тур в Красную Поляну", dates: "3–10 января 2027", days: 7, price: 250000, currency: "₽", unit: "с человека" },
+
+  // ===== Направления: какие пакеты где можно купить (цены берутся из prices выше) =====
+  // «С нами частично» (partial) — только в Нячанге. Порядок = порядок показа.
+  destinations: {
+    nhatrang: { name: "Нячанг", packages: ["express", "guide", "partial", "full"] },
+    bali:     { name: "Бали", packages: ["express", "guide", "full"], help: "Помогаем и со всем остальным: жильё, транспорт, визы, трансферы и экскурсии.", helpShort: "+ жильё, транспорт, визы" },
+    thailand: { name: "Таиланд", packages: ["express", "guide", "full"], help: "Помогаем и со всем остальным: жильё, транспорт, визы, трансферы и экскурсии.", helpShort: "+ жильё, транспорт, визы" }
+  },
+
+  // Пометка про оферту — у блока цен, у карточек туров и в подвале
+  offerNote: "Информация на сайте не является публичной офертой. Цены могут меняться в зависимости от дат, состава группы и других условий.",
+
   // ===== Валюта и цены «от»  =====
   currency: "$",
   prices: {
@@ -181,7 +196,22 @@ window.SITE_CONFIG = {
   // Ролик из Instagram (публичный Reels):
   //   { type: "instagram", url: "https://www.instagram.com/reel/XXXXXXXXX/", title: "Наш Нячанг" },
   videos: [],
-  videosPlaceholder: false,   // false = блок «Видео» скрыт, пока нет роликов; true — показать заглушки
+  videosPlaceholder: true,    // false = блок «Видео» скрыт, пока нет роликов; true — показать заглушки
+
+  // ===== Места под фото и видео (редизайн 12.2026) =====
+  // Пусто — на сайте аккуратная заглушка с подписью. Чтобы поставить медиа: положите файл в images/ или videos/ и впишите путь.
+  // Фото:  heroBali: "images/hero-bali.webp"
+  // Видео: vcardPolyana: { src: "videos/polyana.mp4", poster: "images/polyana-poster.webp" }
+  // Фон первого экрана с версией для телефона: heroNhatrang: { src: "videos/nt.mp4", mobile: "videos/nt-m.mp4", poster: "images/nt-poster.webp" }
+  // Полный список мест, размеры и форматы — MEDIA-SLOTS.md
+  media: {
+    heroNhatrang: "", heroBali: "", heroThailand: "", heroSochi: "",
+    cardNhatrang: "", cardBali: "", cardThailand: "", cardSochi: "",
+    vcardNhatrang: "", vcardPolyana: "",
+    packExpress: "", packGuide: "", packPartial: "", packFull: "", packVip: "",
+    destVietnam: "", destDalat: "", destHalong: "", destThailand: "", destBali: "", destCambodia: "",
+    aboutUs: ""
+  },
 
   // ===== Оплата =====
   // Платёжный сервис не подключён. Сайт НЕ принимает оплату — только показывает, как будет.
