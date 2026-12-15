@@ -4,8 +4,8 @@
    ===================================================================== */
 window.SITE_CONFIG = {
   // ===== Бренд и контакты =====
-  companyName: "Махнули",                  // бренд (с 8.12.2026; раньше «Свои»)
-  tagline: "Никита и Ира — свои люди в Нячанге. Компаньоны в поездке по Вьетнаму и Азии",
+  companyName: "Махнули",
+  tagline: "Никита и Ира — живём в Нячанге. Компаньоны в поездке по Вьетнаму и Азии",
   hosts: "Никита и Ира",
   hostsCity: "Нячанг, Вьетнам",
   phone: "8 (964) 342-69-67",
@@ -205,11 +205,21 @@ window.SITE_CONFIG = {
   // Фон первого экрана с версией для телефона: heroNhatrang: { src: "videos/nt.mp4", mobile: "videos/nt-m.mp4", poster: "images/nt-poster.webp" }
   // Полный список мест, размеры и форматы — MEDIA-SLOTS.md
   media: {
-    heroNhatrang: "", heroBali: "", heroThailand: "", heroSochi: "",
-    cardNhatrang: "", cardBali: "", cardThailand: "", cardSochi: "",
+    heroNhatrang: { src: "images/hero-1600.webp", mobile: "images/hero-m-1200.webp", alt: "Остров Хон Там в бухте Нячанга" },
+    heroBali: { src: "images/hero-bali.webp", mobile: "images/hero-bali-m.webp", alt: "Рисовые террасы Тегаллаланг, Бали" },
+    heroThailand: { src: "images/hero-thailand.webp", mobile: "images/hero-thailand-m.webp", alt: "Бухта Майя, острова Пхи-Пхи, Таиланд" },
+    heroSochi: { src: "images/hero-sochi.webp", mobile: "images/hero-sochi-m.webp", alt: "Горы Красной Поляны, Роза Хутор" },
+    cardNhatrang: { src: "images/card-nhatrang.webp", alt: "Остров Хон Там, Нячанг" },
+    cardBali: { src: "images/card-bali.webp", alt: "Рисовые террасы на Бали" },
+    cardThailand: { src: "images/card-thailand.webp", alt: "Бухта Майя, Таиланд" },
+    cardSochi: { src: "images/card-sochi.webp", alt: "Горы Красной Поляны" },
     vcardNhatrang: "", vcardPolyana: "",
     packExpress: "", packGuide: "", packPartial: "", packFull: "", packVip: "",
-    destVietnam: "", destDalat: "", destHalong: "", destThailand: "", destBali: "", destCambodia: "",
+    destVietnam: { src: "images/nhatrang-aerial-800.webp", alt: "Нячанг с высоты: пляж и город" },
+    destDalat: "", destHalong: "",
+    destThailand: { src: "images/dest-thailand.webp", alt: "Острова Пхи-Пхи, Таиланд" },
+    destBali: { src: "images/dest-bali.webp", alt: "Рисовые террасы Тегаллаланг, Бали" },
+    destCambodia: "",
     aboutUs: ""
   },
 

@@ -1,6 +1,6 @@
 # Места под фото и видео — сайт «Махнули» (редизайн 12.2026)
 
-Сейчас на сайте во всех этих местах аккуратные заглушки с подписью. Чтобы поставить медиа:
+Часть слотов уже заполнена. Чтобы заменить медиа:
 1. Положите файл в images/ (фото) или videos/ (видео) с предложенным именем.
 2. В config.js в блоке media впишите путь у нужного ключа, например heroBali: "images/hero-bali.webp".
 3. Для видео: { src: "videos/имя.mp4", poster: "images/имя-poster.webp" }; для фона первого экрана можно добавить mobile: "videos/имя-m.mp4" (вертикальная версия для телефона).
@@ -43,6 +43,21 @@
 
 Ключ aboutUs. Вертикальное 4:5, 1200×1500, WebP до 300 КБ. Детей в кадре не показываем.
 
+## Что уже стоит (декабрь 2026)
+
+Подписи-заглушки остаются в `data-cap`: они видны, только пока у ключа в `config.js → media` пустой путь. Видео-слоты без ролика не трогали.
+
+| Ключ | Файл | Статус |
+|---|---|---|
+| heroNhatrang | images/hero-1600.webp, на телефоне images/hero-m-1200.webp | Фото прошлого сайта: остров Хон Там. [Phanmin / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Khu_ngh%E1%BB%89_d%C6%B0%E1%BB%A1ng_tr%C3%AAn_%C4%91%E1%BA%A3o_H%C3%B2n_T%E1%BA%B1m.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ru). Кадрирование — наше. |
+| cardNhatrang | images/card-nhatrang.webp (+ .jpg) | Тот же кадр Хон Тама, вертикальный кроп 3:4. Лицензия та же. |
+| destVietnam | images/nhatrang-aerial-800.webp | Фото «Нячанг с высоты» с прошлого сайта. |
+| heroBali, cardBali, destBali | images/hero-bali.webp (+ .jpg, мобильный hero-bali-m), images/card-bali.webp, images/dest-bali.webp | **временно.** [Tegalalang Rice Terraces](https://commons.wikimedia.org/wiki/File:Tegalalang_Rice_Terraces.jpg), Freddy eduardo, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ru). Обрезано и сжато. |
+| heroThailand, cardThailand, destThailand | images/hero-thailand.webp (+ .jpg, мобильный hero-thailand-m), images/card-thailand.webp, images/dest-thailand.webp | **временно.** [Maya Bay, Koh Phi Phi, Krabi, Thailand](https://commons.wikimedia.org/wiki/File:Maya_Bay,_Koh_Phi_Phi,_Krabi,_Thailand.jpg), Vyacheslav Argenberg, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ru). Обрезано и сжато. |
+| heroSochi, cardSochi | images/hero-sochi.webp (+ .jpg, мобильный hero-sochi-m), images/card-sochi.webp | **временно.** [Caucasus Mountains near Rosa Khutor Alpine Resort](https://commons.wikimedia.org/wiki/File:Caucasus_Mountains_near_Rosa_Khutor_Alpine_Resort.jpg), Aleksandr Zykov, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/deed.ru). Горы Красной Поляны: снег и зелень. Обрезано и сжато. |
+
+Видео (hero как ролик, vcardNhatrang, vcardPolyana и блок «Нячанг с нами») по-прежнему заглушки — роликов пока нет.
+
 ## Оставшиеся старые картинки
 
-images/map-k-*.webp/.jpg — скриншоты нашей карты мест (наши). images/og-hero.jpg — превью для соцсетей (Phanmin / Wikimedia Commons, CC BY-SA 4.0, подпись в подвале). Остальные Wikimedia-фото с сайта убраны.
+images/map-k-*.webp/.jpg — скриншоты нашей карты мест (наши). images/og-hero.jpg — превью для соцсетей (Phanmin / Wikimedia Commons, CC BY-SA 4.0, подпись в подвале). images/bali-800.webp, thailand-800.webp, dalat-800.webp, halong-800.webp, angkor-800.webp — файлы прошлой версии, в новом макете не подключены.
