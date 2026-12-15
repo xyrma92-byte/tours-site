@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#0c3b46">
 <link rel="preload" href="fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Unbounded.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=202612151200">
+<link rel="stylesheet" href="styles.css?v=202612151600">
 <!-- Travelpayouts Drive -->
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
@@ -77,7 +77,8 @@
       <p class="nx-kick" id="hKick">Вьетнам · Нячанг</p>
       <h1 class="nx-place" id="hPlace">Нячанг</h1>
       <p class="nx-lead" id="hLead">Живём здесь и поедем вместе. Жильё, байк, наличные, e-visa, где поесть и где купаться — на нас.</p>
-      <div class="nx-meta" id="hMeta"><span class="nx-chip sun">Гайды от <span data-price="express.from">$79</span></span><span class="nx-chip">Сопровождение от <span data-price="partial.from">$45</span> в день</span><span class="nx-chip">Говорим по-русски</span></div>
+      <div class="nx-meta" id="hMeta"><a class="nx-chip sun" href="#pack-express">Гайды от <span data-price="express.from">$79</span></a><a class="nx-chip" href="#pack-partial">Сопровождение от <span data-price="partial.from">$45</span> в день</a><span class="nx-chip">Говорим по-русски</span></div>
+      <p class="nx-recruit" id="hRecruit" hidden></p>
       <div class="nx-cta">
         <a class="btn primary big" href="#plan">✨ Подобрать отдых с ИИ</a>
         <a class="btn glass big" href="#packages">Пакеты и цены</a>
@@ -85,10 +86,10 @@
     </div>
     <div class="nx-right">
       <div class="nx-cards" id="heroCards" role="tablist" aria-label="Направления">
-        <button class="nx-dcard on" data-d="0" type="button" role="tab" aria-selected="true"><span class="mslot g-nt" data-slot="cardNhatrang" data-kind="img" data-cap="Фото: Нячанг, 3:4"></span><span class="t"><small>Вьетнам</small><b>Нячанг</b><i>гайды от <span data-price="express.from">$79</span></i></span></button>
-        <button class="nx-dcard" data-d="1" type="button" role="tab" aria-selected="false"><span class="mslot g-bali" data-slot="cardBali" data-kind="img" data-cap="Фото: Бали, 3:4"></span><span class="t"><small>Индонезия</small><b>Бали</b><i data-dest-card="bali">гайды и сопровождение</i></span></button>
-        <button class="nx-dcard" data-d="2" type="button" role="tab" aria-selected="false"><span class="mslot g-th" data-slot="cardThailand" data-kind="img" data-cap="Фото: Таиланд, 3:4"></span><span class="t"><small>Таиланд</small><b>Таиланд</b><i data-dest-card="thailand">гайды и сопровождение</i></span></button>
-        <button class="nx-dcard" data-d="3" type="button" role="tab" aria-selected="false"><span class="mslot g-sochi" data-slot="cardSochi" data-kind="img" data-cap="Фото: Красная Поляна, 3:4"></span><span class="t"><small>Россия</small><b>Сочи</b><i>3–10.01 · <span data-ski-price>250 000 ₽</span></i></span></button>
+        <div class="nx-dcard on" data-d="0" role="tab" tabindex="0" aria-selected="true"><span class="mslot g-nt" data-slot="cardNhatrang" data-kind="img" data-cap="Фото: Нячанг, 3:4"></span><span class="t"><small>Вьетнам</small><b>Нячанг</b><i><a class="nx-cardlink" href="#pack-express">гайды от <span data-price="express.from">$79</span></a></i></span></div>
+        <div class="nx-dcard" data-d="1" role="tab" tabindex="0" aria-selected="false"><span class="mslot g-bali" data-slot="cardBali" data-kind="img" data-cap="Фото: Бали, 3:4"></span><span class="t"><small>Индонезия</small><b>Бали</b><i data-dest-card="bali">гайды и сопровождение</i></span></div>
+        <div class="nx-dcard" data-d="2" role="tab" tabindex="0" aria-selected="false"><span class="mslot g-th" data-slot="cardThailand" data-kind="img" data-cap="Фото: Таиланд, 3:4"></span><span class="t"><small>Таиланд</small><b>Таиланд</b><i data-dest-card="thailand">гайды и сопровождение</i></span></div>
+        <div class="nx-dcard" data-d="3" role="tab" tabindex="0" aria-selected="false"><span class="mslot g-sochi" data-slot="cardSochi" data-kind="img" data-cap="Фото: Красная Поляна, 3:4"></span><span class="t"><small>Россия</small><b>Сочи</b><i class="nx-ski"><a class="nx-cardlink" href="#ski-tour">3–10.01 · <span data-ski-price>250 000 ₽</span></a><span class="nx-recruit-mini" data-ski-note>Сейчас идёт набор в группу на 3–10 января</span></i></span></div>
       </div>
       <div class="nx-ctrl">
         <button class="nx-arrow" id="hPrev" type="button" aria-label="Предыдущее направление">←</button>
@@ -110,9 +111,9 @@
       <span class="mslot g-nt" data-slot="vcardNhatrang" data-kind="video" data-cap="Видео: Нячанг, вертикальное 9:16, ≤15 с, mp4 720p + постер"></span>
       <span class="nx-vtxt"><small>Вьетнам</small><b>Нячанг</b><em>Живём здесь, говорим по-русски</em><span class="nx-vbtn">Махнули в Нячанг →</span></span>
     </a>
-    <a class="nx-vcard" data-tg="Здравствуйте! Хочу в лыжный тур в Красную Поляну 3–10 января 2027. Расскажите подробнее?" target="_blank" rel="noopener">
+    <a class="nx-vcard" id="ski-tour" data-tg="Здравствуйте! Хочу в лыжный тур в Красную Поляну 3–10 января 2027. Расскажите подробнее?" target="_blank" rel="noopener">
       <span class="mslot g-sochi" data-slot="vcardPolyana" data-kind="video" data-cap="Видео: Красная Поляна, вертикальное 9:16, ≤15 с, mp4 720p + постер (кадры март 2025 / фев–март 2026)"></span>
-      <span class="nx-vtxt"><small>Россия · 3–10 января 2027</small><b>Красная Поляна</b><em>Лыжный тур на 7 дней · <span data-ski-price>250 000 ₽</span> с человека</em><span class="nx-vbtn">Махнули в Красную Поляну →</span></span>
+      <span class="nx-vtxt"><small>Россия · 3–10 января 2027</small><b>Красная Поляна</b><em>Лыжный тур на 7 дней · <span data-ski-price>250 000 ₽</span> с человека</em><em class="nx-recruit-line" data-ski-note>Сейчас идёт набор в группу на 3–10 января</em><span class="nx-vbtn">Махнули в Красную Поляну →</span></span>
     </a>
   </div>
   <p class="nx-offer" data-offer-note>Информация на сайте не является публичной офертой. Цены могут меняться в зависимости от дат, состава группы и других условий.</p>
@@ -149,7 +150,7 @@
   <h2>Выберите, насколько много берём на себя</h2>
   <p class="sec-lead">Наведите на полосу или нажмите — раскроется, что входит и сколько стоит. Цена — за нашу работу, транспорт и билеты отдельно.</p>
   <div class="nx-acc" id="nxAcc">
-    <article class="nx-strip" data-id="express">
+    <article class="nx-strip" id="pack-express" data-id="express">
       <div class="mslot g-1" data-slot="packExpress" data-kind="img" data-cap="Фото: пакет «Экспресс-гайд», вертикальное 1200×1600"></div>
       
       <button class="nx-head" type="button" aria-expanded="false"><span class="s-title">Экспресс-гайд</span><span class="s-from"><small>от</small><span data-price="express.from">$79</span></span></button>
@@ -161,7 +162,7 @@
         <div class="nx-row"><a class="btn primary" data-tg="Здравствуйте! Хочу пакет «Экспресс-гайд». Расскажите подробнее?" target="_blank" rel="noopener">Выбрать ✈ в Telegram</a><a class="nx-alt" href="#plan" data-pick="express">или подобрать через анкету →</a></div>
       </div>
     </article>
-    <article class="nx-strip" data-id="guide">
+    <article class="nx-strip" id="pack-guide" data-id="guide">
       <div class="mslot g-2" data-slot="packGuide" data-kind="img" data-cap="Фото: пакет «Соберём тур», вертикальное 1200×1600"></div>
       
       <button class="nx-head" type="button" aria-expanded="false"><span class="s-title">Соберём тур</span><span class="s-from"><small>от</small><span data-price="guide.from">$129</span></span></button>
@@ -173,7 +174,7 @@
         <div class="nx-row"><a class="btn primary" data-tg="Здравствуйте! Хочу пакет «Соберём тур». Расскажите подробнее?" target="_blank" rel="noopener">Выбрать ✈ в Telegram</a><a class="nx-alt" href="#plan" data-pick="guide">или подобрать через анкету →</a></div>
       </div>
     </article>
-    <article class="nx-strip" data-id="partial">
+    <article class="nx-strip" id="pack-partial" data-id="partial">
       <div class="mslot g-3" data-slot="packPartial" data-kind="img" data-cap="Фото: пакет «С нами частично», вертикальное 1200×1600"></div>
       <span class="nx-hot">Популярно</span>
       <button class="nx-head" type="button" aria-expanded="false"><span class="s-title">С нами частично</span><span class="s-from"><small>от</small><span data-price="partial.from">$45</span>/день</span></button>
@@ -185,7 +186,7 @@
         <div class="nx-row"><a class="btn primary" data-tg="Здравствуйте! Хочу пакет «С нами частично». Расскажите подробнее?" target="_blank" rel="noopener">Выбрать ✈ в Telegram</a><a class="nx-alt" href="#plan" data-pick="partial">или подобрать через анкету →</a></div>
       </div>
     </article>
-    <article class="nx-strip" data-id="full">
+    <article class="nx-strip" id="pack-full" data-id="full">
       <div class="mslot g-4" data-slot="packFull" data-kind="img" data-cap="Фото: пакет «С нами полностью», вертикальное 1200×1600"></div>
       
       <button class="nx-head" type="button" aria-expanded="false"><span class="s-title">С нами полностью</span><span class="s-from"><small>от</small><span data-price="full.from">$99</span>/день</span></button>
@@ -197,7 +198,7 @@
         <div class="nx-row"><a class="btn primary" data-tg="Здравствуйте! Хочу пакет «С нами полностью». Расскажите подробнее?" target="_blank" rel="noopener">Выбрать ✈ в Telegram</a><a class="nx-alt" href="#plan" data-pick="full">или подобрать через анкету →</a></div>
       </div>
     </article>
-    <article class="nx-strip" data-id="vip">
+    <article class="nx-strip" id="pack-vip" data-id="vip">
       <div class="mslot g-5" data-slot="packVip" data-kind="img" data-cap="Фото: пакет «VIP», вертикальное 1200×1600"></div>
       
       <button class="nx-head" type="button" aria-expanded="false"><span class="s-title">VIP</span><span class="s-from"><small>от</small><span data-vip-from>$700</span></span></button>
@@ -458,8 +459,8 @@
 </div>
 <a class="fab-tg" data-tg target="_blank" rel="noopener">✈️ Написать в Telegram</a>
 
-<script src="config.js?v=202612151200"></script>
-<script src="programs.js?v=202612151200"></script>
-<script src="app.js?v=202612151200"></script>
+<script src="config.js?v=202612151600"></script>
+<script src="programs.js?v=202612151600"></script>
+<script src="app.js?v=202612151600"></script>
 </body>
 </html>
