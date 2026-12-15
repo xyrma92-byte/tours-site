@@ -41,7 +41,7 @@ window.SITE_CONFIG = {
 
   // ===== Лыжный тур в Красную Поляну (цену одобрил Никита 15.12.2026) =====
   // Цена показывается на карточках «Сочи» и «Красная Поляна». price: 0 — цена скрыта.
-  skiTour: { title: "Лыжный тур в Красную Поляну", dates: "3–10 января 2027", days: 7, price: 250000, currency: "₽", unit: "с человека" },
+  skiTour: { title: "Лыжный тур в Красную Поляну", dates: "3–10 января 2027", days: 7, price: 250000, currency: "₽", unit: "с человека", video: "videos/polyana-tour-full.mp4", poster: "images/polyana-tour-poster.jpg" },
   // Пометка рядом с ценой лыжного тура: это набор в текущую группу, не цена любого отдыха в Сочи. Дату берём из skiTour.dates.
 
   // ===== Направления: какие пакеты где можно купить (цены берутся из prices выше) =====
@@ -214,7 +214,8 @@ window.SITE_CONFIG = {
     cardBali: { src: "images/card-bali.webp", alt: "Рисовые террасы на Бали" },
     cardThailand: { src: "images/card-thailand.webp", alt: "Таиланд" },
     cardSochi: { src: "images/card-sochi.webp", alt: "Горы Красной Поляны" },
-    vcardNhatrang: "", vcardPolyana: "",
+    vcardNhatrang: "",
+    vcardPolyana: { src: "videos/polyana-tour-loop.mp4", poster: "images/polyana-tour-poster.jpg" },
     packExpress: "", packGuide: "", packPartial: "", packFull: "", packVip: "",
     destVietnam: { src: "images/nhatrang-aerial-800.webp", alt: "Нячанг с высоты: пляж и город" },
     destDalat: "", destHalong: "",

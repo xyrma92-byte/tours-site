@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#0c3b46">
 <link rel="preload" href="fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Unbounded.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=202612151710">
+<link rel="stylesheet" href="styles.css?v=202612151820">
 <!-- Travelpayouts Drive -->
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
@@ -111,10 +111,10 @@
       <span class="mslot g-nt" data-slot="vcardNhatrang" data-kind="video" data-cap="Видео: Нячанг, вертикальное 9:16, ≤15 с, mp4 720p + постер"></span>
       <span class="nx-vtxt"><small>Вьетнам · вся страна</small><b>Нячанг</b><em>Живём здесь и собираем маршруты по всей стране</em><span class="nx-vbtn">Махнули в Нячанг →</span></span>
     </a>
-    <a class="nx-vcard" id="ski-tour" data-tg="Здравствуйте! Хочу в лыжный тур в Красную Поляну 3–10 января 2027. Расскажите подробнее?" target="_blank" rel="noopener">
+    <div class="nx-vcard" id="ski-tour">
       <span class="mslot g-sochi" data-slot="vcardPolyana" data-kind="video" data-cap="Видео: Красная Поляна, вертикальное 9:16, ≤15 с, mp4 720p + постер (кадры март 2025 / фев–март 2026)"></span>
-      <span class="nx-vtxt"><small>Россия · 3–10 января 2027</small><b>Красная Поляна</b><em>Лыжный тур на 7 дней · <span data-ski-price>250 000 ₽</span> с человека</em><em class="nx-recruit-line" data-ski-note>Сейчас идёт набор в группу на 3–10 января</em><span class="nx-vbtn">Махнули в Красную Поляну →</span></span>
-    </a>
+      <span class="nx-vtxt"><small>Россия · 3–10 января 2027</small><b>Красная Поляна</b><em>Лыжный тур на 7 дней · <span data-ski-price>250 000 ₽</span> с человека</em><em class="nx-recruit-line" data-ski-note>Сейчас идёт набор в группу на 3–10 января</em><button type="button" class="nx-watch" data-tour-video>▶ Смотреть видео тура</button><a class="nx-vbtn" data-tg="Здравствуйте! Хочу в лыжный тур в Красную Поляну 3–10 января 2027. Расскажите подробнее?" target="_blank" rel="noopener">Махнули в Красную Поляну →</a></span>
+    </div>
   </div>
   <p class="nx-offer" data-offer-note>Информация на сайте не является публичной офертой. Цены могут меняться в зависимости от дат, состава группы и других условий.</p>
 </section>
@@ -459,8 +459,17 @@
 </div>
 <a class="fab-tg" data-tg target="_blank" rel="noopener">✈️ Написать в Telegram</a>
 
-<script src="config.js?v=202612151710"></script>
-<script src="programs.js?v=202612151710"></script>
-<script src="app.js?v=202612151710"></script>
+<div class="nx-lightbox" id="tourLightbox" hidden>
+  <div class="nx-lightbox-backdrop" data-tour-close></div>
+  <div class="nx-lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="tourLightboxTitle">
+    <button type="button" class="nx-lightbox-x" data-tour-close aria-label="Закрыть">×</button>
+    <p id="tourLightboxTitle" class="nx-lightbox-title">Лыжный тур в Красную Поляну</p>
+    <video id="tourLightboxVideo" controls playsinline preload="none"></video>
+  </div>
+</div>
+
+<script src="config.js?v=202612151820"></script>
+<script src="programs.js?v=202612151820"></script>
+<script src="app.js?v=202612151820"></script>
 </body>
 </html>

@@ -1037,7 +1037,7 @@ $$('[data-slot]').forEach(function (el) {
   if (isVid(src)) {
     var v = document.createElement('video');
     v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
-    v.preload = 'none'; if (m.poster) v.poster = m.poster; v.setAttribute('data-vsrc', src);
+    v.preload = 'none'; v.setAttribute('aria-hidden', 'true'); if (m.poster) v.poster = m.poster; v.setAttribute('data-vsrc', src);
     el.appendChild(v); vids.push(v);
   } else {
     var im = document.createElement('img');
@@ -1047,13 +1047,55 @@ $$('[data-slot]').forEach(function (el) {
   }
 });
 function playIn(v, on) {
-  if (on) { if (v.getAttribute('data-vsrc')) { v.src = v.getAttribute('data-vsrc'); v.removeAttribute('data-vsrc'); } if (!reduce) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+  if (reduce) { if (!v.paused) v.pause(); return; }
+  if (on) { if (v.getAttribute('data-vsrc')) { v.src = v.getAttribute('data-vsrc'); v.removeAttribute('data-vsrc'); v.autoplay = true; } var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   else if (!v.paused) v.pause();
 }
-if (vids.length && 'IntersectionObserver' in window) {
+if (vids.length && 'IntersectionObserver' in window && !reduce) {
   var vio = new IntersectionObserver(function (es) { es.forEach(function (x) { playIn(x.target, x.isIntersecting && !x.target.closest('.nx-layer:not(.on)')); }); }, { threshold: 0.25 });
   vids.forEach(function (v) { vio.observe(v); });
 }
+
+/* ---------- полный ролик лыжного тура: грузится только по кнопке ---------- */
+(function () {
+  var ski = CFG.skiTour || {};
+  var full = ski.video || '';
+  var box = document.getElementById('tourLightbox');
+  var tv = document.getElementById('tourLightboxVideo');
+  var title = document.getElementById('tourLightboxTitle');
+  if (!box || !tv || !full) return;
+  if (ski.poster) tv.poster = ski.poster;
+  if (title && ski.title) title.textContent = ski.title;
+  var lastFocus = null;
+  function openTour() {
+    lastFocus = document.activeElement;
+    box.hidden = false;
+    document.body.classList.add('nx-lightbox-open');
+    if (tv.getAttribute('src') !== full) tv.src = full;
+    tv.muted = false;
+    var p = tv.play();
+    if (p && p.catch) p.catch(function () {});
+    if (matchMedia('(max-width:719px)').matches) {
+      var go = tv.webkitEnterFullscreen || tv.requestFullscreen;
+      if (go) { var r = go.call(tv); if (r && r.catch) r.catch(function () {}); }
+    }
+    var x = box.querySelector('.nx-lightbox-x');
+    if (x) x.focus();
+  }
+  function closeTour() {
+    tv.pause();
+    tv.removeAttribute('src');
+    tv.load();
+    if (document.fullscreenElement && document.exitFullscreen) { var r = document.exitFullscreen(); if (r && r.catch) r.catch(function () {}); }
+    box.hidden = true;
+    document.body.classList.remove('nx-lightbox-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  $$('[data-tour-video]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); openTour(); }); });
+  box.addEventListener('click', function (e) { if (e.target === box || e.target.hasAttribute('data-tour-close') || (e.target.closest && e.target.closest('[data-tour-close]'))) closeTour(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) { e.preventDefault(); closeTour(); } });
+  tv.addEventListener('webkitendfullscreen', function () { if (!box.hidden) closeTour(); });
+})();
 
 /* ---------- цены и тексты из config.js ---------- */
 var ladder = (CFG.guideByNights || []).map(function (g, i) {

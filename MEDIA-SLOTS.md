@@ -56,7 +56,7 @@
 | heroThailand, cardThailand, destThailand | images/hero-thailand.webp (+ .jpg, мобильный hero-thailand-m), images/card-thailand.webp, images/dest-thailand.webp | **временно.** [Maya Bay, Koh Phi Phi, Krabi, Thailand](https://commons.wikimedia.org/wiki/File:Maya_Bay,_Koh_Phi_Phi,_Krabi,_Thailand.jpg), Vyacheslav Argenberg, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ru). Обрезано и сжато. |
 | heroSochi, cardSochi | images/hero-sochi.webp (+ .jpg, мобильный hero-sochi-m), images/card-sochi.webp | **временно.** [Caucasus Mountains near Rosa Khutor Alpine Resort](https://commons.wikimedia.org/wiki/File:Caucasus_Mountains_near_Rosa_Khutor_Alpine_Resort.jpg), Aleksandr Zykov, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/deed.ru). Горы Красной Поляны: снег и зелень. Обрезано и сжато. |
 
-Видео (hero как ролик, vcardNhatrang, vcardPolyana и блок «Нячанг с нами») по-прежнему заглушки — роликов пока нет.
+Видео героя и vcardNhatrang по-прежнему заглушки. vcardPolyana — короткий ролик без звука `videos/polyana-tour-loop.mp4` и постер `images/polyana-tour-poster.jpg`. Полный ролик со звуком `videos/polyana-tour-full.mp4` открывается кнопкой «Смотреть видео тура» и не грузится, пока её не нажали. Путь полного ролика — `config.js → skiTour.video`.
 
 ## Оставшиеся старые картинки
 
