@@ -1115,9 +1115,9 @@ if (hero) {
   var skiDays = (CFG.skiTour && CFG.skiTour.days) ? CFG.skiTour.days + ' дней' : '7 дней';
   var skiDates = (CFG.skiTour && CFG.skiTour.dates) || '3–10 января 2027';
   var D = [
-    { kick: 'Вьетнам · Нячанг', name: 'Нячанг', lead: 'Живём здесь и поедем вместе. Жильё, байк, наличные, e-visa, где поесть и где купаться — на нас.', chips: [chip('Гайды от ' + ex, 1, '#pack-express'), chip('Сопровождение от ' + pa + ' в день', 0, '#pack-partial'), chip('Говорим по-русски')] },
+    { kick: 'Вьетнам · вся страна', name: 'Нячанг', lead: 'Живём в Нячанге — это наша база. Поможем собрать поездку по всему Вьетнаму: жильё, байк, наличные, e-visa — на нас.', chips: [chip('Гайды от ' + ex, 1, '#pack-express'), chip('Сопровождение от ' + pa + ' в день', 0, '#pack-partial'), chip('Говорим по-русски')] },
     { kick: 'Индонезия · Бали', name: 'Бали', lead: destLead('bali', 'Поможем собрать ваш личный тур — или отправимся вместе.'), chips: destChips('bali', [chip('Соберём поездку под вас', 1, '#packages')]) },
-    { kick: 'Таиланд · Пхукет и Краби', name: 'Таиланд', lead: destLead('thailand', 'Соберём ваш личный тур — или отправимся вместе: ретрит или семейное путешествие.'), chips: destChips('thailand', [chip('Вьетнам + Таиланд — прямые рейсы', 1, '#packages')]) },
+    { kick: 'Таиланд · вся страна', name: 'Таиланд', lead: destLead('thailand', 'Соберём ваш личный тур по всему Таиланду — или отправимся вместе: ретрит или семейное путешествие.'), chips: destChips('thailand', [chip('Вьетнам + Таиланд — прямые рейсы', 1, '#packages')]) },
     { kick: 'Россия · Красная Поляна', name: 'Сочи', lead: 'Соберём индивидуальный тур: зимой — горнолыжка, летом покажем, где и как красиво отдохнуть.', recruit: skiNote, chips: ski ? [chip(ski + ' с человека', 1, '#ski-tour'), chip(skiDates, 0, '#ski-tour'), chip(skiDays, 0, '#ski-tour')] : [chip(skiDates, 1, '#ski-tour'), chip(skiDays, 0, '#ski-tour'), chip('Роза Хутор', 0, '#ski-tour')] }
   ];
   $$('[data-dest-card]').forEach(function (e) {
