@@ -25,9 +25,7 @@
 <meta name="theme-color" content="#0c3b46">
 <link rel="preload" href="fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Unbounded.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" type="image/avif" imagesrcset="images/hero-m-800.avif 800w, images/hero-m-1200.avif 1200w" imagesizes="100vw" media="(max-width: 700px)">
-<link rel="preload" as="image" type="image/avif" imagesrcset="images/hero-960.avif 960w, images/hero-1600.avif 1600w, images/hero-2400.avif 2400w, images/hero-3200.avif 3200w" imagesizes="100vw" media="(min-width: 701px)">
-<link rel="stylesheet" href="styles.css?v=202612080457">
+<link rel="stylesheet" href="styles.css?v=202612150748">
 <!-- Travelpayouts Drive -->
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
@@ -64,39 +62,60 @@
 </div>
 
 <main id="top">
-<!-- ============ HERO ============ -->
-<section class="hero" id="hero">
-  <div class="hero-media" id="heroMedia">
-    <picture class="hero-bg">
-      <source media="(max-width: 700px)" type="image/avif" srcset="images/hero-m-800.avif 800w, images/hero-m-1200.avif 1200w" sizes="100vw">
-      <source media="(max-width: 700px)" type="image/webp" srcset="images/hero-m-800.webp 800w, images/hero-m-1200.webp 1200w" sizes="100vw">
-      <source type="image/avif" srcset="images/hero-960.avif 960w, images/hero-1600.avif 1600w, images/hero-2400.avif 2400w, images/hero-3200.avif 3200w" sizes="100vw">
-      <source type="image/webp" srcset="images/hero-960.webp 960w, images/hero-1600.webp 1600w, images/hero-2400.webp 2400w, images/hero-3200.webp 3200w" sizes="100vw">
-      <img src="images/hero-1600.jpg" alt="Остров Хон Там в бухте Нячанга: белая коса пляжа и бирюзовая вода" width="1600" height="1067" fetchpriority="high" decoding="async">
-    </picture>
-    <div class="hero-shimmer" aria-hidden="true"></div>
+<!-- ============ HERO (Nova) ============ -->
+<section class="nx-hero" id="hero" aria-label="Куда махнём">
+  <div class="nx-hero-bg" id="heroMedia">
+    <div class="nx-layer on" data-d="0"><div class="mslot g-nt" data-slot="heroNhatrang" data-kind="video" data-cap="Фон первого экрана: Нячанг — видео ≤15 с без звука или фото, горизонтальное 1920×1080 (для телефона 1080×1920)"></div></div>
+    <div class="nx-layer" data-d="1"><div class="mslot g-bali" data-slot="heroBali" data-kind="img" data-cap="Фон первого экрана: Бали — фото или видео, горизонтальное 1920×1080 (для телефона 1080×1920)"></div></div>
+    <div class="nx-layer" data-d="2"><div class="mslot g-th" data-slot="heroThailand" data-kind="img" data-cap="Фон первого экрана: Таиланд — фото или видео, горизонтальное 1920×1080 (для телефона 1080×1920)"></div></div>
+    <div class="nx-layer" data-d="3"><div class="mslot g-sochi" data-slot="heroSochi" data-kind="video" data-cap="Фон первого экрана: Красная Поляна — видео Никиты ≤15 с без звука, горизонтальное 1920×1080 (для телефона 1080×1920)"></div></div>
   </div>
-  <div class="hero-scrim" aria-hidden="true"></div>
-  <div class="hero-glow" aria-hidden="true"></div>
-  <canvas class="hero-bokeh" id="heroBokeh" aria-hidden="true"></canvas>
-  <div class="hero-in">
-    <div class="hero-card">
-      <p class="eyebrow"><span class="dot"></span> Живём в Нячанге · говорим по-русски</p>
-      <h1>Махнули во Вьетнам —<br><span class="h1-grad">как к своим</span></h1>
-      <p class="lead">Поймём, какой отдых вам нужен, и соберём поездку под вас — или поедем вместе. Жильё, байк, наличные, e-visa, где поесть и где купаться — на нас.</p>
-      <div class="cta-row">
-        <a class="btn primary big shine" href="#plan">✨ Подобрать отдых с ИИ</a>
+  <p class="nx-slotnote" id="hSlot" aria-hidden="true"></p>
+  <div class="nx-hero-main">
+    <div class="nx-copy">
+      <p class="nx-eyebrow"><span class="dot"></span> Никита и Ира — свои люди в Нячанге</p>
+      <p class="nx-kick" id="hKick">Вьетнам · Нячанг</p>
+      <h1 class="nx-place" id="hPlace">Нячанг</h1>
+      <p class="nx-lead" id="hLead">Живём здесь и поедем вместе. Жильё, байк, наличные, e-visa, где поесть и где купаться — на нас.</p>
+      <div class="nx-meta" id="hMeta"><span class="nx-chip sun">Гайды от <span data-price="express.from">$79</span></span><span class="nx-chip">Сопровождение от <span data-price="partial.from">$45</span> в день</span><span class="nx-chip">Говорим по-русски</span></div>
+      <div class="nx-cta">
+        <a class="btn primary big" href="#plan">✨ Подобрать отдых с ИИ</a>
         <a class="btn glass big" href="#packages">Пакеты и цены</a>
       </div>
     </div>
-    <ul class="hero-points">
-      <li><b>От гайда до VIP</b>отпуск, зимовка или переезд</li>
-      <li><b>4 страны</b>Вьетнам + Таиланд, Бали, Камбоджа</li>
-      <li><b>Без суеты</b>брони, аренда, обмен, SIM</li>
-      <li><b>Под вас</b>море, горы, чилл или тусовки</li>
-    </ul>
+    <div class="nx-right">
+      <div class="nx-cards" id="heroCards" role="tablist" aria-label="Направления">
+        <button class="nx-dcard on" data-d="0" type="button" role="tab" aria-selected="true"><span class="mslot g-nt" data-slot="cardNhatrang" data-kind="img" data-cap="Фото: Нячанг, 3:4"></span><span class="t"><small>Вьетнам</small><b>Нячанг</b><i>гайды от <span data-price="express.from">$79</span></i></span></button>
+        <button class="nx-dcard" data-d="1" type="button" role="tab" aria-selected="false"><span class="mslot g-bali" data-slot="cardBali" data-kind="img" data-cap="Фото: Бали, 3:4"></span><span class="t"><small>Индонезия</small><b>Бали</b><i data-dest-card="bali">гайды и сопровождение</i></span></button>
+        <button class="nx-dcard" data-d="2" type="button" role="tab" aria-selected="false"><span class="mslot g-th" data-slot="cardThailand" data-kind="img" data-cap="Фото: Таиланд, 3:4"></span><span class="t"><small>Таиланд</small><b>Таиланд</b><i data-dest-card="thailand">гайды и сопровождение</i></span></button>
+        <button class="nx-dcard" data-d="3" type="button" role="tab" aria-selected="false"><span class="mslot g-sochi" data-slot="cardSochi" data-kind="img" data-cap="Фото: Красная Поляна, 3:4"></span><span class="t"><small>Россия</small><b>Сочи</b><i>3–10.01 · <span data-ski-price>250 000 ₽</span></i></span></button>
+      </div>
+      <div class="nx-ctrl">
+        <button class="nx-arrow" id="hPrev" type="button" aria-label="Предыдущее направление">←</button>
+        <button class="nx-arrow" id="hNext" type="button" aria-label="Следующее направление">→</button>
+        <div class="nx-bar"><i id="hBar"></i></div>
+        <div class="nx-count" id="hCount">01<small> / 04</small></div>
+      </div>
+    </div>
   </div>
-  <p class="hero-credit">Остров Хон Там, бухта Нячанга · фото: <a href="https://commons.wikimedia.org/wiki/File:Khu_ngh%E1%BB%89_d%C6%B0%E1%BB%A1ng_tr%C3%AAn_%C4%91%E1%BA%A3o_H%C3%B2n_T%E1%BA%B1m.jpg" target="_blank" rel="noopener">Phanmin / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" target="_blank" rel="noopener">CC BY-SA 4.0</a>, цветокоррекция и кадрирование — наши</p>
+</section>
+
+<!-- ============ ДВЕ ВИДЕО-КАРТОЧКИ (Paris by Emily) ============ -->
+<section class="section nx-where" id="where">
+  <p class="kicker">Куда махнём</p>
+  <h2>Два места, которые мы знаем изнутри</h2>
+  <p class="sec-lead">Нячанг — наш дом. Красная Поляна — зимой едем туда вместе с группой.</p>
+  <div class="nx-vcards">
+    <a class="nx-vcard" href="#packages">
+      <span class="mslot g-nt" data-slot="vcardNhatrang" data-kind="video" data-cap="Видео: Нячанг, вертикальное 9:16, ≤15 с, mp4 720p + постер"></span>
+      <span class="nx-vtxt"><small>Вьетнам</small><b>Нячанг</b><em>Живём здесь, говорим по-русски</em><span class="nx-vbtn">Махнули в Нячанг →</span></span>
+    </a>
+    <a class="nx-vcard" data-tg="Здравствуйте! Хочу в лыжный тур в Красную Поляну 3–10 января 2027. Расскажите подробнее?" target="_blank" rel="noopener">
+      <span class="mslot g-sochi" data-slot="vcardPolyana" data-kind="video" data-cap="Видео: Красная Поляна, вертикальное 9:16, ≤15 с, mp4 720p + постер (кадры март 2025 / фев–март 2026)"></span>
+      <span class="nx-vtxt"><small>Россия · 3–10 января 2027</small><b>Красная Поляна</b><em>Лыжный тур на 7 дней · <span data-ski-price>250 000 ₽</span> с человека</em><span class="nx-vbtn">Махнули в Красную Поляну →</span></span>
+    </a>
+  </div>
+  <p class="nx-offer" data-offer-note>Информация на сайте не является публичной офертой. Цены могут меняться в зависимости от дат, состава группы и других условий.</p>
 </section>
 
 <!-- ============ КАК ЭТО РАБОТАЕТ ============ -->
@@ -124,80 +143,98 @@
   <p><a class="btn ghost" href="#plan">✨ Прикинуть свой бюджет в анкете</a></p>
 </section>
 
-<!-- ============ ПАКЕТЫ ============ -->
-<section class="section" id="packages">
+<!-- ============ ПАКЕТЫ И ЦЕНЫ (White Desert) ============ -->
+<section class="section nx-prices" id="packages">
   <p class="kicker">Пакеты</p>
   <h2>Выберите, насколько много берём на себя</h2>
-  <div class="packs">
-    <article class="pack">
-      <div class="pack-top"><span class="pack-ico">📘</span><h3>Соберём тур</h3><p class="pack-sub">Личный гайд под вас</p></div>
-      <p class="price"><small>от</small> <b data-price="guide.from">$129</b> <small data-unit="guide">за гайд</small></p>
-      <ul class="ticks">
-        <li>План по дням со всеми адресами, ссылками на карты и маршрутами</li>
-        <li>Где жить, есть, купаться, что смотреть, сколько стоит</li>
-        <li>Подборка жилья и аренды, инструкция по наличным и SIM</li>
-        <li>Помощь с e-visa и чат с нами на время поездки</li>
-        <li>Бесплатные правки гайда в течение 14 дней после передачи</li>
-        <li class="gift">🎁 Доступ к нашей карте мест в Нячанге</li>
-      </ul>
-      <p class="pack-note">До 5 ночей $129 · до 10 — $199 · до 16 — $289 · дольше — $359; +$10 за каждый доп. город.</p>
-      <a class="btn ghost" href="#plan" data-pick="guide">Выбрать гайд</a>
+  <p class="sec-lead">Наведите на полосу или нажмите — раскроется, что входит и сколько стоит. Цена — за нашу работу, транспорт и билеты отдельно.</p>
+  <div class="nx-acc" id="nxAcc">
+    <article class="nx-strip" data-id="express">
+      <div class="mslot g-1" data-slot="packExpress" data-kind="img" data-cap="Фото: пакет «Экспресс-гайд», вертикальное 1200×1600"></div>
+      
+      <button class="nx-head" type="button" aria-expanded="false"><span class="s-title">Экспресс-гайд</span><span class="s-from"><small>от</small><span data-price="express.from">$79</span></span></button>
+      <div class="nx-body">
+        <h3>Экспресс-гайд</h3><p class="nx-tag">Для коротких поездок на 3–5 дней</p>
+        <p class="nx-price"><span data-price="express.from">$79</span> <small data-unit="express">за гайд</small></p>
+        <ul class="ticks"><li>Маршрут по дням</li><li>Ключевые места с адресами и ссылками на карты</li><li>Бесплатные правки в течение <span data-guiderev>14</span> дней</li><li class="gift">🎁 Карта наших мест в Нячанге</li></ul>
+        <p class="nx-note">Для поездок на 3–5 дней. Едете дольше — возьмите полный гайд, от <span data-price="guide.from">$129</span>.</p>
+        <div class="nx-row"><a class="btn primary" data-tg="Здравствуйте! Хочу пакет «Экспресс-гайд». Расскажите подробнее?" target="_blank" rel="noopener">Выбрать ✈ в Telegram</a><a class="nx-alt" href="#plan" data-pick="express">или подобрать через анкету →</a></div>
+      </div>
     </article>
-    <article class="pack hot">
-      <span class="ribbon">Популярно</span>
-      <div class="pack-top"><span class="pack-ico">📍</span><h3>С нами частично</h3><p class="pack-sub">Встречаем в нужных точках</p></div>
-      <p class="price"><b data-price="partial.from">$45</b> <small data-unit="partial">за день</small></p>
-      <ul class="ticks">
-        <li>Всё из гайда + 🎁 карта наших мест</li>
-        <li>Встречаемся там, где нужна помощь: аэропорт, заселение, аренда, рынок, остров</li>
-        <li>Едем вместе: вызываем Grab или машину с водителем, помогаем и подсказываем на месте</li>
-        <li>Остальное время вы свободны</li>
-      </ul>
-      <p class="pack-note">За группу до 4 человек, 3–5 часов. Транспорт и билеты — отдельно.</p>
-      <a class="btn primary" href="#plan" data-pick="partial">Выбрать частичное</a>
+    <article class="nx-strip" data-id="guide">
+      <div class="mslot g-2" data-slot="packGuide" data-kind="img" data-cap="Фото: пакет «Соберём тур», вертикальное 1200×1600"></div>
+      
+      <button class="nx-head" type="button" aria-expanded="false"><span class="s-title">Соберём тур</span><span class="s-from"><small>от</small><span data-price="guide.from">$129</span></span></button>
+      <div class="nx-body">
+        <h3>Соберём тур</h3><p class="nx-tag">Личный гайд под вас</p>
+        <p class="nx-price"><small class="pre">от</small> <span data-price="guide.from">$129</span> <small data-unit="guide">за гайд</small></p>
+        <ul class="ticks"><li>План по дням со всеми адресами, ссылками на карты и маршрутами</li><li>Где жить, есть, купаться, что смотреть, сколько стоит</li><li>Подборка жилья и аренды, инструкция по наличным и SIM</li><li>Помощь с e-visa и чат с нами на время поездки</li><li>Бесплатные правки гайда в течение <span data-guiderev>14</span> дней после передачи</li><li class="gift">🎁 Доступ к нашей карте мест в Нячанге</li></ul>
+        <p class="nx-note"><span data-guide-ladder>До 5 ночей $129 · до 10 — $199 · до 16 — $289 · дольше — $359</span>; +<span data-extra-city>$10</span> за каждый доп. город.</p>
+        <div class="nx-row"><a class="btn primary" data-tg="Здравствуйте! Хочу пакет «Соберём тур». Расскажите подробнее?" target="_blank" rel="noopener">Выбрать ✈ в Telegram</a><a class="nx-alt" href="#plan" data-pick="guide">или подобрать через анкету →</a></div>
+      </div>
     </article>
-    <article class="pack">
-      <div class="pack-top"><span class="pack-ico">🧭</span><h3>С нами полностью</h3><p class="pack-sub">Целые дни вместе</p></div>
-      <p class="price"><b data-price="full.from">$99</b> <small data-unit="full">за день</small></p>
-      <ul class="ticks">
-        <li>Всё из гайда + 🎁 карта наших мест</li>
-        <li>Весь день рядом с вами: от завтрака до ужина</li>
-        <li>Решаем всё на ходу: транспорт, столики, кассы, переводы</li>
-        <li>Подходит семьям с детьми и тем, кто впервые в Азии</li>
-      </ul>
-      <p class="pack-note">За группу до 4 человек, 8–10 часов. Транспорт и билеты — отдельно.</p>
-      <a class="btn ghost" href="#plan" data-pick="full">Выбрать полное</a>
+    <article class="nx-strip" data-id="partial">
+      <div class="mslot g-3" data-slot="packPartial" data-kind="img" data-cap="Фото: пакет «С нами частично», вертикальное 1200×1600"></div>
+      <span class="nx-hot">Популярно</span>
+      <button class="nx-head" type="button" aria-expanded="false"><span class="s-title">С нами частично</span><span class="s-from"><small>от</small><span data-price="partial.from">$45</span>/день</span></button>
+      <div class="nx-body">
+        <h3>С нами частично</h3><p class="nx-tag">Встречаем в нужных точках</p><p class="nx-only" data-only-note hidden></p>
+        <p class="nx-price"><span data-price="partial.from">$45</span> <small data-unit="partial">за день</small></p>
+        <ul class="ticks"><li>Всё из гайда + 🎁 карта наших мест</li><li>Встречаемся там, где нужна помощь: аэропорт, заселение, аренда, рынок, остров</li><li>Едем вместе: вызываем Grab или машину с водителем, помогаем и подсказываем на месте</li><li>Остальное время вы свободны</li></ul>
+        <p class="nx-note">За группу до <span data-group-incl>4</span> человек, 3–5 часов. Транспорт и билеты — отдельно.</p>
+        <div class="nx-row"><a class="btn primary" data-tg="Здравствуйте! Хочу пакет «С нами частично». Расскажите подробнее?" target="_blank" rel="noopener">Выбрать ✈ в Telegram</a><a class="nx-alt" href="#plan" data-pick="partial">или подобрать через анкету →</a></div>
+      </div>
     </article>
-    <article class="pack mini" id="expressPack">
-      <div class="pack-top"><span class="pack-ico">⚡</span><h3>Экспресс-гайд</h3><p class="pack-sub">Для коротких поездок на 3–5 дней</p></div>
-      <p class="price"><b data-price="express.from">$79</b> <small data-unit="express">за гайд</small></p>
-      <ul class="ticks"><li>Маршрут по дням</li><li>Ключевые места с адресами и ссылками на карты</li><li>Бесплатные правки в течение 14 дней</li><li class="gift">🎁 Карта наших мест в Нячанге</li></ul>
-      <p class="pack-note">Для поездок на 3–5 дней. Едете дольше — возьмите полный гайд, от $129.</p>
-      <a class="btn ghost" href="#plan" data-pick="express">Выбрать экспресс</a>
+    <article class="nx-strip" data-id="full">
+      <div class="mslot g-4" data-slot="packFull" data-kind="img" data-cap="Фото: пакет «С нами полностью», вертикальное 1200×1600"></div>
+      
+      <button class="nx-head" type="button" aria-expanded="false"><span class="s-title">С нами полностью</span><span class="s-from"><small>от</small><span data-price="full.from">$99</span>/день</span></button>
+      <div class="nx-body">
+        <h3>С нами полностью</h3><p class="nx-tag">Целые дни вместе</p>
+        <p class="nx-price"><span data-price="full.from">$99</span> <small data-unit="full">за день</small></p>
+        <ul class="ticks"><li>Всё из гайда + 🎁 карта наших мест</li><li>Весь день рядом с вами: от завтрака до ужина</li><li>Решаем всё на ходу: транспорт, столики, кассы, переводы</li><li>Подходит семьям с детьми и тем, кто впервые в Азии</li></ul>
+        <p class="nx-note">За группу до <span data-group-incl>4</span> человек, 8–10 часов; +<span data-extra-pp>$10</span> за каждого следующего человека в день. Транспорт и билеты — отдельно.</p>
+        <div class="nx-row"><a class="btn primary" data-tg="Здравствуйте! Хочу пакет «С нами полностью». Расскажите подробнее?" target="_blank" rel="noopener">Выбрать ✈ в Telegram</a><a class="nx-alt" href="#plan" data-pick="full">или подобрать через анкету →</a></div>
+      </div>
     </article>
-    <article class="pack vip" id="vipPack"></article>
+    <article class="nx-strip" data-id="vip">
+      <div class="mslot g-5" data-slot="packVip" data-kind="img" data-cap="Фото: пакет «VIP», вертикальное 1200×1600"></div>
+      
+      <button class="nx-head" type="button" aria-expanded="false"><span class="s-title">VIP</span><span class="s-from"><small>от</small><span data-vip-from>$700</span></span></button>
+      <div class="nx-body">
+        <h3>VIP</h3><p class="nx-tag" data-vip-sub>Поможем со всем — от авиабилетов до экскурсий</p>
+        <p class="nx-price"><span data-vipcell>от $700</span> <small>за организацию</small></p>
+        <ul class="ticks" data-vip-items></ul>
+        <p class="nx-note" data-vip-note></p>
+        <div class="nx-row"><a class="btn primary" data-tg="Здравствуйте! Хочу пакет «VIP». Расскажите подробнее?" target="_blank" rel="noopener">Выбрать ✈ в Telegram</a><a class="nx-alt" href="#plan" data-pick="vip">или подобрать через анкету →</a></div>
+      </div>
+    </article>
   </div>
 
-  <p class="compare-hint muted small">← Листайте таблицу вправо, чтобы увидеть все пакеты →</p>
-  <div class="compare-wrap" tabindex="0" aria-label="Таблица сравнения пакетов, прокручивается вправо">
-    <table class="compare">
-      <thead><tr><th></th><th>Экспресс</th><th>Гайд</th><th>Частично</th><th>Полностью</th><th>VIP</th></tr></thead>
-      <tbody>
-        <tr><td>Персональный план с адресами и маршрутами</td><td>маршрут и ключевые места</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
-        <tr><td>Подборка жилья и аренды</td><td>—</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
-        <tr><td>Чат с нами во время поездки</td><td>—</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
-        <tr><td>🎁 <a href="#map">Карта наших мест</a> в Нячанге</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
-        <tr><td>Встреча и помощь на месте</td><td>—</td><td>—</td><td>в выбранных точках</td><td>каждый день</td><td>всё время</td></tr>
-        <tr><td>Время вместе</td><td>—</td><td>—</td><td>3–5 ч</td><td>8–10 ч</td><td>по желанию</td></tr>
-        <tr><td>Транспорт и билеты</td><td>—</td><td>—</td><td>отдельно</td><td>отдельно</td><td>отдельно</td></tr>
-        <tr><td>Решаем вопросы на ходу</td><td>—</td><td>онлайн</td><td>на месте</td><td>всё время</td><td>всё время</td></tr>
-        <tr><td>Помощь с авиабилетами, отелями и поиском экскурсий</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✓ на ваше имя</td></tr>
-        <tr><td>Цена</td><td data-pricecell="express">$79</td><td data-pricecell="guide">от $129</td><td data-pricecell="partial">$45/день</td><td data-pricecell="full">$99/день</td><td data-vipcell>от $700</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <p class="muted small" style="margin-top:12px"><span data-group-note></span></p>
+  <details class="nx-compare">
+    <summary>Сравнить все пакеты в таблице</summary>
+    <p class="compare-hint muted small">← Листайте таблицу вправо, чтобы увидеть все пакеты →</p>
+    <div class="compare-wrap" tabindex="0" aria-label="Таблица сравнения пакетов, прокручивается вправо">
+      <table class="compare">
+        <thead><tr><th></th><th>Экспресс</th><th>Гайд</th><th>Частично</th><th>Полностью</th><th>VIP</th></tr></thead>
+        <tbody>
+          <tr><td>Персональный план с адресами и маршрутами</td><td>маршрут и ключевые места</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Подборка жилья и аренды</td><td>—</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Чат с нами во время поездки</td><td>—</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>🎁 <a href="#map">Карта наших мест</a> в Нячанге</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Встреча и помощь на месте</td><td>—</td><td>—</td><td>в выбранных точках</td><td>каждый день</td><td>всё время</td></tr>
+          <tr><td>Время вместе</td><td>—</td><td>—</td><td>3–5 ч</td><td>8–10 ч</td><td>по желанию</td></tr>
+          <tr><td>Транспорт и билеты</td><td>—</td><td>—</td><td>отдельно</td><td>отдельно</td><td>отдельно</td></tr>
+          <tr><td>Решаем вопросы на ходу</td><td>—</td><td>онлайн</td><td>на месте</td><td>всё время</td><td>всё время</td></tr>
+          <tr><td>Помощь с авиабилетами, отелями и поиском экскурсий</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✓ на ваше имя</td></tr>
+          <tr><td>Цена</td><td data-pricecell="express">$79</td><td data-pricecell="guide">от $129</td><td data-pricecell="partial">$45/день</td><td data-pricecell="full">$99/день</td><td data-vipcell>от $700</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+  <p class="muted small nx-groupnote"><span data-group-note></span></p>
+  <p class="nx-offer" data-offer-note>Информация на сайте не является публичной офертой. Цены могут меняться в зависимости от дат, состава группы и других условий.</p>
+  <p class="nx-destpk" data-dest-packs hidden></p>
 </section>
 
 <!-- ============ ДОП. УСЛУГИ ============ -->
@@ -279,9 +316,9 @@
 <!-- ============ НАПРАВЛЕНИЯ ============ -->
 <section class="section" id="destinations">
   <p class="kicker">Направления</p>
-  <h2>Вьетнам — наш дом. Соседи — по&nbsp;запросу</h2>
+  <h2>Вьетнам — наш дом. Бали и&nbsp;Таиланд — тоже с&nbsp;нами</h2>
   <div class="dest-main">
-    <picture><source srcset="images/nhatrang-aerial-800.webp" type="image/webp"><img loading="lazy" src="images/nhatrang-aerial-800.webp" alt="Нячанг с высоты: пляж и город"></picture>
+    <div class="dest-media"><div class="mslot g-nt" data-slot="destVietnam" data-kind="img" data-cap="Фото: Вьетнам / Нячанг с высоты, горизонтальное 1200×900"></div></div>
     <div class="dest-main-txt">
       <span class="tag">Основное направление</span>
       <h3>🇻🇳 Вьетнам</h3>
@@ -293,11 +330,11 @@
     </div>
   </div>
   <div class="dests">
-    <article class="dest"><img loading="lazy" src="images/dalat-800.webp" alt="Далат"><div><h3>Далат</h3><p>Прохладные горы в 3,5 часа от Нячанга: кофе, водопады, сосны.</p></div></article>
-    <article class="dest"><img loading="lazy" src="images/halong-800.webp" alt="Бухта Халонг"><div><h3>Халонг</h3><p>Острова-скалы и ночёвка на корабле на севере страны.</p></div></article>
-    <article class="dest"><img loading="lazy" src="images/thailand-800.webp" alt="Острова Пхи-Пхи, Таиланд"><div><h3>🇹🇭 Таиланд</h3><p>Пхукет, Краби, острова. Удобно как первая Азия или вторая страна поездки.</p></div></article>
-    <article class="dest"><img loading="lazy" src="images/bali-800.webp" alt="Рисовые террасы Бали"><div><h3>🇮🇩 Бали</h3><p>Рисовые террасы, сёрф, храмы и виллы. Сезон — апрель–октябрь.</p></div></article>
-    <article class="dest"><img loading="lazy" src="images/angkor-800.webp" alt="Ангкор-Ват на рассвете"><div><h3>🇰🇭 Камбоджа</h3><p>Ангкор-Ват на 2–3 дня, лучше всего сочетается с Вьетнамом.</p></div></article>
+    <article class="dest"><div class="mslot g-bali" data-slot="destDalat" data-kind="img" data-cap="Фото: Далат, 4:5, 800×1000"></div><div><h3>Далат</h3><p>Прохладные горы в 3,5 часа от Нячанга: кофе, водопады, сосны.</p></div></article>
+    <article class="dest"><div class="mslot g-2" data-slot="destHalong" data-kind="img" data-cap="Фото: Халонг, 4:5, 800×1000"></div><div><h3>Халонг</h3><p>Острова-скалы и ночёвка на корабле на севере страны.</p></div></article>
+    <article class="dest"><div class="mslot g-th" data-slot="destThailand" data-kind="img" data-cap="Фото: Таиланд, 4:5, 800×1000"></div><div><h3>🇹🇭 Таиланд</h3><p>Пхукет, Краби, острова. Удобно как первая Азия или вторая страна поездки.</p><small class="dprice" data-dest-price="thailand"></small></div></article>
+    <article class="dest"><div class="mslot g-bali" data-slot="destBali" data-kind="img" data-cap="Фото: Бали, 4:5, 800×1000"></div><div><h3>🇮🇩 Бали</h3><p>Рисовые террасы, сёрф, храмы и виллы. Сезон — апрель–октябрь.</p><small class="dprice" data-dest-price="bali"></small></div></article>
+    <article class="dest"><div class="mslot g-1" data-slot="destCambodia" data-kind="img" data-cap="Фото: Камбоджа, 4:5, 800×1000"></div><div><h3>🇰🇭 Камбоджа</h3><p>Ангкор-Ват на 2–3 дня, лучше всего сочетается с Вьетнамом.</p></div></article>
   </div>
   <div class="combos">
     <div><b>Вьетнам + Камбоджа</b><span>Сайгон → Пномпень → Сиемреап, 3–4 дня</span></div>
@@ -336,11 +373,7 @@
 <!-- ============ О НАС ============ -->
 <section class="section" id="about">
   <div class="about">
-    <div class="about-photo" aria-hidden="true">
-      <!-- Замените на фото: <img src="images/us.webp" alt="Никита и Ира"> -->
-      <div class="ph-us"><span>Н</span><span>+</span><span>И</span></div>
-      <small>фото скоро будет</small>
-    </div>
+    <div class="about-photo"><div class="mslot g-nt" data-slot="aboutUs" data-kind="img" data-cap="Фото: Никита и Ира, вертикальное 4:5, 1200×1500 (без детей в кадре)"></div></div>
     <div>
       <p class="kicker">О нас</p>
       <h2><span data-hosts>Никита и Ира</span></h2>
@@ -382,23 +415,40 @@
 </section>
 </main>
 
-<footer class="footer">
-  <div class="footer-in">
-    <div>
-      <a href="#top" class="logo light"><span data-brand>Махнули</span></a>
-      <p class="muted-l small" data-tagline></p>
-      <p class="small">Telegram: <a data-tg target="_blank" rel="noopener">Никита <span data-tg-user>@nikstaran</span></a> · <a data-tg2 target="_blank" rel="noopener">Ира <span data-tg2-user>@noskovairina1988</span></a> · <a data-phone-link href="#"><span data-phone></span></a> · <a data-email-link href="#"><span data-email></span></a></p>
-      <p class="small">Telegram-канал: <a href="https://t.me/mahnuli" target="_blank" rel="noopener">«Махнули» @mahnuli</a></p>
-      <p class="small insta"><a data-insta="instagram" target="_blank" rel="noopener">Instagram Никиты</a><a data-insta="instagramWife" target="_blank" rel="noopener">Instagram Иры</a></p>
+<footer class="nx-foot">
+  <div class="nx-foot-cols">
+    <div class="nx-fcol">
+      <h3 class="nx-fh">Контакты</h3>
+      <a data-tg target="_blank" rel="noopener">Никита <span data-tg-user>@nikstaran</span></a>
+      <a data-tg2 target="_blank" rel="noopener">Ира <span data-tg2-user>@noskovairina1988</span></a>
+      <a data-wa="Здравствуйте! Хочу обсудить поездку." target="_blank" rel="noopener">WhatsApp</a>
+      <a data-phone-link href="#"><span data-phone></span></a>
+      <a data-email-link href="#"><span data-email></span></a>
     </div>
-    <nav class="footer-links small">
+    <div class="nx-fcol">
+      <h3 class="nx-fh">Telegram-канал</h3>
+      <a href="https://t.me/mahnuli" target="_blank" rel="noopener">«Махнули» @mahnuli</a>
+      <p>Полезное про Нячанг и поездки — каждый день.</p>
+    </div>
+    <div class="nx-fcol">
+      <h3 class="nx-fh">Instagram</h3>
+      <a data-insta="instagram" target="_blank" rel="noopener">Никита @niks.taran</a>
+      <a data-insta="instagramWife" target="_blank" rel="noopener">Ира @irina_noskova_design</a>
+    </div>
+    <div class="nx-fcol">
+      <h3 class="nx-fh">Документы</h3>
       <a href="terms.html">Условия оказания услуг</a>
       <a href="privacy.html">Политика обработки персональных данных</a>
       <a href="consent.html">Согласие на обработку персональных данных</a>
-    </nav>
+    </div>
+    <div class="nx-fcol">
+      <h3 class="nx-fh">Фото и видео</h3>
+      <p>Фото и видео на сайте — наши (Никита и Ира). Скриншоты карты мест — наши. Картинка-превью для соцсетей: Phanmin / Wikimedia Commons, CC BY-SA 4.0.</p>
+    </div>
   </div>
-  <p class="credits small">Мы не являемся туроператором, турагентом или перевозчиком, не продаём туристский продукт и не оказываем услуги гида: экскурсии — через лицензированных партнёров, билеты и отели оформляются на имя клиента. Цены на сайте — ориентиры «от», не публичная оферта. <span data-operator></span><br>
-  Фото: Wikimedia Commons — Phanmin (CC BY-SA 4.0; главный фон — остров Хон Там, обработка), Kevin King (CC BY 2.0), Tuong Lam Photos (CC BY-SA 4.0), Shyamal (CC BY-SA 4.0), Diego Delso (CC BY-SA 3.0), Philip Nalangan (CC BY 4.0), Reinhard Onasch (CC BY-SA 3.0).</p>
+  <p class="nx-legal"><span data-tagline></span><br>Мы не являемся туроператором, турагентом или перевозчиком, не продаём туристский продукт и не оказываем услуги гида: экскурсии — через лицензированных партнёров, билеты и отели оформляются на имя клиента. Цены на сайте — ориентиры «от». <span data-offer-note>Информация на сайте не является публичной офертой. Цены могут меняться в зависимости от дат, состава группы и других условий.</span> <span data-operator></span></p>
+  <a class="nx-foot-cta" data-tg target="_blank" rel="noopener">Напиши — и махнули ✈</a>
+  <div class="nx-giant" aria-hidden="true">Махнули</div>
 </footer>
 
 <div class="mbar" id="mbar">
@@ -408,8 +458,8 @@
 </div>
 <a class="fab-tg" data-tg target="_blank" rel="noopener">✈️ Написать в Telegram</a>
 
-<script src="config.js?v=202612080457"></script>
-<script src="programs.js?v=202612080457"></script>
-<script src="app.js?v=202612080457"></script>
+<script src="config.js?v=202612150748"></script>
+<script src="programs.js?v=202612150748"></script>
+<script src="app.js?v=202612150748"></script>
 </body>
 </html>

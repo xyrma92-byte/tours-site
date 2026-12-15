@@ -871,7 +871,7 @@ function renderVideos() {
   sec.hidden = false;
   if (!V.length) {
     const ph = ['🏝️ Острова', '🛵 Байк и горы', '🍜 Рынки и еда'];
-    grid.innerHTML = ph.map(t => `<div class="vslot ph"><div class="vph"><span class="vplay" aria-hidden="true">▶</span><b>${t}</b><small>скоро здесь наш ролик</small></div></div>`).join('');
+    grid.innerHTML = ph.map((t, i) => `<div class="vslot ph"><div class="vph ${['g-nt','g-3','g-th'][i % 3]}"><span class="mslot-like" aria-hidden="true"></span><span class="vplay" aria-hidden="true">▶</span><b>${t}</b><small>Видео: вертикальное 9:16, ≤15 с — сюда встанет наш ролик</small></div></div>`).join('');
     $('#videoNote') && ($('#videoNote').hidden = false);
     return;
   }
@@ -1001,4 +1001,183 @@ function loadAnalytics() {
 }
 document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();
 window.__tours = { S: () => S, set: o => { S = Object.assign(clone(DEF), o); }, tier, buildPlan, buildProgram, programText, estimate, planText, ranked, stopsList, expressOk, days, submit };
+})();
+
+
+/* =====================================================================
+   РЕДИЗАЙН 2026-12: первый экран (Nova), пакеты-полосы (White Desert),
+   места под медиа (config.js → media), шапка при прокрутке.
+   Отдельный блок: основная логика анкеты выше не менялась.
+   ===================================================================== */
+(function () {
+'use strict';
+var CFG = window.SITE_CONFIG || {}, P = CFG.prices || {}, CUR = CFG.currency || '$';
+var M = CFG.media || {};
+function $(s, r) { return (r || document).querySelector(s); }
+function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function money(n) { return CUR + Math.round(n).toLocaleString('ru-RU'); }
+function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+var mobile = matchMedia('(max-width:959px)');
+var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- места под медиа ---------- */
+var vids = [];
+function isVid(u) { return /\.(mp4|webm|mov|m4v)(\?|$)/i.test(u || ''); }
+$$('[data-slot]').forEach(function (el) {
+  var cap = el.getAttribute('data-cap') || '';
+  var m = M[el.getAttribute('data-slot')];
+  if (m && typeof m === 'string') m = { src: m };
+  if (!m || !m.src) {
+    el.classList.add('empty');
+    el.innerHTML = '<span class="mslot-cap"><i aria-hidden="true">' + (el.getAttribute('data-kind') === 'video' ? '🎬' : '📷') + '</i>' + esc(cap) + '</span>';
+    return;
+  }
+  var src = (m.mobile && matchMedia('(max-width:719px)').matches) ? m.mobile : m.src;
+  el.classList.add('filled');
+  if (isVid(src)) {
+    var v = document.createElement('video');
+    v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
+    v.preload = 'none'; if (m.poster) v.poster = m.poster; v.setAttribute('data-vsrc', src);
+    el.appendChild(v); vids.push(v);
+  } else {
+    var im = document.createElement('img');
+    im.src = src; im.alt = m.alt || ''; im.decoding = 'async';
+    if (!el.closest('.nx-hero')) im.loading = 'lazy';
+    el.appendChild(im);
+  }
+});
+function playIn(v, on) {
+  if (on) { if (v.getAttribute('data-vsrc')) { v.src = v.getAttribute('data-vsrc'); v.removeAttribute('data-vsrc'); } if (!reduce) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+  else if (!v.paused) v.pause();
+}
+if (vids.length && 'IntersectionObserver' in window) {
+  var vio = new IntersectionObserver(function (es) { es.forEach(function (x) { playIn(x.target, x.isIntersecting && !x.target.closest('.nx-layer:not(.on)')); }); }, { threshold: 0.25 });
+  vids.forEach(function (v) { vio.observe(v); });
+}
+
+/* ---------- цены и тексты из config.js ---------- */
+var ladder = (CFG.guideByNights || []).map(function (g, i) {
+  return g.upTo >= 999 ? 'дольше — ' + money(g.price) : (i === 0 ? 'До ' + g.upTo + ' ночей ' : 'до ' + g.upTo + ' — ') + money(g.price);
+}).join(' · ');
+$$('[data-guide-ladder]').forEach(function (e) { if (ladder) e.textContent = ladder; });
+$$('[data-extra-city]').forEach(function (e) { if (CFG.extraCityGuide != null) e.textContent = money(CFG.extraCityGuide); });
+$$('[data-extra-pp]').forEach(function (e) { if (CFG.extraPersonPerDay != null) e.textContent = money(CFG.extraPersonPerDay); });
+$$('[data-group-incl]').forEach(function (e) { if (CFG.groupIncluded != null) e.textContent = CFG.groupIncluded; });
+var vip = CFG.vip;
+if (vip) {
+  $$('[data-vip-from]').forEach(function (e) { e.textContent = money(vip.from || 0); });
+  $$('[data-vip-sub]').forEach(function (e) { if (vip.sub) e.textContent = vip.sub; });
+  $$('[data-vip-items]').forEach(function (e) { e.innerHTML = (vip.items || []).map(function (t) { var g = t.indexOf('🎁') >= 0; return '<li' + (g ? ' class="gift"' : '') + '>' + esc(t) + '</li>'; }).join(''); });
+  $$('[data-vip-note]').forEach(function (e) { e.textContent = (vip.priceNote ? vip.priceNote.charAt(0).toUpperCase() + vip.priceNote.slice(1) + '. ' : '') + (vip.note || ''); });
+} else { var vs = $('.nx-strip[data-id="vip"]'); if (vs) vs.remove(); }
+
+function skiPrice() { var s = CFG.skiTour; return s && s.price ? Math.round(s.price).toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ' + (s.currency || '₽') : ''; }
+$$('[data-ski-price]').forEach(function (e) { var s = skiPrice(); if (s) e.textContent = s; else { var p = e.closest('i,em'); if (p) p.hidden = true; } });
+$$('[data-offer-note]').forEach(function (e) { if (CFG.offerNote) e.textContent = CFG.offerNote; });
+
+/* ---------- первый экран: направления ---------- */
+var hero = $('#hero');
+if (hero) {
+  var ski = skiPrice(); var ex = P.express ? money(P.express.from) : '', pa = P.partial ? money(P.partial.from) : '';
+  var DST = CFG.destinations || {};
+  var pkLabel = function (k, short) {
+    var p = P[k]; if (!p) return '';
+    if (k === 'express') return (short ? 'гайд от ' : 'Экспресс-гайд от ') + money(p.from);
+    if (k === 'guide') return 'Гайд по маршруту ' + money(p.from) + (p.to && p.to !== p.from ? '–' + money(p.to) : '');
+    if (k === 'partial') return 'Сопровождение от ' + money(p.from) + ' в день';
+    if (k === 'full') return short ? 'с нами от ' + money(p.from) + '/день' : 'С нами полностью от ' + money(p.from) + ' в день';
+    return '';
+  };
+  var destChips = function (key, fallback) {
+    var d = DST[key]; if (!d || !d.packages || !d.packages.length) return fallback;
+    var c = d.packages.map(function (k, i) { return [pkLabel(k), i === 0 ? 1 : 0]; }).filter(function (x) { return x[0]; });
+    if (d.help) c.push([d.helpShort || 'Помогаем со всем остальным']);
+    return c;
+  };
+  var destLead = function (key, lead) { var d = DST[key]; return d && d.help ? lead + ' ' + d.help : lead; };
+  var D = [
+    { kick: 'Вьетнам · Нячанг', name: 'Нячанг', lead: 'Живём здесь и поедем вместе. Жильё, байк, наличные, e-visa, где поесть и где купаться — на нас.', chips: [['Гайды от ' + ex, 1], ['Сопровождение от ' + pa + ' в день'], ['Говорим по-русски']] },
+    { kick: 'Индонезия · Бали', name: 'Бали', lead: destLead('bali', 'Рисовые террасы, сёрф, храмы и виллы. Сезон — апрель–октябрь.'), chips: destChips('bali', [['Соберём поездку под вас', 1]]) },
+    { kick: 'Таиланд · Пхукет и Краби', name: 'Таиланд', lead: destLead('thailand', 'Пхукет, Краби, острова. Удобно как первая Азия или вторая страна поездки.'), chips: destChips('thailand', [['Вьетнам + Таиланд — прямые рейсы', 1]]) },
+    { kick: 'Россия · Красная Поляна', name: 'Сочи', lead: 'Лыжный тур в Красную Поляну: 7 дней, ски-пассы, утренние занятия с инструктором, баня. Едем вместе с группой.', chips: ski ? [[ski + ' с человека', 1], ['3–10 января 2027'], ['7 дней']] : [['3–10 января 2027', 1], ['7 дней'], ['Роза Хутор']] }
+  ];
+  $$('[data-dest-card]').forEach(function (e) {
+    var d = DST[e.getAttribute('data-dest-card')]; if (!d || !d.packages) return;
+    var a = d.packages.indexOf('express') >= 0 ? 'express' : d.packages[0], b = d.packages.indexOf('full') >= 0 ? 'full' : '';
+    e.textContent = [pkLabel(a, true), b && b !== a ? pkLabel(b, true) : ''].filter(Boolean).join(' · ');
+  });
+  $$('[data-dest-price]').forEach(function (e) {
+    var d = DST[e.getAttribute('data-dest-price')]; if (!d || !d.packages) return;
+    e.textContent = d.packages.map(function (k) { return pkLabel(k); }).filter(Boolean).join(' · ');
+  });
+  var layers = $$('.nx-layer', hero), cards = $$('.nx-dcard', hero), cur = 0, timer = null;
+  var go = function (i, user) {
+    i = (i + D.length) % D.length; cur = i; var d = D[i];
+    layers.forEach(function (l, k) { l.classList.toggle('on', k === i); });
+    cards.forEach(function (c, k) { c.classList.toggle('on', k === i); c.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+    $('#hKick').textContent = d.kick;
+    var pl = $('#hPlace'); pl.textContent = d.name; pl.classList.toggle('long', d.name.length > 6);
+    $('#hLead').textContent = d.lead;
+    $('#hMeta').innerHTML = d.chips.map(function (c) { return '<span class="nx-chip' + (c[1] ? ' sun' : '') + '">' + esc(c[0]) + '</span>'; }).join('');
+    $('#hCount').innerHTML = '0' + (i + 1) + '<small> / 0' + D.length + '</small>';
+    $('#hBar').style.transform = 'translateX(' + (i * 100) + '%)';
+    var slot = layers[i] && $('.mslot', layers[i]), note = $('#hSlot');
+    if (note) { note.textContent = slot && slot.classList.contains('empty') ? '🎬 ' + slot.getAttribute('data-cap') : ''; note.hidden = !note.textContent; }
+    layers.forEach(function (l, k) { var v = $('video', l); if (v) playIn(v, k === i); });
+    if (mobile.matches && user) { var c = cards[i], wrap = c.parentNode; wrap.scrollTo({ left: c.offsetLeft - 18, behavior: 'smooth' }); }
+    if (user && timer) { clearInterval(timer); timer = null; }
+  };
+  cards.forEach(function (c, k) { c.addEventListener('click', function () { go(k, true); }); });
+  var pv = $('#hPrev'), nx = $('#hNext');
+  if (pv) pv.addEventListener('click', function () { go(cur - 1, true); });
+  if (nx) nx.addEventListener('click', function () { go(cur + 1, true); });
+  var q = new URLSearchParams(location.search);
+  go(parseInt(q.get('d') || '0', 10) || 0);
+  if (!reduce && !q.has('still')) timer = setInterval(function () { if (!document.hidden) go(cur + 1); }, 7500);
+}
+
+/* ---------- пакеты: где какой формат доступен ---------- */
+(function () {
+  var DS = CFG.destinations || {}, names = { nhatrang: 'Нячанге', bali: 'на Бали', thailand: 'в Таиланде' }, names2 = { bali: 'на Бали', thailand: 'в Таиланде' };
+  var noPartial = Object.keys(DS).filter(function (k) { return DS[k].packages && DS[k].packages.indexOf('partial') < 0; });
+  var on = Object.keys(DS).filter(function (k) { return DS[k].packages && DS[k].packages.indexOf('partial') >= 0; });
+  var where = noPartial.map(function (k) { return names2[k] || DS[k].name || k; });
+  var joinRu = function (a) { return a.length > 1 ? a.slice(0, -1).join(', ') + ' и ' + a[a.length - 1] : a[0] || ''; };
+  if (noPartial.length) {
+    var only = on.length ? 'Только в ' + joinRu(on.map(function (k) { return names[k] || DS[k].name || k; })).replace('в на ', 'на ').replace('Только в на', 'Только на').replace('Только в в ', 'Только в ') : '';
+    $$('[data-only-note]').forEach(function (e) { e.textContent = only + (only ? ' — ' : '') + where.join(' и ') + ' этого формата нет'; e.hidden = false; });
+    var list = (DS[noPartial[0]].packages || []).map(function (k) { var p = CFG.packages && CFG.packages[k]; return '«' + ({ express: 'Экспресс-гайд', guide: 'Соберём тур', full: 'С нами полностью' }[k] || k) + '»'; });
+    $$('[data-dest-packs]').forEach(function (e) {
+      e.textContent = (function (t) { return t.charAt(0).toUpperCase() + t.slice(1); })(joinRu(where)) + ' — ' + joinRu(list) + '. «С нами частично» — только в Нячанге. ' + (DS[noPartial[0]].help || '');
+      e.hidden = false;
+    });
+  }
+})();
+
+/* ---------- пакеты: полосы-аккордеон ---------- */
+var acc = $('#nxAcc');
+if (acc) {
+  var strips = $$('.nx-strip', acc);
+  var setOpen = function (el) {
+    strips.forEach(function (s) { var o = s === el; s.classList.toggle('open', o); $('.nx-head', s).setAttribute('aria-expanded', o ? 'true' : 'false'); });
+    if (el && mobile.matches) { var b = $('.nx-body', el); el.style.setProperty('--h', (96 + b.scrollHeight + 10) + 'px'); }
+  };
+  strips.forEach(function (s) {
+    $('.nx-head', s).addEventListener('click', function () { setOpen(s.classList.contains('open') && mobile.matches ? null : s); });
+    s.addEventListener('mouseenter', function () { if (!mobile.matches && matchMedia('(hover:hover)').matches) setOpen(s); });
+  });
+  var q2 = new URLSearchParams(location.search), o = q2.get('open');
+  if (o === 'none') setOpen(null); else setOpen(strips[o != null ? parseInt(o, 10) : 2] || strips[0]);
+  var re = function () { var x = $('.nx-strip.open', acc); if (x) setOpen(x); };
+  addEventListener('resize', re); setTimeout(re, 400);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(re);
+  if (q2.has('cmp')) { var cd = $('.nx-compare'); if (cd) cd.open = true; }
+}
+
+/* ---------- шапка: прозрачная над первым экраном ---------- */
+var bar = $('#topbar');
+if (bar) {
+  var onS = function () { bar.classList.toggle('scrolled', scrollY > 40); document.body.classList.toggle('at-hero', !!hero && scrollY < innerHeight * 0.55); };
+  onS(); addEventListener('scroll', onS, { passive: true });
+}
 })();
