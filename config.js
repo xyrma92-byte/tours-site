@@ -211,7 +211,7 @@ window.SITE_CONFIG = {
     heroBali: { src: "images/hero-bali.webp", mobile: "images/hero-bali-m.webp", alt: "Рисовые террасы Тегаллаланг, Бали" },
     heroThailand: { src: "images/hero-thailand.webp", mobile: "images/hero-thailand-m.webp", alt: "Таиланд" },
     heroSochi: { src: "images/hero-sochi.webp", mobile: "images/hero-sochi-m.webp", alt: "Горы Красной Поляны, Роза Хутор" },
-    cardNhatrang: { src: "images/nt-card-together.webp", alt: "Пара отдыхает под пальмой на пляже Нячанга" },
+    cardNhatrang: { src: "images/card-nhatrang.webp", alt: "Остров Хон Там, Нячанг" },
     cardBali: { src: "images/card-bali.webp", alt: "Рисовые террасы на Бали" },
     cardThailand: { src: "images/card-thailand.webp", alt: "Таиланд" },
     cardSochi: { src: "images/card-sochi.webp", alt: "Горы Красной Поляны" },
