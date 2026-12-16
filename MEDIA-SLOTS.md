@@ -75,3 +75,11 @@ images/map-k-*.webp/.jpg — скриншоты нашей карты мест (
 | videos[0..2] | videos/nt-sea.mp4, nt-sitting.mp4, nt-lap.mp4 + постеры images/nt-*-poster.webp | Никита и Ира стоят у моря в обнимку; пикник вдвоём под пальмами; Никита лежит у Иры на коленях (IMG_3626, IMG_3698, IMG_3686) |
 
 Оригиналы лежат вне репозитория: /workspace/nikita-work/media/icloud-album-2026-12-16/.
+
+## Изменено 16.12.2026 (ветка media-rework-2026-12-16)
+
+- heroNhatrang — снова фото images/hero-1600.webp / hero-m-1200.webp (как до 16.12).
+- aboutUs — видео videos/hero-nhatrang.mp4 + images/hero-nhatrang-poster.webp (Никита и Ира на пляже, IMG_3632, 7,5–15,5 с). Файлы images/about-us.webp и videos/hero-nhatrang-m.mp4 удалены.
+- videos[] — пусто; три места показываются заглушками «Скоро здесь будет новое видео». Ролики nt-sea, nt-sitting, nt-lap удалены. Новый ролик добавляется строкой в config.js → videos, оставшиеся места остаются заглушками.
+- vcardBali (новая карточка) — videos/vcard-bali.mp4 + images/vcard-bali-poster.webp: вид на Келингкинг, Нуса Пенида, без людей (bali-later/20251107_163353_IMG_9256.MOV, 11,5–19,5 с), 720×1280, без звука.
+- vcardThailand (новая карточка) — пока фото images/card-thailand.webp.

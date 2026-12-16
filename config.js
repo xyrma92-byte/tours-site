@@ -196,11 +196,8 @@ window.SITE_CONFIG = {
   //   { type: "mp4", src: "videos/islands.mp4", poster: "images/islands-poster.jpg", title: "Острова за один день" },
   // Ролик из Instagram (публичный Reels):
   //   { type: "instagram", url: "https://www.instagram.com/reel/XXXXXXXXX/", title: "Наш Нячанг" },
-  videos: [
-    { type: "mp4", src: "videos/nt-sea.mp4", poster: "images/nt-sea-poster.webp", title: "Вдвоём у моря" },
-    { type: "mp4", src: "videos/nt-sitting.mp4", poster: "images/nt-sitting-poster.webp", title: "Пикник под пальмами" },
-    { type: "mp4", src: "videos/nt-lap.mp4", poster: "images/nt-lap-poster.webp", title: "Отдых в тени пальмы" }
-  ],
+  // Пустые места в блоке показываются заглушками «Скоро здесь будет новое видео».
+  videos: [],
   videosPlaceholder: true,    // false = блок «Видео» скрыт, пока нет роликов; true — показать заглушки
 
   // ===== Места под фото и видео (редизайн 12.2026) =====
@@ -210,7 +207,7 @@ window.SITE_CONFIG = {
   // Фон первого экрана с версией для телефона: heroNhatrang: { src: "videos/nt.mp4", mobile: "videos/nt-m.mp4", poster: "images/nt-poster.webp" }
   // Полный список мест, размеры и форматы — MEDIA-SLOTS.md
   media: {
-    heroNhatrang: { src: "videos/hero-nhatrang.mp4", mobile: "videos/hero-nhatrang-m.mp4", poster: "images/hero-nhatrang-poster.webp", alt: "Пара танцует на пляже у моря" },
+    heroNhatrang: { src: "images/hero-1600.webp", mobile: "images/hero-m-1200.webp", alt: "Остров Хон Там в бухте Нячанга" },
     heroBali: { src: "images/hero-bali.webp", mobile: "images/hero-bali-m.webp", alt: "Рисовые террасы Тегаллаланг, Бали" },
     heroThailand: { src: "images/hero-thailand.webp", mobile: "images/hero-thailand-m.webp", alt: "Таиланд" },
     heroSochi: { src: "images/hero-sochi.webp", mobile: "images/hero-sochi-m.webp", alt: "Горы Красной Поляны, Роза Хутор" },
@@ -219,6 +216,8 @@ window.SITE_CONFIG = {
     cardThailand: { src: "images/card-thailand.webp", alt: "Таиланд" },
     cardSochi: { src: "images/card-sochi.webp", alt: "Горы Красной Поляны" },
     vcardNhatrang: { src: "videos/vcard-nhatrang.mp4", poster: "images/vcard-nhatrang-poster.webp" },
+    vcardBali: { src: "videos/vcard-bali.mp4", poster: "images/vcard-bali-poster.webp" },
+    vcardThailand: { src: "images/card-thailand.webp", alt: "Таиланд" },
     vcardPolyana: { src: "videos/polyana-tour-loop.mp4", poster: "images/polyana-tour-poster.jpg" },
     packExpress: "", packGuide: "", packPartial: "", packFull: "", packVip: "",
     destVietnam: { src: "images/nhatrang-aerial-800.webp", alt: "Нячанг с высоты: пляж и город" },
@@ -226,7 +225,7 @@ window.SITE_CONFIG = {
     destThailand: { src: "images/dest-thailand.webp", alt: "Таиланд" },
     destBali: { src: "images/dest-bali.webp", alt: "Рисовые террасы Тегаллаланг, Бали" },
     destCambodia: "",
-    aboutUs: { src: "images/about-us.webp", alt: "Никита и Ира сидят на пляже под пальмой" }
+    aboutUs: { src: "videos/hero-nhatrang.mp4", poster: "images/hero-nhatrang-poster.webp", alt: "Никита и Ира на пляже в Нячанге" }
   },
 
   // ===== Оплата =====

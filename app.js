@@ -869,9 +869,11 @@ function renderVideos() {
   const V = (CFG.videos || []).filter(v => v && (v.src || v.url));
   if (!V.length && CFG.videosPlaceholder === false) { sec.hidden = true; return; }
   sec.hidden = false;
+  const SLOTS = 3, phCls = ['g-nt', 'g-3', 'g-th'];
+  const ph = i => '<div class="vslot ph"><div class="vph ' + phCls[i % 3] + '"><span class="mslot-like" aria-hidden="true"></span><span class="vplay" aria-hidden="true">▶</span><b>Скоро здесь будет новое видео</b><small>Снимаем в поездках — ролик появится здесь</small></div></div>';
+  const fill = n => Array.from({ length: Math.max(0, SLOTS - n) }, (_, k) => ph(n + k)).join('');
   if (!V.length) {
-    const ph = ['🏝️ Острова', '🛵 Байк и горы', '🍜 Рынки и еда'];
-    grid.innerHTML = ph.map((t, i) => `<div class="vslot ph"><div class="vph ${['g-nt','g-3','g-th'][i % 3]}"><span class="mslot-like" aria-hidden="true"></span><span class="vplay" aria-hidden="true">▶</span><b>${t}</b><small>Видео: вертикальное 9:16, ≤15 с — сюда встанет наш ролик</small></div></div>`).join('');
+    grid.innerHTML = fill(0);
     $('#videoNote') && ($('#videoNote').hidden = false);
     return;
   }
@@ -884,7 +886,7 @@ function renderVideos() {
       return `<figure class="vslot"><div class="vframe">${src ? `<iframe data-src="${esc(src)}" title="${esc(v.title || 'Видео в Instagram')}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>` : ''}<a class="vlink" href="${esc(v.url)}" target="_blank" rel="noopener">Открыть в Instagram ↗</a></div>${cap}</figure>`;
     }
     return `<figure class="vslot"><div class="vframe"><video data-src="${esc(v.src)}" ${v.poster ? `poster="${esc(v.poster)}"` : ''} preload="none" playsinline muted loop controls></video></div>${cap}</figure>`;
-  }).join('');
+  }).join('') + fill(V.length);
   // ленивая загрузка: src подставляем, когда слот почти на экране
   const load = el => { if (el.dataset.src) { el.src = el.dataset.src; el.removeAttribute('data-src'); } };
   const els = $$('[data-src]', grid);
