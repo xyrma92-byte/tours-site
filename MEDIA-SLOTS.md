@@ -61,3 +61,17 @@
 ## Оставшиеся старые картинки
 
 images/map-k-*.webp/.jpg — скриншоты нашей карты мест (наши). images/og-hero.jpg — превью для соцсетей (Phanmin / Wikimedia Commons, CC BY-SA 4.0, подпись в подвале). images/bali-800.webp, thailand-800.webp, dalat-800.webp, halong-800.webp, angkor-800.webp — файлы прошлой версии, в новом макете не подключены.
+
+## Добавлено 16.12.2026 (ветка media-2026-12-16, превью)
+
+Исходники: съёмка 16.12.2026 на пляже, общий альбом iCloud. Только кадры, где Никита и Ира вместе. Файлы без звука, H.264, до 3 МБ.
+
+| Ключ | Файл | Что в кадре |
+|---|---|---|
+| heroNhatrang | videos/hero-nhatrang.mp4 (ПК, 1280×720), videos/hero-nhatrang-m.mp4 (телефон, 720×1280), images/hero-nhatrang-poster.webp | Никита и Ира танцуют на пляже у моря (IMG_3632, 7,5–15,5 с) |
+| cardNhatrang | images/nt-card-together.webp | Никита и Ира под пальмой, Ира целует Никиту в щёку (IMG_3691) |
+| vcardNhatrang | videos/vcard-nhatrang.mp4 + images/vcard-nhatrang-poster.webp | На пляж приезжает скутер с двумя людьми, они машут руками (IMG_3597) |
+| aboutUs | images/about-us.webp | Никита и Ира сидят на пляже под пальмой (IMG_3693) |
+| videos[0..2] | videos/nt-sea.mp4, nt-sitting.mp4, nt-lap.mp4 + постеры images/nt-*-poster.webp | Никита и Ира стоят у моря в обнимку; пикник вдвоём под пальмами; Никита лежит у Иры на коленях (IMG_3626, IMG_3698, IMG_3686) |
+
+Оригиналы лежат вне репозитория: /workspace/nikita-work/media/icloud-album-2026-12-16/.
