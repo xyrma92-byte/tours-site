@@ -739,7 +739,11 @@ a.nx-chip.sun:focus-visible{outline-color:#fff}
 #ski-tour .nx-vbtn{display:inline-flex;align-self:flex-start;margin-top:8px;padding:11px 18px;border-radius:999px;background:linear-gradient(135deg,var(--coral),var(--coral2));color:#fff;font-weight:800;font-size:14px;text-decoration:none}
 #ski-tour::after{background:linear-gradient(0deg,rgba(8,40,49,.96) 0%,rgba(8,40,49,.9) 32%,rgba(8,40,49,.55) 52%,rgba(8,40,49,0) 70%)}
 @media (max-width:719px){
-  .nx-vcards{grid-template-columns:1fr;max-width:420px}
+  .nx-vcards{grid-template-columns:1fr 1fr;max-width:460px}
+  .nx-vcard{aspect-ratio:3/4}
+  .nx-vcard .nx-vtxt b{font-size:16px}
+  #ski-tour{grid-column:1/-1;aspect-ratio:4/5}
+  #th-card{grid-column:1/-1;aspect-ratio:16/10}
   #ski-tour .nx-vtxt b{font-size:28px}
   #ski-tour .nx-watch,#ski-tour .nx-vbtn{font-size:15px}
 }
