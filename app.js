@@ -773,8 +773,8 @@ function submit(opts) {
     <p><button class="btn ghost" type="button" id="restart">Заполнить новую анкету</button></p>`;
   $('#wizard').hidden = true; done.hidden = false;
   scrollTo({ top: $('#plan').getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' });
-  $('#sendTg').onclick = () => toTelegram($('#sendTg'));
-  $('#copyFull').onclick = () => { const ok = copyFull(); const st = $('#tgState'); if (st) st.textContent = ok ? 'Полная заявка скопирована — вставьте её в чат вторым сообщением.' : 'Не удалось скопировать автоматически: откройте «Текст заявки» ниже и скопируйте вручную.'; };
+  $('#sendTg').onclick = () => { trackEvent('tg_lead_click', { order_id: id }); toTelegram($('#sendTg')); };
+  $('#copyFull').onclick = () => { trackEvent('copy_lead', { order_id: id }); const ok = copyFull(); const st = $('#tgState'); if (st) st.textContent = ok ? 'Полная заявка скопирована — вставьте её в чат вторым сообщением.' : 'Не удалось скопировать автоматически: откройте «Текст заявки» ниже и скопируйте вручную.'; };
   $('#restart').onclick = () => { S = clone(DEF); save(); step = 0; done.hidden = true; $('#wizard').hidden = false; renderStep(); renderAI(true); };
   if (opts && opts.openTelegram) toTelegram($('#sendTg'));
   window.__lastOrder = o;
@@ -954,6 +954,7 @@ function init() {
   initNav();
   revealSwipeHints();
   loadAnalytics();
+  try { initAnalyticsGoals(); } catch (e) { console.warn(e); }
   // мобильная панель прячется, когда видна анкета (чтобы не закрывать кнопки)
   const mbar = $('#mbar');
   if (mbar && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(x => {
@@ -987,7 +988,7 @@ function loadAnalytics() {
   if (ym && /^\d+$/.test(ym)) {
     window.dataLayer = window.dataLayer || [];
     const st = document.createElement('script');
-    st.text = `(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return;}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');ym(${ym},'init',{ssr:true,clickmap:true,referrer:document.referrer,accurateTrackBounce:true,trackLinks:true});`;
+    st.text = `(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return;}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');ym(${ym},'init',{ssr:true,clickmap:true,referrer:document.referrer,accurateTrackBounce:true,trackLinks:true,webvisor:true});`;
     document.head.appendChild(st);
     const nos = document.createElement('noscript');
     nos.innerHTML = '<div><img src="https://mc.yandex.ru/watch/' + ym + '" style="position:absolute;left:-9999px" alt=""></div>';
@@ -1000,6 +1001,48 @@ function loadAnalytics() {
     s2.text = "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','" + ga.replace(/[^A-Za-z0-9_-]/g, '') + "');";
     document.head.appendChild(s2);
   }
+}
+
+/* ---------- цели аналитики (Яндекс.Метрика + GA4) ---------- */
+function trackEvent(name, params) {
+  try {
+    const a = CFG.analytics || {};
+    const ymId = String(a.yandexMetrikaId || '').trim();
+    const gaId = String(a.googleAnalyticsId || '').trim();
+    const p = params || {};
+    if (typeof window.ym === 'function' && ymId && /^\d+$/.test(ymId)) window.ym(Number(ymId), 'reachGoal', name, p);
+    if (typeof window.gtag === 'function' && gaId) window.gtag('event', name, p);
+  } catch (e) { /* аналитика не должна ломать сайт */ }
+}
+window.trackEvent = trackEvent;
+let quizStartedMem = false;
+function markQuizStart(source) {
+  try { if (sessionStorage.getItem('mh_quiz_start')) return; sessionStorage.setItem('mh_quiz_start', '1'); }
+  catch (e) { if (quizStartedMem) return; quizStartedMem = true; }
+  trackEvent('quiz_start', { source: source || 'wizard' });
+}
+function initAnalyticsGoals() {
+  // прямые ссылки на Telegram Никиты и Иры (в т.ч. кнопки data-tg / data-tg2)
+  document.addEventListener('click', e => {
+    const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    const m = href.match(/(?:t\.me|telegram\.me)\/(nikstaran|noskovairina1988)(?:[\/?#]|$)/i);
+    if (m) trackEvent('tg_contact_click', { contact: m[1].toLowerCase(), place: a.id || a.className || '' });
+  }, true);
+  // первый выбор в анкете/конструкторе — один раз за сессию
+  const form = document.getElementById('wzForm');
+  if (form) {
+    const onFirst = e => {
+      const t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('[data-g], [data-step] button, [data-idea], [data-starter-jump]') || (e.type !== 'click' && t.matches('input, select, textarea'))) markQuizStart('wizard');
+    };
+    form.addEventListener('click', onFirst, true);
+    form.addEventListener('input', onFirst, true);
+    form.addEventListener('change', onFirst, true);
+  }
+  document.querySelectorAll('[data-pick]').forEach(el => el.addEventListener('click', () => markQuizStart('package'), true));
 }
 document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();
 window.__tours = { S: () => S, set: o => { S = Object.assign(clone(DEF), o); }, tier, buildPlan, buildProgram, programText, estimate, planText, ranked, stopsList, expressOk, days, submit };

@@ -33,7 +33,7 @@ window.SITE_CONFIG = {
 
   // Счётчик аналитики: оставьте пустым, пока нет ID. Когда появится — впишите, счётчик подключится сам.
   analytics: {
-    yandexMetrikaId: "",      // например "12345678"
+    yandexMetrikaId: "114317415",      // например "12345678"
     googleAnalyticsId: ""     // например "G-XXXXXXXX"
   },
 
