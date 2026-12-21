@@ -44,6 +44,9 @@ window.SITE_CONFIG = {
   skiTour: { title: "Лыжный тур в Красную Поляну", dates: "3–10 января 2027", days: 7, price: 250000, currency: "₽", unit: "с человека", video: "videos/polyana-tour-full.mp4", poster: "images/polyana-tour-poster.jpg" },
   // Пометка рядом с ценой лыжного тура: это набор в текущую группу, не цена любого отдыха в Сочи. Дату берём из skiTour.dates.
 
+  // ===== Семейный тур в Таиланд. Цена на сайте не публикуется: считаем по составу семьи. =====
+  thailandTour: { title: "Семейный тур в Таиланд", dates: "7–12 января 2027", days: 6, video: "videos/thailand-tour-video.mp4", poster: "images/thailand-tour-poster.jpg" },
+
   // ===== Направления: какие пакеты где можно купить (цены берутся из prices выше) =====
   // «С нами частично» (partial) — только в Нячанге. Порядок = порядок показа.
   destinations: {
@@ -210,14 +213,14 @@ window.SITE_CONFIG = {
     heroNhatrang: { src: "images/hero-1600.webp", mobile: "images/hero-m-1200.webp", alt: "Остров Хон Там в бухте Нячанга" },
     heroBali: { src: "images/hero-bali.webp", mobile: "images/hero-bali-m.webp", alt: "Рисовые террасы Тегаллаланг, Бали" },
     heroThailand: { src: "images/hero-thailand.webp", mobile: "images/hero-thailand-m.webp", alt: "Таиланд" },
-    heroSochi: { src: "images/hero-sochi.webp", mobile: "images/hero-sochi-m.webp", alt: "Горы Красной Поляны, Роза Хутор" },
+    heroSochi: { src: "images/hero-sochi.webp", mobile: "images/hero-sochi-m.webp", alt: "Сильно заснеженные горы Красной Поляны, вид на Каменный Столб с Розы Хутор" },
     cardNhatrang: { src: "images/card-nhatrang.webp", alt: "Остров Хон Там, Нячанг" },
     cardBali: { src: "images/card-bali.webp", alt: "Рисовые террасы на Бали" },
     cardThailand: { src: "images/card-thailand.webp", alt: "Таиланд" },
-    cardSochi: { src: "images/card-sochi.webp", alt: "Горы Красной Поляны" },
+    cardSochi: { src: "images/card-sochi.webp", alt: "Заснеженные горы Красной Поляны" },
     vcardNhatrang: { src: "videos/vcard-nhatrang.mp4", poster: "images/vcard-nhatrang-poster.webp" },
     vcardBali: { src: "videos/vcard-bali.mp4", poster: "images/vcard-bali-poster.webp" },
-    vcardThailand: { src: "images/card-thailand.webp", alt: "Таиланд" },
+    vcardThailand: { src: "images/thailand-tour-card.webp", alt: "Закатный катамаран среди островов Таиланда" },
     vcardPolyana: { src: "videos/polyana-tour-loop.mp4", poster: "images/polyana-tour-poster.jpg" },
     packExpress: "", packGuide: "", packPartial: "", packFull: "", packVip: "",
     destVietnam: { src: "images/nhatrang-aerial-800.webp", alt: "Нячанг с высоты: пляж и город" },

@@ -651,6 +651,7 @@ body:not(.nav-open) .topbar:not(.scrolled) .nav-toggle span{background:#fff}
 .nx-layer.on{opacity:1}
 .nx-layer .mslot.empty::after{display:none}
 .nx-layer .mslot-cap{display:none}
+.nx-layer[data-d="3"] .mslot img{object-position:center 42%}
 .nx-hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(8,40,49,.9) 0%,rgba(8,40,49,.45) 55%,rgba(8,40,49,.25) 100%),linear-gradient(180deg,rgba(8,40,49,.55) 0%,rgba(8,40,49,0) 22%)}
 .nx-slotnote{position:absolute;z-index:3;top:74px;left:18px;right:18px;margin:0;font:700 11.5px/1.35 Manrope,sans-serif;color:#fff;background:rgba(8,40,49,.45);border:1.5px dashed rgba(255,255,255,.4);border-radius:12px;padding:8px 12px;backdrop-filter:blur(4px)}
 .nx-hero-main{position:relative;z-index:3;flex:1;display:grid;grid-template-columns:1fr;align-content:end;gap:18px;padding:150px 18px 22px}
@@ -692,6 +693,7 @@ a.nx-chip.sun:focus-visible{outline-color:#fff}
 .nx-dcard .nx-cardlink:hover{text-decoration:underline;text-underline-offset:2px}
 .nx-dcard .nx-cardlink:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
 .nx-recruit-mini{display:block;margin-top:2px;font-size:10px;font-weight:800;line-height:1.25;color:#fff}
+@media (max-width:959px){.nx-dcard .nx-recruit-mini{display:none}}
 .nx-ctrl{display:none}
 @media (min-width:960px){
   .nx-slotnote{top:84px;left:auto;right:max(28px,calc((100% - 1280px)/2));max-width:420px}
@@ -736,16 +738,19 @@ a.nx-chip.sun:focus-visible{outline-color:#fff}
 .nx-watch{display:inline-flex;align-self:flex-start;align-items:center;justify-content:center;margin-top:8px;padding:11px 16px;border:0;border-radius:999px;background:#fff;color:#0c3b46;font:inherit;font-weight:800;font-size:14px;line-height:1.2;text-align:center;cursor:pointer;max-width:100%}
 .nx-watch:hover{filter:brightness(1.06)}
 .nx-watch:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-#ski-tour .nx-vbtn{display:inline-flex;align-self:flex-start;margin-top:8px;padding:11px 18px;border-radius:999px;background:linear-gradient(135deg,var(--coral),var(--coral2));color:#fff;font-weight:800;font-size:14px;text-decoration:none}
-#ski-tour::after{background:linear-gradient(0deg,rgba(8,40,49,.96) 0%,rgba(8,40,49,.9) 32%,rgba(8,40,49,.55) 52%,rgba(8,40,49,0) 70%)}
+#ski-tour .nx-vbtn,#th-tour .nx-vbtn{display:inline-flex;align-self:flex-start;margin-top:8px;padding:11px 18px;border-radius:999px;background:linear-gradient(135deg,var(--coral),var(--coral2));color:#fff;font-weight:800;font-size:14px;text-decoration:none}
+#ski-tour::after,#th-tour::after{background:linear-gradient(0deg,rgba(8,40,49,.96) 0%,rgba(8,40,49,.9) 32%,rgba(8,40,49,.55) 52%,rgba(8,40,49,0) 70%)}
+#th-tour .mslot img{object-position:center 58%}
+.nx-program{display:inline-flex;align-self:flex-start;margin-top:6px;padding:0;border:0;background:none;color:#fff;font:inherit;font-weight:800;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.nx-program:hover{color:var(--sun)}
+.nx-program:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 @media (max-width:719px){
   .nx-vcards{grid-template-columns:1fr 1fr;max-width:460px}
   .nx-vcard{aspect-ratio:3/4}
   .nx-vcard .nx-vtxt b{font-size:16px}
-  #ski-tour{grid-column:1/-1;aspect-ratio:4/5}
-  #th-card{grid-column:1/-1;aspect-ratio:16/10}
-  #ski-tour .nx-vtxt b{font-size:28px}
-  #ski-tour .nx-watch,#ski-tour .nx-vbtn{font-size:15px}
+  #ski-tour,#th-tour{grid-column:1/-1;aspect-ratio:4/5}
+  #ski-tour .nx-vtxt b,#th-tour .nx-vtxt b{font-size:28px}
+  #ski-tour .nx-watch,#ski-tour .nx-vbtn,#th-tour .nx-watch,#th-tour .nx-vbtn{font-size:15px}
 }
 @media (min-width:720px){
   .nx-vcards{gap:24px;max-width:1080px}
@@ -763,7 +768,7 @@ a.nx-chip.sun:focus-visible{outline-color:#fff}
 /* ---------- пакеты-полосы (White Desert) ---------- */
 .nx-acc{display:flex;flex-direction:column;gap:10px;margin-top:26px}
 .nx-strip{position:relative;height:96px;border-radius:22px;overflow:hidden;color:#fff;background:#0c3b46;box-shadow:0 14px 34px -22px rgba(12,59,70,.6);transition:height .55s cubic-bezier(.2,.8,.2,1);scroll-margin-top:88px}
-.nx-strip.nx-picked,#ski-tour.nx-picked{outline:3px solid var(--sun);outline-offset:4px}
+.nx-strip.nx-picked,#ski-tour.nx-picked,#th-tour.nx-picked{outline:3px solid var(--sun);outline-offset:4px}
 .nx-strip.open{height:var(--h,660px)}
 .nx-strip::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,40,49,.7) 0%,rgba(8,40,49,.2) 100%);transition:background .5s;pointer-events:none}
 .nx-strip.open::before{background:linear-gradient(180deg,rgba(8,40,49,.35) 0%,rgba(8,40,49,.88) 140px,rgba(8,40,49,.93) 100%)}
@@ -878,6 +883,49 @@ body.nx-lightbox-open{overflow:hidden}
 @media (max-width:719px){
   .nx-lightbox{padding:0}
   .nx-lightbox-dialog{width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:0}
+}
+
+.th-tour{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:18px}
+.th-tour[hidden]{display:none}
+.th-tour-backdrop{position:absolute;inset:0;background:rgba(8,20,24,.78)}
+.th-tour-dialog{position:relative;z-index:1;width:min(920px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:hidden;display:flex;flex-direction:column;background:var(--sand);border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.th-tour-scroll{overflow:auto;max-height:calc(100vh - 28px)}
+.th-tour-x{position:absolute;top:10px;right:10px;z-index:3;width:40px;height:40px;border:0;border-radius:50%;background:rgba(8,20,24,.72);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.th-tour-x:hover{background:#0c3b46}
+.th-tour-x:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.th-tour-hero{position:relative;min-height:280px;color:#fff;overflow:hidden}
+.th-tour-hero img{width:100%;height:320px;object-fit:cover;object-position:center 58%;display:block}
+.th-tour-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,40,49,.92) 0%,rgba(8,40,49,.35) 55%,rgba(8,40,49,.15) 100%)}
+.th-tour-hero-txt{position:absolute;z-index:2;left:22px;right:22px;bottom:20px}
+.th-tour-kicker{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sun)}
+.th-tour-hero h2{margin:0;color:#fff;font-size:clamp(1.35rem,3.4vw,2.1rem)}
+.th-tour-hi{margin:10px 0 0;font-weight:700;color:#fff}
+.th-tour-body{padding:22px 22px 28px}
+.th-tour-badges{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.th-tour-badges li{padding:7px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:700}
+.th-tour-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+.th-tour-actions .nx-watch{margin-top:0}
+.th-days{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:14px}
+.th-days>li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 16px 8px}
+.th-day-k{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--coral)}
+.th-days h4{margin:0 0 10px;font-family:Unbounded,sans-serif;font-size:1.02rem}
+.th-days ul{margin:0 0 10px;padding:0 0 0 18px}
+.th-days li li{margin:0 0 8px}
+.th-world{display:grid;gap:16px;margin:0 0 24px;align-items:center}
+.th-world img{width:min(280px,100%);border-radius:18px;justify-self:center}
+.th-price,.th-inc section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 16px}
+.th-price-cta{font-weight:800}
+.th-inc{display:grid;gap:16px;margin:0 0 8px}
+.th-disc{margin:8px 0 12px;font-size:14px;color:var(--muted)}
+@media (min-width:800px){
+  .th-world{grid-template-columns:240px 1fr}
+  .th-inc{grid-template-columns:1.4fr .8fr}
+}
+@media (max-width:719px){
+  .th-tour{padding:0}
+  .th-tour-dialog{width:100%;max-height:100%;height:100%;border-radius:0}
+  .th-tour-scroll{max-height:100%;height:100%}
+  .th-tour-hero img{height:240px}
 }
 
 .nx-only{display:block;margin:8px 0 0;font-size:12px;font-weight:700;color:#ffd166}
