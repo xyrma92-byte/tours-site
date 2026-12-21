@@ -1101,19 +1101,22 @@ if (vids.length && 'IntersectionObserver' in window && !reduce) {
   vids.forEach(function (v) { vio.observe(v); });
 }
 
-/* ---------- полный ролик лыжного тура: грузится только по кнопке ---------- */
+/* ---------- полные ролики туров: грузятся только по кнопке ---------- */
 (function () {
-  var ski = CFG.skiTour || {};
-  var full = ski.video || '';
+  var tours = { ski: CFG.skiTour || {}, thailand: CFG.thailandTour || {} };
   var box = document.getElementById('tourLightbox');
   var tv = document.getElementById('tourLightboxVideo');
   var title = document.getElementById('tourLightboxTitle');
-  if (!box || !tv || !full) return;
-  if (ski.poster) tv.poster = ski.poster;
-  if (title && ski.title) title.textContent = ski.title;
+  if (!box || !tv) return;
   var lastFocus = null;
-  function openTour() {
+  function tourOf(key) { return tours[key] || tours.ski || {}; }
+  function openTour(key) {
+    var tour = tourOf(key);
+    var full = tour.video || '';
+    if (!full) return;
     lastFocus = document.activeElement;
+    if (title) title.textContent = tour.title || '';
+    if (tour.poster) tv.poster = tour.poster; else tv.removeAttribute('poster');
     box.hidden = false;
     document.body.classList.add('nx-lightbox-open');
     if (tv.getAttribute('src') !== full) tv.src = full;
@@ -1133,13 +1136,55 @@ if (vids.length && 'IntersectionObserver' in window && !reduce) {
     tv.load();
     if (document.fullscreenElement && document.exitFullscreen) { var r = document.exitFullscreen(); if (r && r.catch) r.catch(function () {}); }
     box.hidden = true;
-    document.body.classList.remove('nx-lightbox-open');
+    if (!document.getElementById('thailandTour') || document.getElementById('thailandTour').hidden) document.body.classList.remove('nx-lightbox-open');
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
-  $$('[data-tour-video]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); openTour(); }); });
+  $$('[data-tour-video]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); openTour(b.getAttribute('data-tour-video') || 'ski'); }); });
   box.addEventListener('click', function (e) { if (e.target === box || e.target.hasAttribute('data-tour-close') || (e.target.closest && e.target.closest('[data-tour-close]'))) closeTour(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) { e.preventDefault(); closeTour(); } });
   tv.addEventListener('webkitendfullscreen', function () { if (!box.hidden) closeTour(); });
+})();
+
+/* ---------- программа семейного тура в Таиланд ---------- */
+(function () {
+  var box = document.getElementById('thailandTour');
+  if (!box) return;
+  var lastFocus = null;
+  function openTh() {
+    lastFocus = document.activeElement;
+    box.hidden = false;
+    document.body.classList.add('nx-lightbox-open');
+    var x = box.querySelector('.th-tour-x');
+    if (x) x.focus();
+    var dlg = box.querySelector('.th-tour-scroll');
+    if (dlg) dlg.scrollTop = 0;
+  }
+  function closeTh() {
+    box.hidden = true;
+    var videoBox = document.getElementById('tourLightbox');
+    if (!videoBox || videoBox.hidden) document.body.classList.remove('nx-lightbox-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  $$('[data-th-open]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); openTh(); }); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#thailand-tour"]');
+    if (!a) return;
+    e.preventDefault();
+    openTh();
+  });
+  var card = document.getElementById('th-tour');
+  if (card) card.addEventListener('click', function (e) {
+    if (e.target.closest('a,button')) return;
+    openTh();
+  });
+  box.addEventListener('click', function (e) { if (e.target === box || e.target.hasAttribute('data-th-close') || (e.target.closest && e.target.closest('[data-th-close]'))) closeTh(); });
+  document.addEventListener('keydown', function (e) {
+    var videoBox = document.getElementById('tourLightbox');
+    if (e.key === 'Escape' && !box.hidden && (!videoBox || videoBox.hidden)) { e.preventDefault(); closeTh(); }
+  });
+  function fromHash() { if (location.hash === '#thailand-tour') openTh(); }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
 })();
 
 /* ---------- цены и тексты из config.js ---------- */
@@ -1165,14 +1210,21 @@ function skiRecruit() {
   var d = String(s.dates || '').replace(/\s+20\d{2}$/, '');
   return d ? 'Сейчас идёт набор в группу на ' + d : 'Сейчас идёт набор в группу';
 }
+function thailandRecruit() {
+  var s = CFG.thailandTour;
+  if (!s) return '';
+  var d = String(s.dates || '').replace(/\s+20\d{2}$/, '');
+  return d ? 'Сейчас идёт набор в группу на ' + d : 'Сейчас идёт набор в группу';
+}
 $$('[data-ski-price]').forEach(function (e) { var s = skiPrice(); if (s) e.textContent = s; else { var p = e.closest('i,em'); if (p) p.hidden = true; } });
 $$('[data-ski-note]').forEach(function (e) { var t = skiRecruit(); if (t) e.textContent = t; else e.hidden = true; });
+$$('[data-th-note]').forEach(function (e) { var t = thailandRecruit(); if (t) e.textContent = t; else e.hidden = true; });
 $$('[data-offer-note]').forEach(function (e) { if (CFG.offerNote) e.textContent = CFG.offerNote; });
 
 /* ---------- первый экран: направления ---------- */
 var hero = $('#hero');
 if (hero) {
-  var ski = skiPrice(); var skiNote = skiRecruit(); var ex = P.express ? money(P.express.from) : '', pa = P.partial ? money(P.partial.from) : '';
+  var ski = skiPrice(); var skiNote = skiRecruit(); var thNote = thailandRecruit(); var ex = P.express ? money(P.express.from) : '', pa = P.partial ? money(P.partial.from) : '';
   var DST = CFG.destinations || {};
   var packHref = { express: '#pack-express', guide: '#pack-guide', partial: '#pack-partial', full: '#pack-full', vip: '#pack-vip' };
   var pkLabel = function (k, short) {
@@ -1204,8 +1256,8 @@ if (hero) {
   var D = [
     { kick: 'Вьетнам · вся страна', name: 'Нячанг', lead: 'Живём в Нячанге — это наша база. Поможем собрать поездку по всему Вьетнаму: жильё, байк, наличные, e-visa — на нас.', chips: [chip('Гайды от ' + ex, 1, '#pack-express'), chip('Сопровождение от ' + pa + ' в день', 0, '#pack-partial'), chip('Говорим по-русски')] },
     { kick: 'Индонезия · Бали', name: 'Бали', lead: destLead('bali', 'Поможем собрать ваш личный тур — или отправимся вместе.'), chips: destChips('bali', [chip('Соберём поездку под вас', 1, '#packages')]) },
-    { kick: 'Таиланд · вся страна', name: 'Таиланд', lead: destLead('thailand', 'Соберём ваш личный тур по всему Таиланду — или отправимся вместе: ретрит или семейное путешествие.'), chips: destChips('thailand', [chip('Вьетнам + Таиланд — прямые рейсы', 1, '#packages')]) },
-    { kick: 'Россия · Красная Поляна', name: 'Сочи', lead: 'Соберём индивидуальный тур: зимой — горнолыжка, летом покажем, где и как красиво отдохнуть.', recruit: skiNote, chips: ski ? [chip(ski + ' с человека', 1, '#ski-tour'), chip(skiDates, 0, '#ski-tour'), chip(skiDays, 0, '#ski-tour')] : [chip(skiDates, 1, '#ski-tour'), chip(skiDays, 0, '#ski-tour'), chip('Роза Хутор', 0, '#ski-tour')] }
+    { kick: 'Таиланд · семейный тур', name: 'Таиланд', lead: 'Авторский семейный тур на 6 дней: Бангкок, Паттайя, жирафы, зиплайн и свой закатный катамаран. Всё под ключ, цена — по составу семьи.', recruit: thNote, recruitHref: '#thailand-tour', chips: [chip((CFG.thailandTour && CFG.thailandTour.dates) || '7–12 января 2027', 1, '#thailand-tour'), chip('6 дней · всё под ключ', 0, '#thailand-tour'), chip('Цена по составу семьи', 0, '#thailand-tour')] },
+    { kick: 'Россия · Красная Поляна', name: 'Сочи', lead: 'Соберём индивидуальный тур: зимой — горнолыжка, летом покажем, где и как красиво отдохнуть.', recruit: skiNote, recruitHref: '#ski-tour', chips: ski ? [chip(ski + ' с человека', 1, '#ski-tour'), chip(skiDates, 0, '#ski-tour'), chip(skiDays, 0, '#ski-tour')] : [chip(skiDates, 1, '#ski-tour'), chip(skiDays, 0, '#ski-tour'), chip('Роза Хутор', 0, '#ski-tour')] }
   ];
   $$('[data-dest-card]').forEach(function (e) {
     var key = e.getAttribute('data-dest-card');
@@ -1248,7 +1300,7 @@ if (hero) {
       return c.href ? '<a class="' + cls + '" href="' + esc(c.href) + '">' + esc(c.text) + '</a>' : '<span class="' + cls + '">' + esc(c.text) + '</span>';
     }).join('');
     var rec = $('#hRecruit');
-    if (rec) { rec.hidden = !d.recruit; rec.innerHTML = d.recruit ? '<a href="#ski-tour">' + esc(d.recruit) + '</a>' : ''; }
+    if (rec) { rec.hidden = !d.recruit; rec.innerHTML = d.recruit ? '<a href="' + esc(d.recruitHref || '#ski-tour') + '">' + esc(d.recruit) + '</a>' : ''; }
     fitPlace();
     $('#hCount').innerHTML = '0' + (i + 1) + '<small> / 0' + D.length + '</small>';
     $('#hBar').style.transform = 'translateX(' + (i * 100) + '%)';
@@ -1315,7 +1367,7 @@ if (acc) {
     setTimeout(function () { el.classList.remove('nx-picked'); }, 2400);
   }
   document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[href^="#pack-"], a[href="#ski-tour"]');
+    var a = e.target.closest('a[href^="#pack-"], a[href="#ski-tour"], a[href="#thailand-tour"]');
     if (!a) return;
     var el = document.getElementById(a.getAttribute('href').slice(1));
     if (!el) return;
