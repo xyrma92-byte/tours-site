@@ -1,0 +1,75 @@
+/* Страницы «Вопросы о Нячанге» (/voprosy/...). Используют переменные и компоненты styles.css. */
+.qp{max-width:860px;margin:0 auto;padding:22px 18px 56px}
+.qp-crumbs{font-size:.86rem;color:var(--muted);margin:0 0 14px}
+.qp-crumbs a{color:var(--sea2);text-decoration:none}
+.qp h1{font-size:clamp(1.5rem,5vw,2.25rem);margin:0 0 .5em}
+.qp-meta{font-size:.88rem;color:var(--muted);margin:0 0 18px}
+.qp-answer{background:#fff;border:1px solid var(--line);border-left:5px solid var(--coral);border-radius:18px;padding:16px 18px;margin:0 0 26px;font-size:1.06rem}
+.qp-answer p{margin:0}
+.qp h2{font-size:clamp(1.2rem,3.6vw,1.55rem);margin:1.8em 0 .6em}
+.qp h3{font-size:1.02rem;margin:1.2em 0 .4em}
+.qp p,.qp li{line-height:1.6}
+.qp ul,.qp ol{padding-left:1.25em}
+.qp li{margin:.25em 0}
+.qp-tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0;border-radius:16px;border:1px solid var(--line);background:#fff}
+.qp table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:520px}
+.qp th,.qp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.qp th{background:var(--sand2);font-weight:800;white-space:nowrap}
+.qp tr:last-child td{border-bottom:0}
+.qp td b{white-space:nowrap}
+.qp-note{font-size:.9rem;color:var(--muted)}
+.qp-src{font-size:.88rem;color:var(--muted);background:var(--sand2);border-radius:14px;padding:12px 14px;margin:18px 0}
+.qp-src ul{margin:.3em 0 0}
+.qp .faq{margin-top:10px}
+.qp-days{list-style:none;padding:0;display:grid;gap:10px;margin:14px 0}
+.qp-days li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0}
+.qp-days b{display:block}
+.qp-days span{color:var(--muted)}
+.qp-cards{display:grid;gap:12px;margin:14px 0}
+.qp-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.qp-card h3{margin:0 0 .3em}
+.qp-card p{margin:0}
+.qp-tag{display:inline-block;margin-top:8px;font-size:.8rem;font-weight:800;color:var(--sea);background:var(--sand2);border-radius:999px;padding:3px 10px}
+.qp-author{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:26px 0 0}
+.qp-author p{margin:0}
+.qp-cta{background:linear-gradient(135deg,var(--sea),var(--sea2));color:#fff;border-radius:22px;padding:20px 18px;margin:22px 0 0}
+.qp-cta h2{margin:0 0 .4em;color:#fff}
+.qp-cta p{margin:0 0 14px;color:#dff5f6}
+.qp-btns{display:flex;flex-wrap:wrap;gap:10px}
+.qp-btns .btn{text-decoration:none}
+.qp-more{margin:26px 0 0}
+.qp-more ul{list-style:none;padding:0;display:grid;gap:8px}
+.qp-more a{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;text-decoration:none;font-weight:700;color:var(--sea2)}
+.qp-foot{max-width:860px;margin:0 auto;padding:0 18px 90px;font-size:.82rem;color:var(--muted);line-height:1.5}
+.qp-foot a{color:var(--sea2)}
+/* блок ссылок на главной */
+.qa-links{margin-top:34px}
+.qa-links h3{font-size:1.05rem;margin-bottom:.5em}
+.qa-grid{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.qa-grid a{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;text-decoration:none;font-weight:700;color:var(--sea2)}
+@media (min-width:720px){
+  .qp{padding:34px 28px 70px}
+  .qp-cards{grid-template-columns:1fr 1fr}
+  .qp-more ul,.qa-grid{grid-template-columns:1fr 1fr}
+  .qp-foot{padding-bottom:40px}
+}
+/* кнопки на тёмном блоке призыва */
+.qp-cta .btn.ghost{border-color:rgba(255,255,255,.6);color:#fff}
+.qp-cta .btn.ghost-tg{background:#fff;color:#1b7fb3}
+
+/* FAQ на страницах вопросов — в одну колонку */
+.qp .faq{grid-template-columns:1fr}
+/* таблицы на телефоне — карточками, без горизонтальной прокрутки */
+@media (max-width:719px){
+  .qp-tbl{overflow:visible;border:0;background:transparent;border-radius:0}
+  .qp table{min-width:0;display:block}
+  .qp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .qp tbody{display:grid;gap:10px}
+  .qp tbody tr{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 14px}
+  .qp tbody td{display:block;padding:7px 0;border-bottom:1px solid var(--line)}
+  .qp tbody td::before{display:block;margin-bottom:1px}
+  .qp tbody td:last-child{border-bottom:0}
+  .qp tbody td::before{content:attr(data-label);font-weight:800;color:var(--muted);font-size:.84rem}
+  .qp tbody td:first-child{display:block;font-weight:700}
+  .qp tbody td:first-child::before{display:none}
+}
