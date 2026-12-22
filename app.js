@@ -1136,7 +1136,10 @@ if (vids.length && 'IntersectionObserver' in window && !reduce) {
     tv.load();
     if (document.fullscreenElement && document.exitFullscreen) { var r = document.exitFullscreen(); if (r && r.catch) r.catch(function () {}); }
     box.hidden = true;
-    if (!document.getElementById('thailandTour') || document.getElementById('thailandTour').hidden) document.body.classList.remove('nx-lightbox-open');
+    var thBox = document.getElementById('thailandTour');
+    var hnBox = document.getElementById('hanoiTour');
+    var preBox = document.getElementById('preregModal');
+    if ((!thBox || thBox.hidden) && (!hnBox || hnBox.hidden) && (!preBox || preBox.hidden)) document.body.classList.remove('nx-lightbox-open');
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   $$('[data-tour-video]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); openTour(b.getAttribute('data-tour-video') || 'ski'); }); });
@@ -1162,7 +1165,9 @@ if (vids.length && 'IntersectionObserver' in window && !reduce) {
   function closeTh() {
     box.hidden = true;
     var videoBox = document.getElementById('tourLightbox');
-    if (!videoBox || videoBox.hidden) document.body.classList.remove('nx-lightbox-open');
+    var hnBox = document.getElementById('hanoiTour');
+    var preBox = document.getElementById('preregModal');
+    if ((!videoBox || videoBox.hidden) && (!hnBox || hnBox.hidden) && (!preBox || preBox.hidden)) document.body.classList.remove('nx-lightbox-open');
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   $$('[data-th-open]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); openTh(); }); });
