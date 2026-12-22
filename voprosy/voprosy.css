@@ -73,3 +73,7 @@
   .qp tbody td:first-child{display:block;font-weight:700}
   .qp tbody td:first-child::before{display:none}
 }
+
+/* Шапка страниц-ответов: фон светлый, поэтому тёмный логотип и обычный поток */
+.topbar.qp-topbar{position:sticky!important;background:rgba(251,246,238,.96)!important;border-bottom:1px solid rgba(12,59,70,.1)!important}
+.topbar.qp-topbar .logo{color:var(--sea)!important}
