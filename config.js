@@ -20,7 +20,7 @@ window.SITE_CONFIG = {
   whatsapp: "https://wa.me/79643426967",  // сайт сам добавит ?text=… с текстом заявки
   instagram: "https://www.instagram.com/niks.taran",   // Instagram Никиты
   instagramWife: "https://www.instagram.com/irina_noskova_design", // Instagram Иры; пусто = ссылка скрыта
-  siteUrl: "https://xyrma92-byte.github.io/tours-site",                            // адрес сайта после выбора домена (для документов)
+  siteUrl: "https://mahnuli.com",                            // адрес сайта после выбора домена (для документов)
   responseHours: 24,                      // «ответим в течение N часов»
 
   // ===== Исполнитель и оператор ПД (для документов) =====
