@@ -204,7 +204,8 @@
       var pills = hits.map(function (d) {
         var t = tourOf(d);
         var edge = day === d.start ? ' start' : (day === d.end ? ' end' : ' mid');
-        return '<span class="tc-pill' + edge + '" style="--tc:' + esc(t.color) + ';--tcs:' + esc(t.colorSoft) + '" title="' + esc(t.title + ' · ' + d.datesLabel) + '">' + esc(t.short) + '</span>';
+        var pill = (window.matchMedia && matchMedia('(max-width:859px)').matches && t.pill) ? t.pill : t.short;
+        return '<span class="tc-pill' + edge + '" style="--tc:' + esc(t.color) + ';--tcs:' + esc(t.colorSoft) + '" title="' + esc(t.title + ' · ' + d.datesLabel) + '">' + esc(pill) + '</span>';
       }).join('');
       html += '<button type="button" class="' + cls + '" data-day="' + day + '"' + (hits.length ? '' : ' disabled') + '>' +
         '<span class="tc-num">' + i + '</span><span class="tc-pills">' + pills + '</span></button>';
@@ -473,6 +474,7 @@
 
   render();
   setInterval(renderLive, 30000);
+  addEventListener('resize', function () { renderMonth(); });
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       document.body.classList.toggle('tc-inview', es.some(function (x) { return x.isIntersecting; }));
