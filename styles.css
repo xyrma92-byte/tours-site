@@ -873,6 +873,7 @@ body.at-hero .fab-tg,body.at-hero .mbar{opacity:0;pointer-events:none;transform:
 .fab-tg,.mbar{transition:opacity .3s,transform .3s}
 @media (prefers-reduced-motion:reduce){.nx-layer,.nx-strip,.nx-body,.nx-dcard,.nx-vcard .mslot{transition:none!important}}
 body.nx-lightbox-open{overflow:hidden}
+body.nx-lightbox-open .fab-tg,body.nx-lightbox-open .mbar,body.tc-inview .fab-tg{opacity:0;pointer-events:none}
 .nx-lightbox{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:18px}
 .nx-lightbox[hidden]{display:none}
 .nx-lightbox-backdrop{position:absolute;inset:0;background:rgba(8,20,24,.78)}
@@ -942,7 +943,7 @@ body.nx-lightbox-open{overflow:hidden}
 .nx-offer{margin:16px 0 0;font-size:13px;color:var(--muted);max-width:760px;padding-left:12px;border-left:3px solid var(--sun)}
 
 /* ---------- календарь туров и предзапись ---------- */
-.tc-sec{background:linear-gradient(180deg,var(--sand) 0%,#fff 40%,var(--sand) 100%)}
+.tc-sec{background:linear-gradient(180deg,var(--sand) 0%,#fff 40%,var(--sand) 100%);padding-bottom:96px}
 .tc-live{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:8px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:800;color:var(--sea)}
 .tc-pulse{width:8px;height:8px;border-radius:50%;background:#1faa59;box-shadow:0 0 0 0 rgba(31,170,89,.7);animation:ping 2s infinite}
 .tc-toolbar,.tc-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
@@ -1036,7 +1037,7 @@ body.nx-lightbox-open{overflow:hidden}
 @media (max-width:859px){
   .tc-sec[data-view="both"] .tc-month{order:2}
   .tc-sec[data-view="both"] .tc-side{order:1}
-  .tc-cell{min-height:58px}
-  .tc-pill{font-size:0;padding:0;height:6px;border-left:0;border-radius:99px;background:var(--tc)}
-  .tc-pill.start,.tc-pill.end,.tc-pill.mid{border-radius:99px}
+  .tc-cell{min-height:70px;padding:4px 2px}
+  .tc-pill{font-size:8px;padding:1px 2px;letter-spacing:-.02em}
+  .prereg-dialog{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 }

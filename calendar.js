@@ -72,7 +72,7 @@
     if (state.tour !== 'all' && dep.tourId !== state.tour) return false;
     if (state.status !== 'all' && dep.status !== state.status) return false;
     if (state.month !== 'all') {
-      if (!dep.start) return state.status === 'flexible' || dep.status === 'flexible';
+      if (!dep.start) return state.status === 'flexible';
       var p = state.month.split('-');
       if (!overlapsMonth(dep, +p[0], +p[1] - 1)) return false;
     }
@@ -346,6 +346,8 @@
     window.open(tg, '_blank', 'noopener');
     $('#preregForm').hidden = true;
     $('#preregDone').hidden = false;
+    var dlg = modal.querySelector('.prereg-dialog');
+    if (dlg) dlg.scrollTop = 0;
     $('#preregSummary').textContent = submittedText;
     $('#preregTg').href = tg;
     $('#preregWa').href = waLink(submittedText);
@@ -471,6 +473,19 @@
 
   render();
   setInterval(renderLive, 30000);
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      document.body.classList.toggle('tc-inview', es.some(function (x) { return x.isIntersecting; }));
+    }, { threshold: 0.12 });
+    io.observe(root);
+  }
+  var thSecond = (CAL.departures || []).filter(function (d) { return d.tourId === 'thailand' && d.status === 'prereg' && d.datesLabel; })[0];
+  if (thSecond) {
+    $$('[data-th-note]').forEach(function (e) {
+      if (e.hidden) return;
+      e.textContent = (e.textContent || 'Сейчас идёт набор') + ' · второй выезд ' + thSecond.datesLabel.replace(/\s+2027$/, '');
+    });
+  }
   if (location.hash === '#tour-calendar' || location.hash === '#calendar') {
     setTimeout(function () { root.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
   }
