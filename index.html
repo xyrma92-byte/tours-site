@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#0c3b46">
 <link rel="preload" href="fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Unbounded.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=202612211030">
+<link rel="stylesheet" href="styles.css?v=202612221245">
 <!-- Travelpayouts Drive -->
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
@@ -41,13 +41,14 @@
 <header class="topbar" id="topbar">
   <a href="#top" class="logo"><span class="logo-mark" aria-hidden="true"><img src="favicon.svg" alt="" width="30" height="30"></span><span data-brand>Махнули</span></a>
   <nav class="nav" id="deskNav" aria-label="Разделы">
-    <a href="#how">Как это работает</a><a href="#costs">Сколько стоит</a><a href="#packages">Пакеты и цены</a><a href="#extras">Доп. услуги</a><a href="#map">Карта мест</a><a href="#starter">Переезд</a><a href="#faq">Вопросы</a>
+    <a href="#tour-calendar">Календарь туров</a><a href="#how">Как это работает</a><a href="#costs">Сколько стоит</a><a href="#packages">Пакеты и цены</a><a href="#extras">Доп. услуги</a><a href="#map">Карта мест</a><a href="#starter">Переезд</a><a href="#faq">Вопросы</a>
   </nav>
   <a class="btn primary sm hdr-cta" href="#plan">✨ Собрать поездку</a>
   <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobNav"><span></span><span></span><span></span></button>
 </header>
 <div class="mob-nav" id="mobNav" hidden>
   <nav aria-label="Меню">
+    <a href="#tour-calendar">Календарь туров</a>
     <a href="#how">Как это работает</a>
     <a href="#costs">Сколько стоит отдых</a>
     <a href="#packages">Пакеты и цены</a>
@@ -81,7 +82,7 @@
       <p class="nx-recruit" id="hRecruit" hidden></p>
       <div class="nx-cta">
         <a class="btn primary big" href="#plan">✨ Подобрать отдых с ИИ</a>
-        <a class="btn glass big" href="#packages">Пакеты и цены</a>
+        <a class="btn glass big" href="#tour-calendar">Календарь туров</a>
       </div>
     </div>
     <div class="nx-right">
@@ -105,7 +106,7 @@
 <section class="section nx-where" id="where">
   <p class="kicker">Куда махнём</p>
   <h2>Места, которые мы знаем не понаслышке</h2>
-  <p class="sec-lead">Нячанг — наш дом. Бали — видео из нашей поездки. Таиланд — семейный тур 7–12 января и маршруты по всей стране. Красная Поляна — зимой горнолыжка, летом покажем, где красиво.</p>
+  <p class="sec-lead">Нячанг — наш дом. Бали — видео из нашей поездки. Таиланд — семейный тур 7–12 января и второй выезд с 27 января. Северный Вьетнам — авторский маршрут Ханой – Ниньбинь – Халонг. Красная Поляна — зимой горнолыжка, летом покажем, где красиво.</p>
   <div class="nx-vcards">
     <a class="nx-vcard" href="#packages">
       <span class="mslot g-nt" data-slot="vcardNhatrang" data-kind="video" data-cap="Видео: Нячанг, вертикальное 9:16, ≤15 с, mp4 720p + постер"></span>
@@ -117,13 +118,51 @@
     </a>
     <div class="nx-vcard" id="th-tour">
       <span class="mslot g-th" data-slot="vcardThailand" data-kind="img" data-cap="Фото: семейный тур в Таиланд, закатный катамаран"></span>
-      <span class="nx-vtxt"><small>Таиланд · 7–12 января 2027</small><b>Таиланд</b><em>Семейный тур на 6 дней · всё под ключ</em><em class="nx-recruit-line" data-th-note>Сейчас идёт набор в группу на 7–12 января</em><button type="button" class="nx-watch" data-tour-video="thailand">▶ Смотреть видео тура</button><button type="button" class="nx-program" data-th-open>Программа по дням</button><a class="nx-vbtn" data-tg="Здравствуйте! Хочу в семейный тур в Таиланд 7–12 января 2027. Напишу состав семьи и город — пришлите, пожалуйста, точную стоимость." target="_blank" rel="noopener">Махнули в Таиланд →</a></span>
+      <span class="nx-vtxt"><small>Таиланд · 7–12 января и 27 января – 1 февраля 2027</small><b>Таиланд</b><em>Семейный тур на 6 дней · всё под ключ</em><em class="nx-recruit-line" data-th-note>Сейчас идёт набор в группу на 7–12 января</em><button type="button" class="nx-watch" data-tour-video="thailand">▶ Смотреть видео тура</button><button type="button" class="nx-program" data-th-open>Программа по дням</button><a class="nx-vbtn" href="#tour-calendar">Календарь и предзапись →</a></span>
+    </div>
+    <div class="nx-vcard" id="hn-tour">
+      <span class="mslot g-hn" data-slot="vcardHanoi" data-kind="img" data-cap="Фото: Халонг, авторский тур Ханой – Ниньбинь – Халонг"></span>
+      <span class="nx-vtxt"><small>Вьетнам · с 21 января 2027</small><b>Ханой – Ниньбинь – Халонг</b><em>7 дней / 6 ночей · мини-группа · отели 4★</em><em class="nx-recruit-line">Открыта предзапись · даты после 20 января</em><button type="button" class="nx-program" data-hn-open>Программа по дням</button><a class="nx-vbtn" href="#tour-calendar">Календарь и предзапись →</a></span>
     </div>
     <div class="nx-vcard" id="ski-tour">
       <span class="mslot g-sochi" data-slot="vcardPolyana" data-kind="video" data-cap="Видео: Красная Поляна, вертикальное 9:16, ≤15 с, mp4 720p + постер (кадры март 2025 / фев–март 2026)"></span>
-      <span class="nx-vtxt"><small>Россия · 3–10 января 2027</small><b>Красная Поляна</b><em>Лыжный тур на 7 дней · <span data-ski-price>250 000 ₽</span> с человека</em><em class="nx-recruit-line" data-ski-note>Сейчас идёт набор в группу на 3–10 января</em><button type="button" class="nx-watch" data-tour-video="ski">▶ Смотреть видео тура</button><a class="nx-vbtn" data-tg="Здравствуйте! Хочу в лыжный тур в Красную Поляну 3–10 января 2027. Расскажите подробнее?" target="_blank" rel="noopener">Махнули в Красную Поляну →</a></span>
+      <span class="nx-vtxt"><small>Россия · 3–10 января 2027</small><b>Красная Поляна</b><em>Лыжный тур на 7 дней · <span data-ski-price>250 000 ₽</span> с человека</em><em class="nx-recruit-line" data-ski-note>Сейчас идёт набор в группу на 3–10 января</em><button type="button" class="nx-watch" data-tour-video="ski">▶ Смотреть видео тура</button><a class="nx-vbtn" href="#tour-calendar">Календарь и предзапись →</a></span>
     </div>
   </div>
+  <p class="nx-offer" data-offer-note>Информация на сайте не является публичной офертой. Цены могут меняться в зависимости от дат, состава группы и других условий.</p>
+</section>
+
+<!-- ============ КАЛЕНДАРЬ ТУРОВ ============ -->
+<section class="section tc-sec" id="tour-calendar" data-view="both">
+  <p class="kicker">Календарь туров и предзапись</p>
+  <h2>Когда махнём вместе</h2>
+  <p class="sec-lead">Все ближайшие выезды на одной сетке: Красная Поляна, два окна Таиланда и новый маршрут Ханой – Ниньбинь – Халонг. Выберите дату — откроется короткая предзапись, без оплаты на сайте.</p>
+  <p class="tc-live" id="tcLive"><span class="tc-pulse" aria-hidden="true"></span>Загружаем расписание…</p>
+  <div class="tc-filters" role="group" aria-label="Фильтр по туру"><span class="tc-flabel">Тур</span><div class="tc-toolbar" id="tcTourFilters"></div></div>
+  <div class="tc-filters" role="group" aria-label="Фильтр по месяцу"><span class="tc-flabel">Месяц</span><div class="tc-toolbar" id="tcMonthFilters"></div></div>
+  <div class="tc-filters" role="group" aria-label="Фильтр по статусу"><span class="tc-flabel">Статус</span><div class="tc-toolbar" id="tcStatusFilters"></div></div>
+  <div class="tc-views" role="tablist" aria-label="Вид календаря">
+    <button type="button" class="tc-chip on" data-view="both">Месяц и список</button>
+    <button type="button" class="tc-chip" data-view="month">Месяц</button>
+    <button type="button" class="tc-chip" data-view="list">Список</button>
+  </div>
+  <div class="tc-legend" id="tcLegend"></div>
+  <div class="tc-layout">
+    <div class="tc-month">
+      <div class="tc-month-nav">
+        <button type="button" class="tc-navbtn" id="tcPrev" aria-label="Предыдущий месяц">←</button>
+        <h3 id="tcMonthTitle">январь 2027</h3>
+        <button type="button" class="tc-navbtn" id="tcNext" aria-label="Следующий месяц">→</button>
+      </div>
+      <div class="tc-grid" id="tcGrid" role="grid" aria-label="Календарь выездов"></div>
+      <div class="tc-daypick" id="tcDayPick" hidden></div>
+    </div>
+    <div class="tc-side">
+      <h3>Ближайшие выезды</h3>
+      <div class="tc-list" id="tcList"></div>
+    </div>
+  </div>
+  <p class="tc-flexnote">Город вылета по умолчанию — Нячанг, можно любой другой. Если нужных дат нет в сетке, оставьте предзапись «под ваш отпуск» — подстроим программу. Организатор оставляет за собой право менять отели на равноценные и корректировать программу в случае форс-мажора.</p>
   <p class="nx-offer" data-offer-note>Информация на сайте не является публичной офертой. Цены могут меняться в зависимости от дат, состава группы и других условий.</p>
 </section>
 
@@ -340,7 +379,7 @@
   </div>
   <div class="dests">
     <article class="dest"><div class="mslot g-bali" data-slot="destDalat" data-kind="img" data-cap="Фото: Далат, 4:5, 800×1000"></div><div><h3>Далат</h3><p>Прохладные горы в 3,5 часа от Нячанга: кофе, водопады, сосны.</p></div></article>
-    <article class="dest"><div class="mslot g-2" data-slot="destHalong" data-kind="img" data-cap="Фото: Халонг, 4:5, 800×1000"></div><div><h3>Халонг</h3><p>Острова-скалы и ночёвка на корабле на севере страны.</p></div></article>
+    <article class="dest"><div class="mslot g-2" data-slot="destHalong" data-kind="img" data-cap="Фото: Халонг, 4:5, 800×1000"></div><div><h3>Халонг</h3><p>Острова-скалы на севере страны. Авторский тур Ханой – Ниньбинь – Халонг — в <a href="#tour-calendar">календаре</a>.</p></div></article>
     <article class="dest"><div class="mslot g-th" data-slot="destThailand" data-kind="img" data-cap="Фото: Таиланд, 4:5, 800×1000"></div><div><h3>🇹🇭 Таиланд</h3><p>Весь Таиланд: соберём ваш личный тур — или отправимся вместе, в ретрит или семейное путешествие.</p><small class="dprice" data-dest-price="thailand"></small></div></article>
     <article class="dest"><div class="mslot g-bali" data-slot="destBali" data-kind="img" data-cap="Фото: Бали, 4:5, 800×1000"></div><div><h3>🇮🇩 Бали</h3><p>Поможем собрать ваш личный тур — или отправимся вместе.</p><small class="dprice" data-dest-price="bali"></small></div></article>
     <article class="dest"><div class="mslot g-1" data-slot="destCambodia" data-kind="img" data-cap="Фото: Камбоджа, 4:5, 800×1000"></div><div><h3>🇰🇭 Камбоджа</h3><p>Ангкор-Ват на 2–3 дня, лучше всего сочетается с Вьетнамом.</p></div></article>
@@ -484,7 +523,7 @@
     <header class="th-tour-hero">
       <img src="images/thailand-tour-card.webp" alt="Закатный катамаран среди островов Таиланда" width="1200" height="632">
       <div class="th-tour-hero-txt">
-        <p class="th-tour-kicker">Махнули · авторский семейный тур · 7–12 января 2027</p>
+        <p class="th-tour-kicker">Махнули · авторский семейный тур · 7–12 января и 27 января – 1 февраля 2027</p>
         <h2 id="thailandTourTitle">6 дней в Таиланде, которые дети не забудут</h2>
         <p class="th-tour-hi">Жирафы с рук · Зиплайн · Аквапарк Ramayana · Свой закатный катамаран</p>
       </div>
@@ -500,7 +539,8 @@
       </ul>
       <div class="th-tour-actions">
         <button type="button" class="nx-watch" data-tour-video="thailand">▶ Смотреть видео тура</button>
-        <a class="btn primary" data-tg="Здравствуйте! Хочу в семейный тур в Таиланд 7–12 января 2027. Напишу состав семьи и город — пришлите, пожалуйста, точную стоимость." target="_blank" rel="noopener">Махнули в Таиланд →</a>
+        <button type="button" class="btn primary" data-prereg-open="th-2027-01a">Записаться предварительно</button>
+        <a class="btn ghost" href="#tour-calendar">Все даты в календаре</a>
       </div>
 
       <h3>Программа по дням</h3>
@@ -566,7 +606,7 @@
         <div>
           <h3>Не только из Нячанга</h3>
           <p>Перерасчёт авиа из любой страны и города — подберём удобный перелёт под вашу семью.</p>
-          <p>Можем пересмотреть даты тура под ваш отпуск или каникулы.</p>
+          <p>Можем пересмотреть даты тура под ваш отпуск или каникулы. Второй выезд открыт с 27 января 2027.</p>
         </div>
       </section>
 
@@ -575,9 +615,9 @@
         <p>Цена — по запросу, без открытой цифры на сайте. Считаем под состав семьи: от 1 взрослого + 1 ребёнка до 2 взрослых + 2 детей (1 номер на семью). Для 2 взрослых + 3 детей — расчёт индивидуально. Мини-группа 3–5 семей.</p>
         <p class="th-price-cta">Напишите ваш состав семьи и город — пришлём точную стоимость за минуту.</p>
         <div class="th-tour-actions">
-          <a class="btn tg" data-tg="Здравствуйте! Хочу узнать стоимость семейного тура в Таиланд 7–12 января 2027. Состав семьи и город: " target="_blank" rel="noopener">✈️ Написать в Telegram</a>
+          <button type="button" class="btn primary" data-prereg-open="th-2027-01a">Записаться предварительно</button>
+          <a class="btn tg" data-tg="Здравствуйте! Хочу узнать стоимость семейного тура в Таиланд. Состав семьи и город: " target="_blank" rel="noopener">✈️ Написать в Telegram</a>
           <a class="btn tg ghost-tg" data-tg2 target="_blank" rel="noopener">✈️ Написать Ире</a>
-          <a class="btn ghost" data-insta="instagram" target="_blank" rel="noopener">📸 Директ в Instagram</a>
         </div>
       </section>
 
@@ -612,8 +652,177 @@
   </article>
 </div>
 
-<script src="config.js?v=202612210920"></script>
+<div class="th-tour" id="hanoiTour" hidden>
+  <div class="th-tour-backdrop" data-hn-close></div>
+  <article class="th-tour-dialog" role="dialog" aria-modal="true" aria-labelledby="hanoiTourTitle">
+    <button type="button" class="th-tour-x" data-hn-close aria-label="Закрыть программу тура">×</button>
+    <div class="th-tour-scroll">
+    <header class="th-tour-hero">
+      <img src="images/halong-800.webp" alt="Бухта Халонг: известняковые скалы и вода" width="800" height="1000">
+      <div class="th-tour-hero-txt">
+        <p class="th-tour-kicker">Махнули · авторский тур · открытые даты после 20 января 2027</p>
+        <h2 id="hanoiTourTitle">Ханой – Ниньбинь – Халонг за 7 дней</h2>
+        <p class="th-tour-hi">Старый квартал · лодки Чанган · гора Муа · бухта Халонг на 5★ круизе</p>
+      </div>
+    </header>
+    <div class="th-tour-body">
+      <ul class="th-tour-badges">
+        <li>Ханой 2 ночи</li>
+        <li>Ниньбинь 2 ночи</li>
+        <li>Халонг 2 ночи</li>
+        <li>Отели 4★ с завтраками</li>
+        <li>Приватные трансферы</li>
+        <li>Мини-группа</li>
+        <li>Вылет из Нячанга или любого города</li>
+      </ul>
+      <div class="th-tour-actions">
+        <button type="button" class="btn primary" data-prereg-open="hn-2027-01">Записаться предварительно</button>
+        <a class="btn ghost" href="#tour-calendar">Все даты в календаре</a>
+      </div>
+
+      <h3>Программа по дням</h3>
+      <ol class="th-days">
+        <li>
+          <p class="th-day-k">День 1 · Ханой</p>
+          <h4>Прилёт, велорикши и приветственный ужин</h4>
+          <ul>
+            <li>Вылет из Нячанга или другого города — подберём удобный рейс.</li>
+            <li>Трансфер в отель 4★ в центре, 2 ночи с завтраком.</li>
+            <li>Велорикши по Старому кварталу, Красный мост и яичный кофе.</li>
+            <li>Приветственный ужин в Quán Ăn Ngon — первый из трёх авторских ужинов.</li>
+          </ul>
+        </li>
+        <li>
+          <p class="th-day-k">День 2 · Ханой</p>
+          <h4>Русский гид, храмы и водное шоу</h4>
+          <ul>
+            <li>Завтрак в отеле и день с русскоязычным гидом только для нашей группы.</li>
+            <li>Храм Литературы, пагода Чан Куок, музей Хоа Ло.</li>
+            <li>Обед включён. Вечером — The Quintessence of Tonkin, свободный вечер.</li>
+          </ul>
+        </li>
+        <li>
+          <p class="th-day-k">День 3 · Ниньбинь</p>
+          <h4>Лодки Чанган и закат на горе Муа</h4>
+          <ul>
+            <li>Приватный трансфер в Ниньбинь, лодки по пещерам Чанган (ЮНЕСКО).</li>
+            <li>Обед включён. Отель 4★ в Тамкоке, 2 ночи с завтраком.</li>
+            <li>Подъём на Hang Múa к каменному дракону. Ужин с уткой — второй авторский ужин.</li>
+          </ul>
+        </li>
+        <li>
+          <p class="th-day-k">День 4 · Ниньбинь</p>
+          <h4>Байдинь, Битьдонг и вечер по погоде</h4>
+          <ul>
+            <li>Комплекс Байдинь: электрокары, ступа и местный гид. Обед включён.</li>
+            <li>Пещерная пагода Битьдонг по пути.</li>
+            <li>Вечер: закат в долине птиц Тхунгням или прогулка по Хоалы — как сложится погода.</li>
+          </ul>
+        </li>
+        <li>
+          <p class="th-day-k">День 5 · Халонг</p>
+          <h4>Канатная дорога Королевы и закатный ужин</h4>
+          <ul>
+            <li>Приватный трансфер к бухте. Отель 4★, 2 ночи с завтраком.</li>
+            <li>Queen Cable Car, холм Бадео и колесо Sun Wheel.</li>
+            <li>Закатный ужин с морепродуктами — третий авторский ужин.</li>
+          </ul>
+        </li>
+        <li>
+          <p class="th-day-k">День 6 · Халонг</p>
+          <h4>Полный день на 5★ круизе Ambassador</h4>
+          <ul>
+            <li>Дневной круиз: пещера Шунгшот, остров Титов, обед-буфет на борту.</li>
+            <li>Бамбуковая лодка в пещере Луон. Вечер свободный у воды.</li>
+          </ul>
+        </li>
+        <li>
+          <p class="th-day-k">День 7 · Домой</p>
+          <h4>Спокойное утро и вылет</h4>
+          <ul>
+            <li>Завтрак, трансфер в аэропорт Хайфона и прямой рейс в Нячанг — или в ваш город.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <section class="th-price">
+        <h3>Стоимость тура</h3>
+        <p>Цена — по запросу, без открытой цифры на сайте. Считаем под состав семьи. Мини-группа. Вылет из Нячанга или любого города, даты можно подогнать под отпуск.</p>
+        <p class="th-price-cta">Оставьте предзапись — пришлём точную стоимость после уточнения состава и города.</p>
+        <div class="th-tour-actions">
+          <button type="button" class="btn primary" data-prereg-open="hn-2027-01">Записаться предварительно</button>
+          <a class="btn tg" data-tg="Здравствуйте! Хочу узнать стоимость тура Ханой – Ниньбинь – Халонг. Состав семьи и город: " target="_blank" rel="noopener">✈️ Написать в Telegram</a>
+        </div>
+      </section>
+
+      <div class="th-inc">
+        <section>
+          <h3>Включено в тур</h3>
+          <ul class="ticks">
+            <li>6 ночей в отелях 4★ с завтраками</li>
+            <li>Приватные трансферы по маршруту</li>
+            <li>Русскоязычный гид в Ханое на весь день</li>
+            <li>Водное шоу The Quintessence of Tonkin</li>
+            <li>Лодки Чанган, гора Муа, пагода Байдинь</li>
+            <li>Queen Cable Car и дневной круиз Ambassador 5★</li>
+            <li>4 обеда и 3 авторских ужина</li>
+            <li>Сопровождение организатором «Махнули»</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Не включено</h3>
+          <ul class="ticks">
+            <li>Авиабилеты — поможем подобрать из Нячанга или вашего города</li>
+            <li>Свободные ужины и личные расходы</li>
+            <li>Опции по погоде, например лодка в Тхунгням</li>
+          </ul>
+        </section>
+      </div>
+      <p class="th-disc">Организатор оставляет за собой право менять отели на равноценные и корректировать программу в случае форс-мажора.</p>
+      <p class="nx-offer" data-offer-note>Информация на сайте не является публичной офертой. Цены могут меняться в зависимости от дат, состава группы и других условий.</p>
+    </div>
+    </div>
+  </article>
+</div>
+
+<div class="prereg" id="preregModal" hidden>
+  <div class="prereg-backdrop" data-prereg-close></div>
+  <div class="prereg-dialog" role="dialog" aria-modal="true" aria-labelledby="preregTitle">
+    <button type="button" class="prereg-x" data-prereg-close aria-label="Закрыть предзапись">×</button>
+    <p class="prereg-kicker">Предварительная запись</p>
+    <h2 id="preregTitle">Записаться предварительно</h2>
+    <div class="prereg-sel">
+      <b id="preregTour">Тур</b>
+      <span id="preregDates">Даты</span>
+      <small id="preregMeta"></small>
+    </div>
+    <form class="prereg-form" id="preregForm">
+      <label>Как к вам обращаться<input id="preregName" name="name" autocomplete="name" required placeholder="Имя"></label>
+      <label>Telegram @username или WhatsApp / телефон<input id="preregContact" name="contact" autocomplete="tel" required placeholder="@username или +7…"></label>
+      <div class="f"><span>Состав группы</span><div class="tc-toolbar" id="preregComp"></div></div>
+      <label>Город вылета<input id="preregCity" name="city" value="Нячанг" placeholder="Нячанг или любой город"></label>
+      <label>Комментарий или удобные даты<textarea id="preregComment" name="comment" placeholder="Например: удобнее вылет из Москвы, дети 6 и 9 лет"></textarea></label>
+      <p class="prereg-err" id="preregErr" hidden></p>
+      <p class="muted small">Это предзапись, не оплата. Откроется Telegram с готовым текстом — останется нажать «Отправить». Ответим в течение <span data-hours>24</span> часов.</p>
+      <button class="btn primary big" type="submit">Отправить предзапись в Telegram</button>
+    </form>
+    <div class="prereg-done" id="preregDone" hidden>
+      <p id="preregDoneLead"></p>
+      <p class="small" id="preregCopyState" style="font-weight:800"></p>
+      <pre id="preregSummary"></pre>
+      <div class="prereg-actions">
+        <a class="btn tg" id="preregTg" target="_blank" rel="noopener">✈️ Открыть Telegram ещё раз</a>
+        <button class="btn ghost" type="button" id="preregCopy">📋 Скопировать текст</button>
+        <a class="btn wa" id="preregWa" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="config.js?v=202612221245"></script>
+<script src="tours-calendar.js?v=202612221245"></script>
 <script src="programs.js?v=202612161615"></script>
-<script src="app.js?v=202612210920"></script>
+<script src="app.js?v=202612221245"></script>
+<script src="calendar.js?v=202612221245"></script>
 </body>
 </html>

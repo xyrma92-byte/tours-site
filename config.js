@@ -45,7 +45,11 @@ window.SITE_CONFIG = {
   // Пометка рядом с ценой лыжного тура: это набор в текущую группу, не цена любого отдыха в Сочи. Дату берём из skiTour.dates.
 
   // ===== Семейный тур в Таиланд. Цена на сайте не публикуется: считаем по составу семьи. =====
+  // Второй выезд (27 января – 1 февраля 2027) и остальные даты туров — в tours-calendar.js
   thailandTour: { title: "Семейный тур в Таиланд", dates: "7–12 января 2027", days: 6, video: "videos/thailand-tour-video.mp4", poster: "images/thailand-tour-poster.jpg" },
+
+  // ===== Авторский тур Ханой – Ниньбинь – Халонг. Цена на сайте не публикуется. =====
+  hanoiTour: { title: "Ханой – Ниньбинь – Халонг", dates: "21–27 января 2027", days: 7, poster: "images/halong-800.webp" },
 
   // ===== Направления: какие пакеты где можно купить (цены берутся из prices выше) =====
   // «С нами частично» (partial) — только в Нячанге. Порядок = порядок показа.
@@ -224,7 +228,8 @@ window.SITE_CONFIG = {
     vcardPolyana: { src: "videos/polyana-tour-loop.mp4", poster: "images/polyana-tour-poster.jpg" },
     packExpress: "", packGuide: "", packPartial: "", packFull: "", packVip: "",
     destVietnam: { src: "images/nhatrang-aerial-800.webp", alt: "Нячанг с высоты: пляж и город" },
-    destDalat: "", destHalong: "",
+    destDalat: "", destHalong: { src: "images/halong-800.webp", alt: "Бухта Халонг" },
+    vcardHanoi: { src: "images/halong-800.webp", alt: "Бухта Халонг: скалы и вода" },
     destThailand: { src: "images/dest-thailand.webp", alt: "Таиланд" },
     destBali: { src: "images/dest-bali.webp", alt: "Рисовые террасы Тегаллаланг, Бали" },
     destCambodia: "",
