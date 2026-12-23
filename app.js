@@ -1182,7 +1182,7 @@ if (vids.length && 'IntersectionObserver' in window && !reduce) {
     var videoBox = document.getElementById('tourLightbox');
     if (e.key === 'Escape' && !box.hidden && (!videoBox || videoBox.hidden)) { e.preventDefault(); closeTh(); }
   });
-  function fromHash() { if (location.hash === '#thailand-tour') openTh(); }
+  function fromHash() { if (location.hash === '#mbc-thailand') openTh(); }
   window.addEventListener('hashchange', fromHash);
   fromHash();
 })();
@@ -1256,8 +1256,8 @@ if (hero) {
   var D = [
     { kick: 'Вьетнам · вся страна', name: 'Нячанг', lead: 'Живём в Нячанге — это наша база. Поможем собрать поездку по всему Вьетнаму: жильё, байк, наличные, e-visa — на нас.', chips: [chip('Гайды от ' + ex, 1, '#pack-express'), chip('Сопровождение от ' + pa + ' в день', 0, '#pack-partial'), chip('Говорим по-русски')] },
     { kick: 'Индонезия · Бали', name: 'Бали', lead: destLead('bali', 'Поможем собрать ваш личный тур — или отправимся вместе.'), chips: destChips('bali', [chip('Соберём поездку под вас', 1, '#packages')]) },
-    { kick: 'Таиланд · семейный тур', name: 'Таиланд', lead: 'Авторский семейный тур на 6 дней: Бангкок, Паттайя, жирафы, зиплайн и свой закатный катамаран. Всё под ключ, цена — по составу семьи.', recruit: thNote, recruitHref: '#thailand-tour', chips: [chip((CFG.thailandTour && CFG.thailandTour.dates) || '7–12 января 2027', 1, '#thailand-tour'), chip('6 дней · всё под ключ', 0, '#thailand-tour'), chip('Цена по составу семьи', 0, '#thailand-tour')] },
-    { kick: 'Россия · Красная Поляна', name: 'Сочи', lead: 'Соберём индивидуальный тур: зимой — горнолыжка, летом покажем, где и как красиво отдохнуть.', recruit: skiNote, recruitHref: '#ski-tour', chips: ski ? [chip(ski + ' с человека', 1, '#ski-tour'), chip(skiDates, 0, '#ski-tour'), chip(skiDays, 0, '#ski-tour')] : [chip(skiDates, 1, '#ski-tour'), chip(skiDays, 0, '#ski-tour'), chip('Роза Хутор', 0, '#ski-tour')] }
+    { kick: 'Таиланд · семейный тур', name: 'Таиланд', lead: 'Авторский семейный тур на 6 дней: Бангкок, Паттайя, жирафы, зиплайн и свой закатный катамаран. Всё под ключ, цена — по составу семьи.', recruit: thNote, recruitHref: '#mbc-thailand', chips: [chip((CFG.thailandTour && CFG.thailandTour.dates) || '7–12 января 2027', 1, '#mbc-thailand'), chip('6 дней · всё под ключ', 0, '#mbc-thailand'), chip('Цена по составу семьи', 0, '#mbc-thailand')] },
+    { kick: 'Россия · Красная Поляна', name: 'Сочи', lead: 'Соберём индивидуальный тур: зимой — горнолыжка, летом покажем, где и как красиво отдохнуть.', recruit: skiNote, recruitHref: '#mbc-ski', chips: [chip('Стоимость — пиши в директ', 1, 'tg:ski'), chip(skiDates, 0, '#mbc-ski'), chip(skiDays, 0, '#mbc-ski')] }
   ];
   $$('[data-dest-card]').forEach(function (e) {
     var key = e.getAttribute('data-dest-card');
@@ -1297,10 +1297,11 @@ if (hero) {
     $('#hLead').textContent = d.lead;
     $('#hMeta').innerHTML = d.chips.map(function (c) {
       var cls = 'nx-chip' + (c.sun ? ' sun' : '');
+      if (c.href === 'tg:ski') return '<a class="' + cls + '" data-tg="Здравствуйте! Интересует лыжный тур в Красную Поляну 3–10 января 2027. Подскажите, пожалуйста, стоимость." target="_blank" rel="noopener">' + esc(c.text) + '</a>';
       return c.href ? '<a class="' + cls + '" href="' + esc(c.href) + '">' + esc(c.text) + '</a>' : '<span class="' + cls + '">' + esc(c.text) + '</span>';
     }).join('');
     var rec = $('#hRecruit');
-    if (rec) { rec.hidden = !d.recruit; rec.innerHTML = d.recruit ? '<a href="' + esc(d.recruitHref || '#ski-tour') + '">' + esc(d.recruit) + '</a>' : ''; }
+    if (rec) { rec.hidden = !d.recruit; rec.innerHTML = d.recruit ? '<a href="' + esc(d.recruitHref || '#mbc-ski') + '">' + esc(d.recruit) + '</a>' : ''; }
     fitPlace();
     $('#hCount').innerHTML = '0' + (i + 1) + '<small> / 0' + D.length + '</small>';
     $('#hBar').style.transform = 'translateX(' + (i * 100) + '%)';
@@ -1367,7 +1368,7 @@ if (acc) {
     setTimeout(function () { el.classList.remove('nx-picked'); }, 2400);
   }
   document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[href^="#pack-"], a[href="#ski-tour"], a[href="#thailand-tour"]');
+    var a = e.target.closest('a[href^="#pack-"]');
     if (!a) return;
     var el = document.getElementById(a.getAttribute('href').slice(1));
     if (!el) return;
