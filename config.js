@@ -41,7 +41,7 @@ window.SITE_CONFIG = {
 
   // ===== Лыжный тур в Красную Поляну (цену одобрил Никита 15.12.2026) =====
   // Цена показывается на карточках «Сочи» и «Красная Поляна». price: 0 — цена скрыта.
-  skiTour: { title: "Лыжный тур в Красную Поляну", dates: "3–10 января 2027", days: 7, price: 250000, currency: "₽", unit: "с человека", video: "videos/polyana-tour-full.mp4", poster: "images/polyana-tour-poster.jpg" },
+  skiTour: { title: "Лыжный тур в Красную Поляну", dates: "3–10 января 2027", days: 7, currency: "₽", unit: "с человека", video: "videos/polyana-tour-full.mp4", poster: "" },
   // Пометка рядом с ценой лыжного тура: это набор в текущую группу, не цена любого отдыха в Сочи. Дату берём из skiTour.dates.
 
   // ===== Семейный тур в Таиланд. Цена на сайте не публикуется: считаем по составу семьи. =====
@@ -218,10 +218,10 @@ window.SITE_CONFIG = {
     cardBali: { src: "images/card-bali.webp", alt: "Рисовые террасы на Бали" },
     cardThailand: { src: "images/card-thailand.webp", alt: "Таиланд" },
     cardSochi: { src: "images/card-sochi.webp", alt: "Заснеженные горы Красной Поляны" },
-    vcardNhatrang: { src: "videos/vcard-nhatrang.mp4", poster: "images/vcard-nhatrang-poster.webp" },
-    vcardBali: { src: "videos/vcard-bali.mp4", poster: "images/vcard-bali-poster.webp" },
+    vcardNhatrang: { src: "", poster: "" },
+    vcardBali: { src: "", poster: "" },
     vcardThailand: { src: "images/thailand-tour-card.webp", alt: "Закатный катамаран среди островов Таиланда" },
-    vcardPolyana: { src: "videos/polyana-tour-loop.mp4", poster: "images/polyana-tour-poster.jpg" },
+    vcardPolyana: { src: "", poster: "" },
     packExpress: "", packGuide: "", packPartial: "", packFull: "", packVip: "",
     destVietnam: { src: "images/nhatrang-aerial-800.webp", alt: "Нячанг с высоты: пляж и город" },
     destDalat: "", destHalong: "",

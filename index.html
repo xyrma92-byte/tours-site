@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#0c3b46">
 <link rel="preload" href="fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Unbounded.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=202612211030">
+<link rel="stylesheet" href="styles.css?v=202612231235">
 <!-- Travelpayouts Drive -->
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
@@ -36,6 +36,81 @@
       document.head.appendChild(script);
   })();
 </script>
+<style id="mbc-nav-css">
+/* ===== 23.12: меню — яркие кнопки-ссылки с хуками (вторая строка под шапкой) ===== */
+#deskNav{display:none!important}
+.mbc-navrow{position:fixed;left:0;right:0;z-index:39;top:var(--mbc-topbar-h,62px);padding:8px 16px 10px;pointer-events:none;transition:background .3s,box-shadow .3s}
+.mbc-navrow .mbc-navin{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:10px;pointer-events:auto}
+.mbc-navscroll{display:flex;align-items:center;gap:9px;min-width:0;flex:0 1 auto}
+.mbc-navin{justify-content:flex-start}
+.mbc-calm.mbc-calm-desk{display:none;align-items:center;gap:20px;margin-left:auto;margin-right:6px}
+.mbc-calm-desk a{color:#fff;text-decoration:none;font-weight:600;font-size:.9rem;opacity:.9;white-space:nowrap}
+.mbc-calm-desk a:hover{opacity:1;text-decoration:underline}
+.topbar.scrolled .mbc-calm-desk a,body.nav-open .mbc-calm-desk a{color:#0c3b46;opacity:.8}
+@media (min-width:1000px){.mbc-calm.mbc-calm-desk{display:flex}.mbc-calm-row{display:none!important}}
+@media (min-width:1000px) and (max-width:1139px){.mbc-calm-desk{gap:12px}.mbc-calm-desk a{font-size:.82rem}}
+.mbc-nb{display:inline-flex;flex-direction:column;justify-content:center;gap:1px;text-decoration:none;border-radius:14px;padding:7px 14px 8px;line-height:1.15;white-space:nowrap;font-family:Manrope,sans-serif;transition:transform .18s,box-shadow .18s,filter .18s;box-shadow:0 10px 24px -14px rgba(3,25,32,.7)}
+.mbc-nb b{font-family:Unbounded,Manrope,sans-serif;font-weight:600;font-size:.86rem;letter-spacing:-.005em}
+.mbc-nb small{font-size:.7rem;font-weight:700;opacity:.88}
+.mbc-nb.hot{background:linear-gradient(135deg,#ff7a59,#ff5a3c);color:#fff;box-shadow:0 12px 26px -12px rgba(255,90,60,.95)}
+.mbc-nb.bright{background:rgba(255,255,255,.94);color:#0c3b46;border:1px solid rgba(255,255,255,.9)}
+.mbc-nb.bright small{color:#d9532f;opacity:1}
+.mbc-nb:hover{transform:translateY(-2px);filter:brightness(1.03)}
+.mbc-nb:focus-visible{outline:3px solid #ffc857;outline-offset:2px}
+.mbc-calm{display:flex;align-items:center;gap:16px;margin-left:auto;padding-left:8px}
+.mbc-calm a{color:#fff;text-decoration:none;font-weight:600;font-size:.86rem;opacity:.9;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.mbc-calm a:hover{opacity:1;text-decoration:underline}
+body:not(.at-hero) .mbc-navrow, .topbar.scrolled ~ .mbc-navrow{background:rgba(251,246,238,.94);box-shadow:0 10px 24px -18px rgba(12,59,70,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+body:not(.at-hero) .mbc-calm a{color:#0c3b46;text-shadow:none;opacity:.8}
+body:not(.at-hero) .mbc-nb.bright{background:#fff;border-color:#eadfcd;box-shadow:0 6px 16px -12px rgba(12,59,70,.5)}
+.mbc-navfade{display:none}
+@media (max-width:1279px){.mbc-calm{gap:12px}.mbc-calm a{font-size:.8rem}.mbc-nb{padding:6px 11px 7px}.mbc-nb b{font-size:.8rem}}
+@media (max-width:1099px){
+  .mbc-navrow{padding:6px 0 8px}
+  .mbc-navin{position:relative;max-width:none}
+  .mbc-navscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 34px 4px 12px;scroll-snap-type:x proximity}
+  .mbc-navscroll::-webkit-scrollbar{display:none}
+  .mbc-navscroll>*{scroll-snap-align:start;flex:0 0 auto}
+  .mbc-calm{margin-left:4px;padding:0 4px 0 6px;gap:14px;border-left:1px solid rgba(255,255,255,.35)}
+  body:not(.at-hero) .mbc-calm{border-left-color:#e3dccb}
+  .mbc-navfade{display:block;position:absolute;right:0;top:0;bottom:0;width:40px;pointer-events:none;background:linear-gradient(90deg,rgba(12,59,70,0),rgba(12,59,70,.28))}
+  body:not(.at-hero) .mbc-navfade{background:linear-gradient(90deg,rgba(251,246,238,0),rgba(251,246,238,.96))}
+}
+@media (max-width:999px){.mbc-nb{padding:6px 12px 7px}}
+/* бургер: кнопки в том же порядке */
+.mob-nav .mbc-mnb{display:flex;flex-direction:column;gap:1px;padding:10px 14px;border-radius:14px;margin-bottom:4px}
+.mob-nav .mbc-mnb b{font-family:Unbounded,Manrope,sans-serif;font-weight:600;font-size:.98rem}
+.mob-nav .mbc-mnb small{font-size:.78rem;font-weight:700}
+.mob-nav .mbc-mnb.hot{background:linear-gradient(135deg,#ff7a59,#ff5a3c);color:#fff}
+.mob-nav .mbc-mnb.bright{background:#fff;color:#0c3b46;border:1px solid #eadfcd}
+.mob-nav .mbc-mnb.bright small{color:#d9532f}
+.mob-nav .mbc-mcalm{font-size:.98rem!important;font-weight:600!important;opacity:.85}
+/* якоря не прячутся под шапкой и строкой кнопок */
+section[id],.section,#mbc-blocks{scroll-margin-top:var(--mbc-anchor-off,140px)}
+html{scroll-padding-top:var(--mbc-anchor-off,140px)}
+body.mbc-floats-hide-act .mbar,body.mbc-floats-hide-act .fab-tg,body.mbc-floats-hide .mbar,body.mbc-floats-hide .fab-tg{opacity:0!important;pointer-events:none!important;transform:translateY(24px)!important}
+</style>
+<style id="mbc-burger-ira-css">
+/* бургер-меню: «Написать Ире» — тёмно-синий текст на белом, читаемый контраст */
+.mob-nav a.btn.tg.ghost-tg,.mob-nav a.btn.tg.ghost-tg:hover,.mob-nav a.btn.tg.ghost-tg:focus{background:#fff!important;color:#0b5f8a!important;border:2px solid #1b7fb3!important}
+</style>
+<style id="mbc-edge-css">
+/* 23.12: на компьютере прозрачная полоса .mbc-navin тянулась на всю ширину и перекрывала кнопку «Календарь бронирования» */
+@media (min-width:960px){.mbc-navrow .mbc-navin{pointer-events:none}.mbc-navrow .mbc-navin > *{pointer-events:auto}}
+/* ===== 23.12 01:21 ===== */
+.mbc-calm-desk{display:none!important}
+@media (min-width:960px){
+  .mbc-navrow{padding:8px 16px 10px}
+  .mbc-navrow .mbc-navin{max-width:none;margin:0;position:relative}
+  .mbc-navscroll{flex-wrap:wrap;overflow:visible;gap:8px 9px;padding:0;flex:0 1 auto;max-width:var(--mbc-nav-max,none)}
+  .mbc-navscroll>*{flex:0 0 auto}
+  .mbc-navfade{display:none!important}
+  .nx-hero-main{width:100%;max-width:none;margin-inline:0;padding-left:16px;padding-right:16px}
+}
+@media (min-width:1100px) and (max-width:1279px){.mbc-nb{padding:7px 14px 8px}.mbc-nb b{font-size:.86rem}}
+body.nav-open .topbar .logo,body.nav-open .topbar:not(.scrolled) .logo{color:#0c3b46!important}
+@media (max-width:379px){.plan-alt .btn.tg{max-width:100%;white-space:normal;text-align:center;min-width:0}}
+</style>
 </head>
 <body>
 <header class="topbar" id="topbar">
@@ -46,15 +121,18 @@
   <a class="btn primary sm hdr-cta" href="#plan">✨ Собрать поездку</a>
   <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobNav"><span></span><span></span><span></span></button>
 </header>
+<div class="mbc-navrow" id="mbcNavrow"><div class="mbc-navin"><div class="mbc-navscroll" id="mbcNavscroll"><a class="mbc-nb hot " href="mbc:#active-tours" data-mbc-go="active"><b>Активные туры</b><small>едем в январе</small></a><a class="mbc-nb bright " href="#starter" data-mbc-go="starter"><b>Освоиться</b><small>переезд и долгий срок</small></a><a class="mbc-nb bright " href="#packages" data-mbc-go="packages"><b>Пакеты</b><small>насколько берём на себя</small></a><a class="mbc-nb bright " href="#extras" data-mbc-go="extras"><b>Доп. услуги</b><small>к любому пакету</small></a><a class="mbc-nb bright " href="#map" data-mbc-go="map"><b>Карта мест</b><small>в подарок к туру</small></a><a class="mbc-nb bright " href="#costs" data-mbc-go="costs"><b>Сколько стоит</b><small>цены на месте</small></a><a class="mbc-nb bright " href="#how" data-mbc-go="how"><b>Как это работает</b><small>5 шагов до поездки</small></a><a class="mbc-nb bright " href="#faq" data-mbc-go="faq"><b>Вопросы</b><small>частые вопросы</small></a></div><span class="mbc-navfade" aria-hidden="true"></span></div></div>
+
 <div class="mob-nav" id="mobNav" hidden>
   <nav aria-label="Меню">
-    <a href="#how">Как это работает</a>
-    <a href="#costs">Сколько стоит отдых</a>
-    <a href="#packages">Пакеты и цены</a>
-    <a href="#extras">Доп. услуги</a>
-    <a href="#map">Карта мест</a>
-    <a href="#starter">Переезд</a>
-    <a href="#faq">Вопросы</a>
+    <a class="mbc-nb hot mbc-mnb" href="mbc:#active-tours" data-mbc-go="active"><b>Активные туры</b><small>едем в январе</small></a>
+    <a class="mbc-nb bright mbc-mnb" href="#starter" data-mbc-go="starter"><b>Освоиться</b><small>переезд и долгий срок</small></a>
+    <a class="mbc-nb bright mbc-mnb" href="#packages" data-mbc-go="packages"><b>Пакеты</b><small>насколько берём на себя</small></a>
+    <a class="mbc-nb bright mbc-mnb" href="#extras" data-mbc-go="extras"><b>Доп. услуги</b><small>к любому пакету</small></a>
+    <a class="mbc-nb bright mbc-mnb" href="#map" data-mbc-go="map"><b>Карта мест</b><small>в подарок к туру</small></a>
+    <a class="mbc-nb bright mbc-mnb" href="#costs" data-mbc-go="costs"><b>Сколько стоит</b><small>цены на месте</small></a>
+    <a class="mbc-nb bright mbc-mnb" href="#how" data-mbc-go="how"><b>Как это работает</b><small>5 шагов до поездки</small></a>
+    <a class="mbc-nb bright mbc-mnb" href="#faq" data-mbc-go="faq"><b>Вопросы</b><small>частые вопросы</small></a>
     <a class="btn primary" href="#plan">✨ Собрать поездку</a>
     <a class="btn tg" data-tg target="_blank" rel="noopener">✈️ Написать Никите</a>
     <a class="btn tg ghost-tg" data-tg2 target="_blank" rel="noopener">✈️ Написать Ире</a>
@@ -88,8 +166,8 @@
       <div class="nx-cards" id="heroCards" role="tablist" aria-label="Направления">
         <div class="nx-dcard on" data-d="0" role="tab" tabindex="0" aria-selected="true"><span class="mslot g-nt" data-slot="cardNhatrang" data-kind="img" data-cap="Фото: Нячанг, 3:4"></span><span class="t"><small>Вьетнам</small><b>Нячанг</b><i><a class="nx-cardlink" href="#pack-express">гайды от <span data-price="express.from">$79</span></a></i></span></div>
         <div class="nx-dcard" data-d="1" role="tab" tabindex="0" aria-selected="false"><span class="mslot g-bali" data-slot="cardBali" data-kind="img" data-cap="Фото: Бали, 3:4"></span><span class="t"><small>Индонезия</small><b>Бали</b><i data-dest-card="bali">гайды и сопровождение</i></span></div>
-        <div class="nx-dcard" data-d="2" role="tab" tabindex="0" aria-selected="false"><span class="mslot g-th" data-slot="cardThailand" data-kind="img" data-cap="Фото: Таиланд, 3:4"></span><span class="t"><small>Таиланд</small><b>Таиланд</b><i class="nx-ski"><a class="nx-cardlink" href="#thailand-tour">7–12.01 · семейный тур</a><span class="nx-recruit-mini" data-th-note>Сейчас идёт набор в группу на 7–12 января</span></i></span></div>
-        <div class="nx-dcard" data-d="3" role="tab" tabindex="0" aria-selected="false"><span class="mslot g-sochi" data-slot="cardSochi" data-kind="img" data-cap="Фото: Красная Поляна, 3:4"></span><span class="t"><small>Россия</small><b>Сочи</b><i class="nx-ski"><a class="nx-cardlink" href="#ski-tour">3–10.01 · <span data-ski-price>250 000 ₽</span></a><span class="nx-recruit-mini" data-ski-note>Сейчас идёт набор в группу на 3–10 января</span></i></span></div>
+        <div class="nx-dcard" data-d="2" role="tab" tabindex="0" aria-selected="false"><span class="mslot g-th" data-slot="cardThailand" data-kind="img" data-cap="Фото: Таиланд, 3:4"></span><span class="t"><small>Таиланд</small><b>Таиланд</b><i class="nx-ski"><a class="nx-cardlink" href="#mbc-thailand">7–12.01 · семейный тур</a><span class="nx-recruit-mini" data-th-note>Сейчас идёт набор в группу на 7–12 января</span></i></span></div>
+        <div class="nx-dcard" data-d="3" role="tab" tabindex="0" aria-selected="false"><span class="mslot g-sochi" data-slot="cardSochi" data-kind="img" data-cap="Фото: Красная Поляна, 3:4"></span><span class="t"><small>Россия</small><b>Сочи</b><i class="nx-ski"><a class="nx-cardlink" data-tg="Здравствуйте! Интересует лыжный тур в Красную Поляну 3–10 января 2027. Подскажите, пожалуйста, стоимость." target="_blank" rel="noopener">3–10.01 · пиши в директ</a><span class="nx-recruit-mini" data-ski-note>Сейчас идёт набор в группу на 3–10 января</span></i></span></div>
       </div>
       <div class="nx-ctrl">
         <button class="nx-arrow" id="hPrev" type="button" aria-label="Предыдущее направление">←</button>
@@ -101,55 +179,24 @@
   </div>
 </section>
 
-<!-- ============ КАРТОЧКИ НАПРАВЛЕНИЙ (Paris by Emily) ============ -->
-<section class="section nx-where" id="where">
-  <p class="kicker">Куда махнём</p>
-  <h2>Места, которые мы знаем не понаслышке</h2>
-  <p class="sec-lead">Нячанг — наш дом. Бали — видео из нашей поездки. Таиланд — семейный тур 7–12 января и маршруты по всей стране. Красная Поляна — зимой горнолыжка, летом покажем, где красиво.</p>
-  <div class="nx-vcards">
-    <a class="nx-vcard" href="#packages">
-      <span class="mslot g-nt" data-slot="vcardNhatrang" data-kind="video" data-cap="Видео: Нячанг, вертикальное 9:16, ≤15 с, mp4 720p + постер"></span>
-      <span class="nx-vtxt"><small>Вьетнам · вся страна</small><b>Нячанг</b><em>Живём здесь и собираем маршруты по всей стране</em><span class="nx-vbtn">Махнули в Нячанг →</span></span>
-    </a>
-    <a class="nx-vcard" href="#destinations">
-      <span class="mslot g-bali" data-slot="vcardBali" data-kind="video" data-cap="Видео: Бали, вертикальное 9:16, ≤15 с, mp4 720p + постер"></span>
-      <span class="nx-vtxt"><small>Индонезия · Нуса Пенида</small><b>Бали</b><em>Келингкинг — снимали в нашей поездке</em><span class="nx-vbtn">Махнули на Бали →</span></span>
-    </a>
-    <div class="nx-vcard" id="th-tour">
-      <span class="mslot g-th" data-slot="vcardThailand" data-kind="img" data-cap="Фото: семейный тур в Таиланд, закатный катамаран"></span>
-      <span class="nx-vtxt"><small>Таиланд · 7–12 января 2027</small><b>Таиланд</b><em>Семейный тур на 6 дней · всё под ключ</em><em class="nx-recruit-line" data-th-note>Сейчас идёт набор в группу на 7–12 января</em><button type="button" class="nx-watch" data-tour-video="thailand">▶ Смотреть видео тура</button><button type="button" class="nx-program" data-th-open>Программа по дням</button><a class="nx-vbtn" data-tg="Здравствуйте! Хочу в семейный тур в Таиланд 7–12 января 2027. Напишу состав семьи и город — пришлите, пожалуйста, точную стоимость." target="_blank" rel="noopener">Махнули в Таиланд →</a></span>
-    </div>
-    <div class="nx-vcard" id="ski-tour">
-      <span class="mslot g-sochi" data-slot="vcardPolyana" data-kind="video" data-cap="Видео: Красная Поляна, вертикальное 9:16, ≤15 с, mp4 720p + постер (кадры март 2025 / фев–март 2026)"></span>
-      <span class="nx-vtxt"><small>Россия · 3–10 января 2027</small><b>Красная Поляна</b><em>Лыжный тур на 7 дней · <span data-ski-price>250 000 ₽</span> с человека</em><em class="nx-recruit-line" data-ski-note>Сейчас идёт набор в группу на 3–10 января</em><button type="button" class="nx-watch" data-tour-video="ski">▶ Смотреть видео тура</button><a class="nx-vbtn" data-tg="Здравствуйте! Хочу в лыжный тур в Красную Поляну 3–10 января 2027. Расскажите подробнее?" target="_blank" rel="noopener">Махнули в Красную Поляну →</a></span>
-    </div>
+<!-- ===== ДОБАВЛЕНО В ПРЕВЬЮ: активные туры и календарь предброни ===== -->
+<div id="mbc-blocks"></div>
+
+<!-- ============ ОСВОИТЬСЯ ВО ВЬЕТНАМЕ ============ -->
+<section class="section" id="starter">
+  <p class="kicker">Переезд и долгий срок</p>
+  <h2>Освоиться во Вьетнаме — без гайда и программы по дням</h2>
+  <p class="sec-lead" id="starterLead"></p>
+  <div class="packs st-packs" id="starterCards"></div>
+  <h3 class="h3gap">🏡 В «Старт+»: где жить в Нячанге</h3>
+  <div class="districts">
+    <div><h3>Центр</h3><p>Туристический квартал у набережной: всё рядом, кафе на каждом шагу, шумно и дороже.</p><span class="chip-s">для первого раза</span></div>
+    <div><h3>Север</h3><p>Хон Чонг и улица Фам Ван Донг: тише, больше местной жизни, свой пляж и рынки.</p><span class="chip-s">для зимовки</span></div>
+    <div><h3>Юг</h3><p>Ближе к порту и островам VinWonders: отели у моря и быстрые выезды на острова.</p><span class="chip-s">для семей</span></div>
+    <div><h3>Бай Дай и Камрань</h3><p>У аэропорта: длинные пустые пляжи и курорты, без машины или байка будет неудобно.</p><span class="chip-s">для тишины</span></div>
   </div>
-  <p class="nx-offer" data-offer-note>Информация на сайте не является публичной офертой. Цены могут меняться в зависимости от дат, состава группы и других условий.</p>
-</section>
-
-<!-- ============ КАК ЭТО РАБОТАЕТ ============ -->
-<section class="section soft" id="how">
-  <p class="kicker">Как это работает</p>
-  <h2>5 шагов от идеи до поездки</h2>
-  <ol class="steps steps5">
-    <li><span>1</span><h3>📝 Заявка за 3 минуты</h3><p>Отмечаете, какой отдых нужен: море, острова, горы, чилл, тусовки или путешествие по стране. ИИ сразу показывает набросок программы.</p></li>
-    <li><span>2</span><h3>💬 Обсуждаем</h3><p>В течение <b data-hours>24</b> часов пишем в Telegram или WhatsApp, созваниваемся: темп, бюджет, жильё, дети, мечты. Называем точную цену.</p></li>
-    <li><span>3</span><h3>💳 Оплата</h3><p>Реквизиты для перевода пришлём в Telegram после согласования программы и суммы. На сайте платить не нужно.</p></li>
-    <li><span>4</span><h3>📘 Гайд под вас</h3><p>Готовим подробный гайд вручную (и пользуемся современными инструментами): по дням, с адресами, таймингом и ценами.</p></li>
-    <li><span>5</span><h3>🌴 Едете</h3><p>Сами по гайду — или вместе с нами: целые дни или встречи в нужных точках.</p></li>
-  </ol>
-</section>
-
-<!-- ============ СКОЛЬКО СТОИТ ОТДЫХ ============ -->
-<section class="section" id="costs">
-  <p class="kicker">Цены на месте</p>
-  <h2 id="costsTitle">Сколько стоит отдых в Нячанге</h2>
-  <p class="muted" id="costsLead"></p>
-  <p class="costs-caption"><b id="costsCap1"></b> <span id="costsCap2"></span></p>
-  <div class="cost-grid" id="costGrid"></div>
-  <div class="costs-more" id="costsMore"></div>
-  <p class="muted small" id="costsNote"></p>
-  <p><a class="btn ghost" href="#plan">✨ Прикинуть свой бюджет в анкете</a></p>
+  <p class="muted small">В «Старт+» съездим по районам вместе, сходим на просмотры и соберём дашборд: квартиры и виллы со всех агрегаторов с ценами, районом и расстоянием до моря.</p>
+  <p class="muted small">Цены — за нашу работу, за семью или компанию до 4 человек. Госпошлина за визу, аренда жилья и байка, такси — отдельно, по факту. Можно взять отдельно или вместе с любым пакетом выше.</p>
 </section>
 
 <!-- ============ ПАКЕТЫ И ЦЕНЫ (White Desert) ============ -->
@@ -286,21 +333,29 @@
   </div>
 </section>
 
-<!-- ============ ОСВОИТЬСЯ ВО ВЬЕТНАМЕ ============ -->
-<section class="section" id="starter">
-  <p class="kicker">Переезд и долгий срок</p>
-  <h2>Освоиться во Вьетнаме — без гайда и программы по дням</h2>
-  <p class="sec-lead" id="starterLead"></p>
-  <div class="packs st-packs" id="starterCards"></div>
-  <h3 class="h3gap">🏡 В «Старт+»: где жить в Нячанге</h3>
-  <div class="districts">
-    <div><h3>Центр</h3><p>Туристический квартал у набережной: всё рядом, кафе на каждом шагу, шумно и дороже.</p><span class="chip-s">для первого раза</span></div>
-    <div><h3>Север</h3><p>Хон Чонг и улица Фам Ван Донг: тише, больше местной жизни, свой пляж и рынки.</p><span class="chip-s">для зимовки</span></div>
-    <div><h3>Юг</h3><p>Ближе к порту и островам VinWonders: отели у моря и быстрые выезды на острова.</p><span class="chip-s">для семей</span></div>
-    <div><h3>Бай Дай и Камрань</h3><p>У аэропорта: длинные пустые пляжи и курорты, без машины или байка будет неудобно.</p><span class="chip-s">для тишины</span></div>
-  </div>
-  <p class="muted small">В «Старт+» съездим по районам вместе, сходим на просмотры и соберём дашборд: квартиры и виллы со всех агрегаторов с ценами, районом и расстоянием до моря.</p>
-  <p class="muted small">Цены — за нашу работу, за семью или компанию до 4 человек. Госпошлина за визу, аренда жилья и байка, такси — отдельно, по факту. Можно взять отдельно или вместе с любым пакетом выше.</p>
+<!-- ============ КАК ЭТО РАБОТАЕТ ============ -->
+<section class="section soft" id="how">
+  <p class="kicker">Как это работает</p>
+  <h2>5 шагов от идеи до поездки</h2>
+  <ol class="steps steps5">
+    <li><span>1</span><h3>📝 Заявка за 3 минуты</h3><p>Отмечаете, какой отдых нужен: море, острова, горы, чилл, тусовки или путешествие по стране. ИИ сразу показывает набросок программы.</p></li>
+    <li><span>2</span><h3>💬 Обсуждаем</h3><p>В течение <b data-hours>24</b> часов пишем в Telegram или WhatsApp, созваниваемся: темп, бюджет, жильё, дети, мечты. Называем точную цену.</p></li>
+    <li><span>3</span><h3>💳 Оплата</h3><p>Реквизиты для перевода пришлём в Telegram после согласования программы и суммы. На сайте платить не нужно.</p></li>
+    <li><span>4</span><h3>📘 Гайд под вас</h3><p>Готовим подробный гайд вручную (и пользуемся современными инструментами): по дням, с адресами, таймингом и ценами.</p></li>
+    <li><span>5</span><h3>🌴 Едете</h3><p>Сами по гайду — или вместе с нами: целые дни или встречи в нужных точках.</p></li>
+  </ol>
+</section>
+
+<!-- ============ СКОЛЬКО СТОИТ ОТДЫХ ============ -->
+<section class="section" id="costs">
+  <p class="kicker">Цены на месте</p>
+  <h2 id="costsTitle">Сколько стоит отдых в Нячанге</h2>
+  <p class="muted" id="costsLead"></p>
+  <p class="costs-caption"><b id="costsCap1"></b> <span id="costsCap2"></span></p>
+  <div class="cost-grid" id="costGrid"></div>
+  <div class="costs-more" id="costsMore"></div>
+  <p class="muted small" id="costsNote"></p>
+  <p><a class="btn ghost" href="#plan">✨ Прикинуть свой бюджет в анкете</a></p>
 </section>
 
 <!-- ============ ВИДЕО ============ -->
@@ -313,7 +368,7 @@
 </section>
 
 <!-- ============ ПРИМЕРЫ ПРОГРАММ ============ -->
-<section class="section soft" id="programs">
+<section class="section" id="programs">
   <p class="kicker">Примеры программ</p>
   <h2>Какой может быть ваша поездка</h2>
   <p class="sec-lead">Короткие примеры по темам — чтобы было от чего оттолкнуться. Вашу программу мы не берём из шаблона: сначала обсуждаем, потом пишем гайд под вас.</p>
@@ -323,7 +378,7 @@
 </section>
 
 <!-- ============ НАПРАВЛЕНИЯ ============ -->
-<section class="section" id="destinations">
+<section class="section soft" id="destinations">
   <p class="kicker">Направления</p>
   <h2>Вьетнам — наш дом. Бали и&nbsp;Таиланд — тоже с&nbsp;нами</h2>
   <div class="dest-main">
@@ -612,8 +667,980 @@
   </article>
 </div>
 
-<script src="config.js?v=202612210920"></script>
-<script src="programs.js?v=202612161615"></script>
-<script src="app.js?v=202612230030"></script>
+<script src="config.js?v=202612231235"></script>
+<script src="programs.js?v=202612231235"></script>
+<script src="app.js?v=202612231235"></script>
+<div id="mbcw-anchor" hidden></div>
+
+<style id="mbc-host-css">
+/* размещение виджета и блоков на живой главной (только новые элементы) */
+#mbcw{position:absolute;z-index:6;top:76px;right:max(28px,calc((100% - 1280px)/2 + 28px));width:384px}
+#mbcw.expanded{position:fixed;top:auto;z-index:38}
+#mbcw.sheet{z-index:38}
+#mbc-blocks{display:block;background:var(--sand)}
+#mbcw[hidden]{display:none!important}
+@media(max-width:639px){.nx-copy{padding-top:54px!important}}@media(max-width:379px){.nx-copy{padding-top:68px!important}}
+@media(max-width:639px){.nx-copy{padding-top:54px!important}}@media(max-width:379px){.nx-copy{padding-top:68px!important}}
+@media(max-width:639px){.nx-copy{padding-top:54px!important}}@media(max-width:379px){.nx-copy{padding-top:68px!important}}
+@media(max-width:639px){.nx-copy{padding-top:54px!important}}@media(max-width:379px){.nx-copy{padding-top:68px!important}}
+@media(max-width:639px){.nx-copy{padding-top:54px!important}}@media(max-width:379px){.nx-copy{padding-top:68px!important}}
+@media(max-width:639px){.nx-copy{padding-top:54px!important}}@media(max-width:379px){.nx-copy{padding-top:68px!important}}
+@media(max-width:639px){.nx-copy{padding-top:54px!important}}@media(max-width:379px){.nx-copy{padding-top:68px!important}}
+@media(max-width:639px){.nx-copy{padding-top:54px!important}}@media(max-width:379px){.nx-copy{padding-top:68px!important}}
+
+</style>
+<script>
+/* Монтаж: блоки «Активные туры» + календарь предброни в изолированном Shadow DOM сразу под первым экраном */
+(function () {
+  var host = document.getElementById('mbc-blocks');
+  var R = host.attachShadow({ mode: 'open' });
+  R.innerHTML = '<style>' + "/* \u0418\u0437\u043e\u043b\u044f\u0446\u0438\u044f: \u0431\u043b\u043e\u043a\u0438 \u0436\u0438\u0432\u0443\u0442 \u0432 Shadow DOM, \u0441\u0442\u0438\u043b\u0438 \u0436\u0438\u0432\u043e\u0433\u043e \u0441\u0430\u0439\u0442\u0430 \u0441\u044e\u0434\u0430 \u043d\u0435 \u043f\u0440\u043e\u043d\u0438\u043a\u0430\u044e\u0442 \u0438 \u043d\u0430\u043e\u0431\u043e\u0440\u043e\u0442 */\n:host{all:initial;display:block;font:16px/1.5 Manrope,system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;color:#13262b;text-align:left;\n  --sea:#0c3b46;--sea2:#0f5563;--lagoon:#3fc1c9;--foam:#e9fbfb;--sand:#fbf6ee;--sand2:#f4ead9;\n  --ink:#13262b;--muted:#5d6f73;--line:#e3dccd;--coral:#ff6b4a;--coral2:#ff9a52;--sun:#ffc35a;\n  --wa:#1faa59;--tg:#229ed9;--r:20px;--sh:0 10px 30px -12px rgba(12,59,70,.25)}\n*,*::before,*::after{box-sizing:border-box}\nimg,video{max-width:100%;display:block}\na{color:var(--sea2)}\nh1,h2,h3,h4{font-family:Unbounded,Manrope,sans-serif;line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}\nh2{font-size:clamp(1.4rem,4.6vw,2.2rem);font-weight:700}\nh3{font-size:1.05rem;font-weight:600}\np{margin:0 0 1em}\n[hidden]{display:none!important}\nbutton,input,select,textarea{font:inherit}\nbutton{color:inherit}\n\n\n\n:root{\n  --sea:#0c3b46;--sea2:#0f5563;--lagoon:#3fc1c9;--foam:#e9fbfb;--sand:#fbf6ee;--sand2:#f4ead9;\n  --ink:#13262b;--muted:#5d6f73;--line:#e3dccd;--coral:#ff6b4a;--coral2:#ff9a52;--sun:#ffc35a;\n  --wa:#1faa59;--tg:#229ed9;--r:20px;--sh:0 10px 30px -12px rgba(12,59,70,.25)\n}\n*{box-sizing:border-box}\nhtml{scroll-behavior:smooth;-webkit-text-size-adjust:100%}\nbody{margin:0;font:16px/1.5 Manrope,system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;color:var(--ink);background:var(--sand);overflow-x:hidden}\nimg,video{max-width:100%;display:block}\na{color:var(--sea2)}\nh1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}\nh2{font-size:clamp(1.4rem,4.6vw,2.2rem);font-weight:700}\nh3{font-size:1.05rem;font-weight:600}\n[hidden]{display:none!important}\nbutton{font:inherit}\n.wrap{max-width:1120px;margin:0 auto;padding:0 16px}\n.kicker{margin:0 0 6px;font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--coral)}\n.lead{color:var(--muted);margin:0 0 16px}\n.small{font-size:.86rem}.muted{color:var(--muted)}\n\n/* demo bar */\n.demo-bar{background:#13262b;color:#fff;font-size:.8rem;padding:6px 12px;text-align:center}\n.demo-bar b{color:var(--sun)}\n\n/* topbar */\n.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px 16px;background:rgba(251,246,238,.9);backdrop-filter:blur(12px);border-bottom:1px solid rgba(227,220,205,.8)}\n.logo{display:flex;align-items:center;gap:9px;color:var(--sea);text-decoration:none;font-family:Unbounded,sans-serif;font-weight:700;font-size:1.02rem}\n.nav{display:none;gap:22px;margin-left:18px}.nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;opacity:.85}\n.topbar .btn{margin-left:auto}\n\n/* buttons */\n.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:11px 18px;min-height:48px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;background:var(--sand2);color:var(--ink);transition:transform .15s,box-shadow .15s}\n.btn:hover{transform:translateY(-1px)}\n.btn.sm{min-height:40px;padding:8px 14px;font-size:.92rem}\n.btn.big{min-height:56px;padding:14px 26px;font-size:1.08rem}\n.btn.primary{background:linear-gradient(135deg,var(--coral),var(--coral2));color:#fff;box-shadow:0 10px 24px -10px rgba(255,107,74,.7)}\n.btn.ghost{background:#fff;border:2px solid var(--line);color:var(--ink)}\n.btn.tg{background:var(--tg);color:#fff}.btn.wa{background:var(--wa);color:#fff}\n.btn.block{width:100%}\n.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}\n\n/* hero */\n.hero{position:relative;min-height:min(86vh,720px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--sea)}\n.hero video,.hero .hero-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}\n.hero::after{content:\"\";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,42,50,.25) 0%,rgba(8,42,50,.35) 45%,rgba(8,42,50,.88) 100%)}\n.hero-in{position:relative;z-index:2;width:100%;padding:40px 0 34px}\n.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);font-weight:700;font-size:.86rem}\n.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#3ddc84}\n.hero .kick{margin:0;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem;color:var(--sun)}\n.hero h1{font-size:clamp(2.4rem,9vw,4.6rem);margin:.1em 0 .2em;font-weight:800}\n.hero .hlead{max-width:560px;margin:0 0 14px;font-size:1.02rem;color:rgba(255,255,255,.92)}\n.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}\n.chip{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;font-weight:700;font-size:.86rem}\n.chip.sun{background:var(--sun);border-color:var(--sun);color:var(--ink)}\n\n/* sections */\n.section{padding:40px 0}\n.section.soft{background:#fff}\n\n/* active tours */\n.active{background:linear-gradient(180deg,#fff 0%,var(--sand) 100%)}\n.tour-grid{display:grid;gap:18px}\n.tcard{background:#fff;border-radius:24px;overflow:hidden;box-shadow:var(--sh);border:1px solid rgba(227,220,205,.7);display:flex;flex-direction:column}\n.tcard-media{position:relative;aspect-ratio:4/5;max-height:520px;background:var(--sea);cursor:pointer}\n.tcard-media video,.tcard-media img{width:100%;height:100%;object-fit:cover}\n.tcard-media .soon-bg{width:100%;height:100%;object-fit:cover;filter:saturate(1.1)}\n.badge{position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-weight:800;font-size:.8rem;background:#1faa59;color:#fff;box-shadow:0 6px 16px -6px rgba(0,0,0,.4)}\n.badge.soon{background:var(--sun);color:var(--ink)}\n.badge .pulse{width:8px;height:8px;border-radius:50%;background:#fff;animation:ping 1.8s infinite}\n@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}100%{box-shadow:0 0 0 9px rgba(255,255,255,0)}}\n.play{position:absolute;right:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:rgba(4,38,60,.5);color:#fff;font-weight:700;font-size:.84rem;backdrop-filter:blur(6px);cursor:pointer}\n.media-title{color:var(--sea)}\n.media-title small{display:block;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem;color:var(--coral)}\n.media-title b{font-family:Unbounded,sans-serif;font-size:1.35rem;line-height:1.15;display:block}\n.tcard-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}\n.dates{display:flex;flex-wrap:wrap;gap:6px}\n.dpill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;font-weight:800;font-size:.86rem;background:var(--foam);color:var(--sea);border:1px solid transparent;cursor:pointer}\n.dpill small{font-weight:700;color:var(--muted)}\n.dpill.pre{background:#fff6e3;color:#7a5200}\n.hl{margin:0;padding:0;list-style:none;display:grid;gap:4px}\n.hl li{padding-left:22px;position:relative;font-size:.95rem}\n.hl li::before{content:\"\u2726\";position:absolute;left:0;color:var(--coral)}\n.who{margin:0;font-size:.9rem;color:var(--muted)}\n.who b{color:var(--ink)}\n.tcard-actions{display:flex;gap:8px;margin-top:auto}\n.tcard-actions .btn{flex:1;padding:10px 10px;font-size:.94rem}\ndetails.prog{border-top:1px dashed var(--line);padding-top:6px}\ndetails.prog summary{cursor:pointer;font-weight:800;color:var(--sea2);padding:6px 0;list-style:none;display:flex;justify-content:between;align-items:center}\ndetails.prog summary::-webkit-details-marker{display:none}\ndetails.prog summary::after{content:\"\uff0b\";margin-left:auto;font-weight:800}\ndetails.prog[open] summary::after{content:\"\uff0d\"}\n.days{margin:4px 0 8px;padding:0;list-style:none;display:grid;gap:8px}\n.days li{background:var(--sand);border-radius:12px;padding:8px 10px}\n.days li b{display:block;font-size:.92rem}\n.days li span{display:block;font-size:.88rem;color:#33474c}\n.days li em{font-style:normal;font-weight:700;color:var(--sea2)}\n.prog-soon{background:var(--sand);border-radius:12px;padding:10px 12px;font-size:.92rem}\n.disc{margin:6px 0 0;font-size:.8rem;color:var(--muted)}\n.incl{font-size:.86rem;margin:4px 0}\n\n/* where else */\n.cities-line{margin:-6px 0 16px;font-size:.9rem;color:var(--ink)}\n.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}\n.tile{position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:var(--sea);cursor:pointer;text-align:left;color:#fff;box-shadow:var(--sh)}\n.tile img{width:100%;height:100%;object-fit:cover}\n.tile::after{content:\"\";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(8,42,50,.85))}\n.tile .tt{position:absolute;left:10px;right:10px;bottom:8px;z-index:2}\n.tile .tt small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sun)}\n.tile .tt b{display:block;font-family:Unbounded,sans-serif;font-size:1rem}\n.tile .tt em{display:block;font-style:normal;font-size:.76rem;line-height:1.25;color:rgba(255,255,255,.9);margin-top:2px}\n.tile .want{position:absolute;top:8px;right:8px;z-index:2;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--sea);font-weight:800;font-size:.72rem}\n.combos{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}\n.combos span,.combos button{padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.82rem;font-weight:700;color:var(--sea);cursor:pointer}\n\n/* calendar */\n.cal-sec{background:linear-gradient(180deg,var(--sand),#fff)}\n.bk{display:grid;gap:14px}\n.bk-card{background:#fff;border-radius:24px;box-shadow:var(--sh);border:1px solid rgba(227,220,205,.8);padding:14px;min-width:0;max-width:100%}\n.bk>*{min-width:0}\n.dep-list{max-width:100%}\n.bk-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}\n.bk-nav h3{margin:0;font-size:1.05rem;text-transform:capitalize}\n.bk-nav button{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--sand);font-size:1.2rem;cursor:pointer;color:var(--sea)}\n.bk-nav button:disabled{opacity:.3;cursor:default}\n.bk-week,.bk-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}\n.bk-week span{text-align:center;font-size:.74rem;font-weight:800;color:var(--muted);padding:2px 0 4px}\n.bk-day{position:relative;border:0;background:transparent;padding:0;height:50px;border-radius:12px;cursor:pointer;font:inherit;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:center;overflow:hidden}\n.bk-day.out{visibility:hidden}\n.bk-day.past{color:#b3bdbd;cursor:default}\n.bk-day.free{background:#f6f8f7}\n.bk-day .bars{position:absolute;left:2px;right:2px;top:50%;transform:translateY(-50%);height:38px;display:flex;flex-direction:column;gap:2px;pointer-events:none}\n.bk-day .bar{flex:1;background:var(--c);opacity:.9}\n.bk-day .bars.n1 .bar{border-radius:0}\n.bk-day .bars.n2{flex-direction:row;gap:0}\n.bk-day .bars.n2 .bar{clip-path:polygon(0 0,100% 0,0 100%)}\n.bk-day .bars.n2 .bar+.bar{clip-path:polygon(100% 0,100% 100%,0 100%);margin-left:-100%}\n.bk-day .bars.n2 .bar{width:100%;flex:none}\n.bk-day.s .bar.thistour,.bk-day .bar.rs{border-top-left-radius:10px;border-bottom-left-radius:10px}\n.bk-day.e .bar.thistour,.bk-day .bar.re{border-top-right-radius:10px;border-bottom-right-radius:10px}\n.bk-day .num{position:relative;z-index:2;font-size:.95rem}\n.bk-day.has .num{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}\n.bk-day.sel::before{content:\"\";position:absolute;inset:1px;border-radius:12px;border:3px solid var(--ink);z-index:3;pointer-events:none}\n.bk-day.rng{background:#ffe2d8!important}\n.bk-day.rng::before{content:\"\";position:absolute;inset:1px;border-radius:12px;border:2px dashed var(--coral);z-index:3}\n.bk-day.today .num::after{content:\"\";position:absolute;left:50%;bottom:-6px;width:4px;height:4px;border-radius:50%;background:currentColor;transform:translateX(-50%)}\n.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:10px 2px 0;font-size:.8rem;color:var(--muted)}\n.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}\n.bk-hint{margin:10px 2px 0;font-size:.84rem;color:var(--muted)}\n.dep-list{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 4px;scrollbar-width:none}\n.dep-list::-webkit-scrollbar{display:none}\n.dep-chip{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:#fff;cursor:pointer;text-align:left}\n.dep-chip b{font-size:.86rem}.dep-chip small{font-size:.76rem;color:var(--muted)}\n.dep-chip i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}\n.dep-chip.on{border-color:var(--ink);background:var(--sand)}\n.chooser{margin-top:10px;padding:10px;border-radius:14px;background:var(--sand)}\n.chooser p{margin:0 0 6px;font-weight:800;font-size:.9rem}\n.chooser .row{display:flex;flex-wrap:wrap;gap:6px}\n\n/* selection + form */\n.pick{border-radius:18px;padding:12px 14px;background:var(--foam);border:1px solid #c9eeef;margin-bottom:12px}\n.pick.empty{background:var(--sand);border-color:var(--line);color:var(--muted)}\n.pick small{display:block;font-weight:800;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sea2)}\n.pick b{display:block;font-family:Unbounded,sans-serif;font-size:1rem;margin:2px 0}\n.pick .st{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.74rem;font-weight:800;background:#1faa59;color:#fff}\n.pick .st.pre{background:var(--sun);color:var(--ink)}\n.fld{display:block;margin:0 0 10px}\n.fld>span,.lbl{display:block;font-weight:800;font-size:.86rem;margin:0 0 4px}\n.fld input[type=text],.fld input[type=tel],.fld select{width:100%;min-height:48px;border-radius:14px;border:2px solid var(--line);padding:10px 12px;font:inherit;background:#fff;color:var(--ink)}\n.fld input.bad{border-color:#d9402b}\n.seg{display:flex;gap:6px}\n.seg button{flex:1;min-height:42px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:700;cursor:pointer;font-size:.9rem}\n.seg button.on{border-color:var(--sea);background:var(--sea);color:#fff}\n.counts{display:grid;grid-template-columns:1fr 1fr;gap:8px}\n.step{display:flex;align-items:center;justify-content:space-between;border:2px solid var(--line);border-radius:14px;padding:4px;background:#fff}\n.step button{width:40px;height:40px;border-radius:10px;border:0;background:var(--sand2);font-size:1.3rem;font-weight:800;cursor:pointer;color:var(--sea)}\n.step output{font-weight:800;font-size:1.05rem}\n.step .cap{display:block;font-size:.72rem;color:var(--muted);font-weight:700;text-align:center}\n.step .mid{text-align:center}\n.check{display:flex;gap:8px;align-items:flex-start;font-size:.84rem;margin:4px 0 10px}\n.check input{width:20px;height:20px;margin-top:1px;flex:0 0 auto;accent-color:var(--coral)}\n.err{color:#c2331f;font-weight:700;font-size:.88rem;margin:0 0 8px}\n.note-pre{margin:8px 0 0;text-align:center;font-size:.84rem;color:var(--muted)}\n.tourpick{display:flex;flex-wrap:wrap;gap:6px}\n.tourpick button{padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:.86rem;cursor:pointer}\n.tourpick button.on{border-color:var(--sea);background:var(--foam)}\n.done{text-align:center}\n.done .ico{width:64px;height:64px;border-radius:50%;margin:4px auto 10px;display:flex;align-items:center;justify-content:center;font-size:2rem;background:#fff3d6;color:#a86b00}\n.done h3{font-size:1.15rem}\n.demo-note{background:#fff3d6;border:1px solid #f1d48a;border-radius:14px;padding:10px 12px;font-size:.88rem;text-align:left;margin:0 0 12px}\n.summary{white-space:pre-wrap;text-align:left;background:var(--sand);border-radius:14px;padding:10px 12px;font:inherit;font-size:.88rem;margin:0 0 12px}\n.done .btn{margin:0 0 8px}\n\n/* lightbox */\n.lb{position:fixed;inset:0;z-index:60;background:rgba(4,20,24,.92);display:flex;align-items:center;justify-content:center;padding:12px}\n.lb video{max-height:92vh;max-width:100%;border-radius:16px;background:#000}\n.lb .x{position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:1.4rem;cursor:pointer}\n\nfooter{padding:24px 0 40px;color:var(--muted);font-size:.84rem;text-align:center}\nfooter a{margin:0 6px}\n\n@media (min-width:760px){\n  .nav{display:flex}\n  .tour-grid{grid-template-columns:repeat(3,1fr)}\n  .tiles{grid-template-columns:repeat(4,1fr)}\n  .bk{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}\n  .bk-day{height:56px}\n  .tcard-media{aspect-ratio:4/5}\n}\n@media (max-width:759px){.tile{aspect-ratio:4/5}.tile .tt small{letter-spacing:.02em}}\n@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.badge .pulse{animation:none}}\n\n/* ===== featured / quiet tour cards ===== */\n.tcard.featured{border:2px solid rgba(255,107,74,.55);box-shadow:0 18px 44px -18px rgba(255,107,74,.55)}\n.tcard.featured .media-title b{font-size:1.6rem}\n.tcard.featured .hl li{font-size:1rem}\n.tcard.featured .tcard-actions .btn{min-height:54px;font-size:1.02rem}\n.badge.hot{background:linear-gradient(135deg,var(--coral),var(--coral2))}\n.badge.request{background:#fff;color:var(--sea);border:1px solid var(--line);box-shadow:0 4px 12px -6px rgba(0,0,0,.3)}\n.dpill.req{background:#eef3f4;color:var(--sea)}\n.tcard.quiet{background:#fffdf9;box-shadow:0 6px 18px -14px rgba(12,59,70,.3)}\n.tcard.quiet .tcard-actions .btn{background:#fff;border:2px solid var(--sea2);color:var(--sea)}\n.tour-sub{grid-column:1/-1;display:grid;gap:18px}\n@media (min-width:760px){\n  .tour-grid{grid-template-columns:repeat(2,minmax(0,1fr))}\n  .tcard.featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}\n  .tcard.featured .tcard-media{aspect-ratio:auto;max-height:none;min-height:440px;height:100%}\n  .tcard.featured .tcard-body{padding:26px 28px;gap:14px;justify-content:center}\n  .tcard.featured .media-title b{font-size:2rem}\n  .tour-sub{grid-template-columns:repeat(2,minmax(0,1fr))}\n}\n\n/* ===== booking v2 ===== */\n.bk2{display:grid;gap:16px;position:relative}\n.bk2-main{display:grid;gap:16px;min-width:0}\n.bk2-card{background:#fff;border-radius:24px;border:1px solid rgba(227,220,205,.85);box-shadow:var(--sh);padding:16px;min-width:0}\n.bk2-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 12px}\n.bk2-h h3{margin:0;font-size:1.05rem}\n.bk2-h .step-n{font-weight:800;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);white-space:nowrap}\n\n/* steps */\n.steps{display:flex;gap:6px;margin:0 0 4px;padding:0;list-style:none}\n.steps li{flex:1;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:.82rem;color:var(--muted);min-width:0}\n.steps li i{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:.78rem;background:var(--sand2);color:var(--sea)}\n.steps li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.steps li.on{border-color:var(--coral);color:var(--ink)}\n.steps li.on i{background:var(--coral);color:#fff}\n.steps li.done i{background:#1faa59;color:#fff}\n.steps li.done{color:var(--ink)}\n\n/* departure option cards */\n#step1:not([hidden]){display:flex;flex-direction:column;gap:16px}#calCard{order:-1}\n.opts{display:grid;gap:10px}\n@media (max-width:640px){.opts{gap:8px}#opts .opt{grid-template-columns:56px minmax(0,1fr) 26px;gap:10px;padding:7px}#opts .opt .opt-img{width:56px;height:56px}#opts .opt-k,#opts .opt-s{display:none}#opts .opt-t{font-size:.86rem}#opts .opt-d{font-size:.9rem}}\n.opt{position:relative;display:grid;grid-template-columns:84px minmax(0,1fr) 28px;gap:12px;align-items:center;width:100%;padding:8px;border-radius:18px;border:2px solid var(--line);background:#fff;text-align:left;cursor:pointer;color:var(--ink);transition:border-color .18s,box-shadow .18s,transform .18s,background .18s}\n.opt:hover{border-color:#f3b6a6;transform:translateY(-1px)}\n.opt:active{transform:translateY(0) scale(.995)}\n.opt.on{border-color:var(--coral);background:#fff8f4;box-shadow:0 10px 26px -16px rgba(255,107,74,.8)}\n.opt-img{width:84px;height:84px;border-radius:13px;object-fit:cover;background:var(--sea)}\n.opt-img.ph{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#3fc1c9,#0f5563);color:#fff;font-size:1.8rem}\n.opt-body{min-width:0;display:flex;flex-direction:column;gap:2px}\n.opt-k{font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--coral)}\n.opt-t{font-family:Unbounded,sans-serif;font-weight:600;font-size:.98rem;line-height:1.2}\n.opt-d{font-weight:800;font-size:.98rem}\n.opt-s{font-size:.82rem;color:var(--muted)}\n.opt-st{align-self:flex-start;margin-top:3px;display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:.74rem;font-weight:800}\n.st-recruiting{background:#e3f7ea;color:#147a3d}\n.st-prereg{background:#fff1d2;color:#7a5200}\n.st-request{background:#eef3f4;color:var(--sea)}\n.opt-mark{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:transparent;font-weight:800;font-size:.9rem;transition:all .18s}\n.opt.on .opt-mark{background:var(--coral);border-color:var(--coral);color:#fff}\n.opt.main{background:linear-gradient(135deg,#fff6ef,#fff)}\n.opt.quiet{background:#fbfcfc}\n.opt.quiet .opt-k{color:var(--sea2)}\n.opt.free{grid-template-columns:56px minmax(0,1fr) 28px;border-style:dashed}\n.opt.free .opt-img{width:56px;height:56px;border-radius:12px}\n.opt.free.on{border-style:solid}\n\n/* calendar */\n#calCard{position:relative}\n.cal2-head{position:absolute;left:14px;right:14px;top:53px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;pointer-events:none;z-index:2}\n.cal2-head .cal2-nav{pointer-events:auto}\n.cal2-head0{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}\n.cal2-nav{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--sea);font-size:1.4rem;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,border-color .15s}\n.cal2-nav:hover:not(:disabled){background:var(--sand);border-color:#d6cbb6}\n.cal2-nav:disabled{opacity:.3;cursor:default}\n.cal2-months{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}\n.cal2-month h4{margin:4px 44px 8px;line-height:40px;text-align:center;font-family:Unbounded,sans-serif;font-weight:600;font-size:1rem;text-transform:capitalize}\n.cal2-week,.cal2-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}\n.cal2-week span{text-align:center;font-size:.74rem;font-weight:800;color:var(--muted);padding:4px 0 6px;text-transform:uppercase;letter-spacing:.04em}\n.cal2-week span.we{color:var(--coral)}\n.d2{position:relative;height:50px;border:0;background:transparent;padding:0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}\n.d2 .n{position:relative;z-index:2;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:background .15s,color .15s,box-shadow .15s}\n.d2.out{visibility:hidden}\n.d2:hover:not(:disabled):not(.out) .n{box-shadow:inset 0 0 0 2px var(--sea2)}\n.d2:focus-visible{outline:none}\n.d2:focus-visible .n{outline:3px solid var(--sun);outline-offset:1px}\n.d2.past{color:#b9c2c2;cursor:default}\n.d2.past .n{text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:#cfd6d6}\n.d2.today .n::after{content:\"\";position:absolute;left:50%;bottom:5px;width:4px;height:4px;border-radius:50%;background:currentColor;transform:translateX(-50%)}\n/* other departures: soft tint in tour colour */\n.d2.tour::before{content:\"\";position:absolute;top:50%;transform:translateY(-50%);height:42px;left:0;right:0;background:var(--tc);opacity:.16;z-index:0}\n.d2.tour.ts::before{left:calc(50% - 21px);border-radius:999px 0 0 999px}\n.d2.tour.te::before{right:calc(50% - 21px);border-radius:0 999px 999px 0}\n.d2.tour.ts.te::before{border-radius:999px}\n.d2.tour .dot{position:absolute;z-index:2;bottom:3px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--tc)}\n/* selected tour range: one solid band */\n.d2.sel::before{content:\"\";position:absolute;top:50%;transform:translateY(-50%);height:42px;left:0;right:0;background:var(--band,#ffd9cc);opacity:1;z-index:1}\n.d2.sel.ss::before{left:calc(50% - 21px);border-radius:999px 0 0 999px}\n.d2.sel.se::before{right:calc(50% - 21px);border-radius:0 999px 999px 0}\n.d2.sel.wk-s::before{border-top-left-radius:14px;border-bottom-left-radius:14px}\n.d2.sel.wk-e::before{border-top-right-radius:14px;border-bottom-right-radius:14px}\n.d2.sel .dot{display:none}\n.d2.sel.ss .n,.d2.sel.se .n{background:var(--coral);color:#fff;box-shadow:0 6px 14px -6px rgba(255,107,74,.9)}\n.d2.sel.ss.se .n{background:var(--coral)}\n.d2.hov::before{content:\"\";position:absolute;top:50%;transform:translateY(-50%);height:42px;left:0;right:0;background:#fff0ea;z-index:0}\n.d2.tour.multi::before{background:linear-gradient(135deg,var(--tc) 0 50%,var(--tc2) 50% 100%)}\n.cal2-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 2px 0;font-size:.8rem;color:var(--muted)}\n.cal2-legend i{display:inline-block;width:14px;height:14px;border-radius:5px;margin-right:6px;vertical-align:-2px}\n.cal2-legend i.band{background:#ffe3da;box-shadow:inset 0 0 0 0;position:relative}\n.cal2-hint{margin:8px 2px 0;font-size:.86rem;color:var(--muted)}\n.cal2-empty{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:var(--sand);font-size:.88rem;color:var(--ink);display:flex;gap:8px;align-items:center;flex-wrap:wrap}\n.cal2-empty{align-items:flex-start;flex-direction:column}.cal2-empty-a{display:flex;gap:8px;flex-wrap:wrap}.cal2-empty button{border:1.5px solid var(--coral);border-radius:999px;background:#fff;color:var(--coral);font-weight:800;cursor:pointer;padding:7px 14px;font-size:.84rem}\n.chooser2{margin-top:10px;padding:12px;border-radius:16px;background:var(--sand);animation:fadein .2s ease}\n.chooser2 p{margin:0 0 8px;font-weight:800;font-size:.92rem}\n.chooser2 .row{display:flex;flex-wrap:wrap;gap:8px}\n.chooser2 button{padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:700;cursor:pointer;text-align:left}\n.chooser2 button small{display:block;color:var(--muted);font-weight:600}\n@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}\n\n/* summary */\n.bk2-side{min-width:0}\n.sum{background:#fff;border-radius:24px;border:1px solid rgba(227,220,205,.85);box-shadow:var(--sh);overflow:hidden}\n.sum-media{position:relative;aspect-ratio:16/8;background:var(--sea)}\n.sum-media img{width:100%;height:100%;object-fit:cover}\n.sum-media .opt-st{position:absolute;left:12px;top:12px;margin:0;box-shadow:0 4px 12px -6px rgba(0,0,0,.4)}\n.sum-b{padding:14px 16px 16px}\n.sum-k{margin:0;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--coral)}\n.sum-t{margin:2px 0 10px;font-family:Unbounded,sans-serif;font-weight:600;font-size:1.1rem;line-height:1.25}\n.sum-rows{margin:0 0 12px;display:grid;gap:6px}\n.sum-rows div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.92rem}\n.sum-rows dt{color:var(--muted);margin:0}\n.sum-rows dd{margin:0;font-weight:800;text-align:right}\n.sum-rows div:last-child{border-bottom:0}\n.sum-note{margin:8px 0 0;font-size:.82rem;color:var(--muted);text-align:center}\n.sum-empty{padding:22px 16px;text-align:center;color:var(--muted)}\n.sum-change{display:block;margin:8px auto 0;border:0;background:none;color:var(--sea2);font-weight:800;cursor:pointer;text-decoration:underline;padding:6px}\n\n/* form step */\n.form-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}\n.form-top .back{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.2rem;cursor:pointer;color:var(--sea)}\n.form-top h3{margin:0}\n.mini-pick{display:flex;gap:10px;align-items:center;padding:10px;border-radius:16px;background:var(--foam);border:1px solid #c9eeef;margin:0 0 14px}\n.mini-pick img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:0 0 auto}\n.mini-pick b{display:block;font-size:.95rem}\n.mini-pick span{font-size:.86rem;color:var(--muted)}\n.mini-pick button{margin-left:auto;border:0;background:none;color:var(--sea2);font-weight:800;cursor:pointer;text-decoration:underline}\n.interest{margin:0 0 12px}\n.interest>span{display:block;font-weight:800;font-size:.86rem;margin:0 0 6px}\n.interest.bad .tourpick button{border-color:#e7a397}\n\n/* done */\n.done2{max-width:640px;margin:0 auto;text-align:center}\n.done2 .ico{width:72px;height:72px;border-radius:50%;margin:4px auto 12px;display:flex;align-items:center;justify-content:center;font-size:2.1rem;background:#e3f7ea;color:#147a3d}\n.done2 h3{font-size:1.25rem}\n\n/* sticky mobile bar */\n.mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;gap:10px;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -10px 30px -18px rgba(12,59,70,.45);transform:translateY(110%);transition:transform .25s ease}\n.mbar.show{transform:none}\n.mbar-t{min-width:0;flex:1}\n.mbar-t b{display:block;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.mbar-t span{display:block;font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.mbar .btn{flex:0 0 auto;min-height:46px;padding:10px 16px}\n\n@media (max-width:899px){\n  .bk2-side{display:none}\n  .mbar{display:flex}\n  body.has-mbar{padding-bottom:84px}\n  .steps li .long{display:none}\n}\n@media (min-width:900px){\n  .steps li .short{display:none}\n  .bk2{grid-template-columns:minmax(0,1fr) 340px;align-items:start;gap:20px}\n  .bk2-side{position:sticky;top:84px}\n  #calCard .cal2-head{top:57px}\n  .cal2-months.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}\n  .opts{grid-template-columns:repeat(2,minmax(0,1fr))}\n  .opt.main{grid-column:1/-1;grid-template-columns:132px minmax(0,1fr) 28px}\n  .opt.main .opt-img{width:132px;height:104px}\n  .opt.main .opt-t{font-size:1.15rem}\n  .bk2-card{padding:20px 22px}\n}\n@media (prefers-reduced-motion:reduce){.mbar,.opt,.d2 .n{transition:none}}\n\n/* ===== \u043f\u0440\u0435\u0434\u0437\u0430\u043f\u0438\u0441\u044c: \u0434\u0430\u0442\u044b \u043e\u0440\u0438\u0435\u043d\u0442\u0438\u0440\u043e\u0432\u043e\u0447\u043d\u044b\u0435 (22.12, \u0434\u043e\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u0435 \u041d\u0438\u043a\u0438\u0442\u044b) ===== */\n.dpill.pre{background:#fffaf0;color:#7a5200;border:1.5px dashed #c9972b;flex-wrap:wrap;row-gap:1px}\n.dpill.pre .dl{text-decoration:underline dashed #c9972b;text-underline-offset:3px;text-decoration-thickness:1.5px}\n.dpill.pre small{color:#9a6a08}\n.dpill.pre em.ap{flex-basis:100%;font-style:normal;font-weight:700;font-size:.74rem;color:#9a6a08;text-align:left}\n.dpill.conf{background:#e3f7ea;color:#147a3d}\n.dpill.conf small{color:#147a3d}\n.badge.conf{background:#e3f7ea;color:#147a3d}\n.st-confirmed{background:#e3f7ea;color:#147a3d}\n.d2.tour.approx::before{opacity:1;background-color:transparent;background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--tc) 34%,transparent) 0 3px,color-mix(in srgb,var(--tc) 10%,transparent) 3px 7px)}\n.d2.tour.approx::after{content:\"\";position:absolute;top:50%;transform:translateY(-50%);height:42px;left:0;right:0;z-index:0;pointer-events:none;border-top:2px dashed var(--tc);border-bottom:2px dashed var(--tc);opacity:.85;box-sizing:border-box}\n.d2.tour.approx.ts::after{left:calc(50% - 21px);border-left:2px dashed var(--tc);border-radius:999px 0 0 999px}\n.d2.tour.approx.te::after{right:calc(50% - 21px);border-right:2px dashed var(--tc);border-radius:0 999px 999px 0}\n.d2.tour.approx.ts.te::after{border-radius:999px}\n.d2.tour.approx .dot{background:transparent;border:1.5px solid var(--tc);width:6px;height:6px;box-sizing:border-box}\n.d2.selpre.sel::before{background:repeating-linear-gradient(135deg,#ffe0d6 0 4px,#fff1ec 4px 8px)}\n.cal2-legend i.approx,.legend i.approx{background:repeating-linear-gradient(135deg,rgba(90,110,115,.55) 0 2px,rgba(90,110,115,.12) 2px 5px);border:1.5px dashed #6b7f84;box-sizing:border-box}\n.cal2-legend i.tc{opacity:.4}\n.cal2-legend i.approx.und{background:#fff;border-style:dashed}\n.cal2-undated{display:flex;flex-direction:column;gap:6px;margin-top:10px}\n.cal2-undated .und{display:grid;grid-template-columns:8px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;text-align:left;border:1.5px dashed var(--c);background:#fff;border-radius:14px;padding:8px 12px;cursor:pointer;font:inherit;color:var(--ink)}\n.cal2-undated .und:hover,.cal2-undated .und.on{background:#f6f5fd}\n.cal2-undated .und.on{box-shadow:inset 0 0 0 1px var(--c)}\n.cal2-undated .und i{width:8px;height:32px;border-radius:6px;background:repeating-linear-gradient(180deg,var(--c) 0 4px,transparent 4px 7px)}\n.cal2-undated .und span{display:flex;flex-direction:column;min-width:0}\n.cal2-undated .und b{font-size:.92rem}\n.cal2-undated .und small{font-size:.78rem;color:var(--muted);font-weight:700}\n.cal2-undated .und em{font-style:normal;font-size:.74rem;font-weight:800;padding:4px 9px;border-radius:999px;background:#fff1d2;color:#7a5200;white-space:nowrap}\n/* \u0444\u043e\u0440\u043c\u0430 \u043f\u0440\u0435\u0434\u0437\u0430\u043f\u0438\u0441\u0438 */\n.prebox{margin:0 0 12px}\n.pre-expl{margin:0 0 10px;padding:10px 12px;border-radius:14px;background:#fff6e3;border:1.5px dashed #d9ab45;color:#6b4a00;font-size:.9rem;line-height:1.35}\n.pref{display:flex;flex-wrap:wrap;gap:6px}\n.pref button{flex:1 1 auto;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;font:inherit;font-weight:700;font-size:.88rem;color:var(--ink);cursor:pointer}\n.pref button:hover{border-color:#d6cbb6}\n.pref button.on{border-color:var(--sea);background:var(--foam);box-shadow:inset 0 0 0 1px var(--sea)}\n.pref button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}\n.pref-wrap.bad .pref button{border-color:#e7a397}\n.own-dates{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}\n.own-dates .fld{margin:0}\n.fld input[type=date]{width:100%;min-height:48px;border-radius:14px;border:2px solid var(--line);padding:10px 12px;font:inherit;background:#fff;color:var(--ink);box-sizing:border-box}\n.fld input[type=date].bad{border-color:#d9402b}\n@media (max-width:420px){.own-dates{grid-template-columns:1fr}}\n/* \u0441\u0442\u0440\u043e\u043a\u0430 \u00ab\u0424\u0435\u0432\u0440\u0430\u043b\u044c, \u0434\u0430\u0442\u044b \u043e\u0442\u043a\u0440\u044b\u0442\u044b\u0435\u00bb \u2014 \u0432\u0441\u0435\u0433\u0434\u0430 \u043f\u043e\u0434 \u0441\u0432\u043e\u0438\u043c \u043c\u0435\u0441\u044f\u0446\u0435\u043c, \u043d\u0430 \u0432\u0441\u044e \u0448\u0438\u0440\u0438\u043d\u0443 */\n.cal2-month{display:flex;flex-direction:column}\n.cal2-month .cal2-undated{order:2}\n\n/* ===== 23.12: \u00ab\u0410\u043a\u0442\u0438\u0432\u043d\u044b\u0435 \u0442\u0443\u0440\u044b\u00bb \u2014 4 \u043e\u0434\u0438\u043d\u0430\u043a\u043e\u0432\u044b\u0435 \u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0438 (\u043c\u0435\u0434\u0438\u0430 \u0441\u0432\u0435\u0440\u0445\u0443, \u0442\u0435\u043a\u0441\u0442 \u0441\u043d\u0438\u0437\u0443) ===== */\n.tour-grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:start}\n.tour-grid .tcard,.tour-grid .tcard.featured{grid-column:auto;display:flex;flex-direction:column;height:100%}\n.tour-grid .tcard-media,.tour-grid .tcard.featured .tcard-media{aspect-ratio:4/5;max-height:none;min-height:0;height:auto}\n.tour-grid .tcard-body,.tour-grid .tcard.featured .tcard-body{padding:14px 16px 14px;gap:10px;justify-content:flex-start}\n.tour-grid .media-title b,.tour-grid .tcard.featured .media-title b{font-size:1.3rem}\n.tour-grid .hl li,.tour-grid .tcard.featured .hl li{font-size:.92rem}\n.tour-grid .tcard-actions{margin-top:auto;padding-top:4px}\n.tour-grid .tcard-actions .btn,.tour-grid .tcard.featured .tcard-actions .btn{min-height:48px;font-size:.92rem}\n.tour-grid .tcard-media .cover{width:100%;height:100%;object-fit:cover;display:block}\n.tour-grid .tcard[data-tour=\"hanoi\"] .cover{object-position:55% 50%}\n.tour-grid .tcard[data-tour=\"ski\"] .cover{object-position:50% 45%}\n.tour-grid .tcard.featured{border:2px solid rgba(255,107,74,.55)}\n@media (min-width:640px){.tour-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}\n@media (min-width:1180px){.tour-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}\n@media (min-width:1180px) and (max-width:1339px){.tour-grid .media-title b,.tour-grid .tcard.featured .media-title b{font-size:1.15rem}.tour-grid .tcard-body{padding:12px 13px 12px}.tour-grid .dpill{font-size:.8rem;padding:5px 8px}}\n/* 23.12: \u0448\u0438\u0440\u0435 \u043a\u043e\u043d\u0442\u0435\u0439\u043d\u0435\u0440 \u00ab\u0410\u043a\u0442\u0438\u0432\u043d\u044b\u0445 \u0442\u0443\u0440\u043e\u0432\u00bb, \u043c\u0435\u0434\u0438\u0430 4:3, \u043f\u043b\u0430\u0448\u043a\u0438 \u0434\u0430\u0442 \u0441\u0442\u043e\u043b\u0431\u0438\u043a\u043e\u043c */\n#active-tours .wrap{max-width:1320px}\n.tour-grid .tcard-media,.tour-grid .tcard.featured .tcard-media{aspect-ratio:4/3}\n.tour-grid .dates{flex-direction:column;align-items:stretch}\n.tour-grid .dpill{justify-content:flex-start;width:100%}\n.tour-grid .tcard-actions{flex-direction:column}\n.tour-grid .tcard-actions .btn{width:100%}\n" + '</style>' + "<!-- ===== ИДЁТ НАБОР ===== -->\n<section class=\"section active\" id=\"active-tours\">\n  <div class=\"wrap\">\n    <p class=\"kicker\">Идёт набор</p>\n    <h2>Активные туры</h2>\n    <p class=\"lead\">Едем вместе небольшой компанией, всё организуем сами. Выберите тур и забронируйте место предварительно — без оплаты.</p>\n    <div class=\"tour-grid\" id=\"tourGrid\"></div>\n  </div>\n</section>\n\n<!-- ===== КАЛЕНДАРЬ И ПРЕДБРОНЬ ===== -->\n<section class=\"section cal-sec\" id=\"tour-calendar\">\n  <div class=\"wrap\">\n    <p class=\"kicker\">Предварительная бронь</p>\n    <h2>Выберите заезд и оставьте контакт</h2>\n    <p class=\"lead\">Три коротких шага, без оплаты. Нажмите на цветные даты в календаре или выберите заезд из списка.</p>\n    <ol class=\"steps\" id=\"steps\" aria-label=\"Шаги бронирования\">\n      <li data-step-i=\"1\" class=\"on\"><i>1</i><span><span class=\"long\">Тур и даты</span><span class=\"short\">Даты</span></span></li>\n      <li data-step-i=\"2\"><i>2</i><span><span class=\"long\">Контакты</span><span class=\"short\">Контакт</span></span></li>\n      <li data-step-i=\"3\"><i>3</i><span><span class=\"long\">Готово</span><span class=\"short\">Готово</span></span></li>\n    </ol>\n    <div class=\"bk2\" id=\"bk2\">\n      <div class=\"bk2-main\">\n        <!-- шаг 1 -->\n        <div id=\"step1\">\n          <div class=\"bk2-card\">\n            <div class=\"bk2-h\"><h3>Заезды</h3><span class=\"step-n\">Шаг 1 из 2</span></div>\n            <div class=\"opts\" id=\"opts\" role=\"radiogroup\" aria-label=\"Выбор заезда\"></div>\n          </div>\n          <div class=\"bk2-card\" id=\"calCard\">\n            <div class=\"bk2-h\"><h3 id=\"calHead\">Календарь</h3><span class=\"step-n\" id=\"calMode\"></span></div>\n            <div class=\"cal2-head\">\n              <button type=\"button\" class=\"cal2-nav\" id=\"calPrev\" aria-label=\"Предыдущий месяц\">‹</button>\n              <span class=\"muted small\" id=\"calRange\" aria-live=\"polite\"></span>\n              <button type=\"button\" class=\"cal2-nav\" id=\"calNext\" aria-label=\"Следующий месяц\">›</button>\n            </div>\n            <div class=\"cal2-months\" id=\"calMonths\"></div>\n            <div class=\"chooser2\" id=\"chooser\" hidden></div>\n            <p class=\"cal2-empty\" id=\"calEmpty\" hidden></p>\n            <div class=\"cal2-legend\" id=\"calLegend\"></div>\n            <p class=\"cal2-hint\" id=\"calHint\"></p>\n          </div>\n        </div>\n        <!-- шаг 2 -->\n        <div class=\"bk2-card\" id=\"step2\" hidden>\n          <div class=\"form-top\"><button type=\"button\" class=\"back\" id=\"backTo1\" aria-label=\"Назад к выбору дат\">←</button><h3>Кто едет и как с вами связаться</h3></div>\n          <div class=\"mini-pick\" id=\"miniPick\"></div>\n          <form id=\"bkForm\" novalidate>\n              <input type=\"text\" id=\"fWebsite\" name=\"website\" tabindex=\"-1\" autocomplete=\"off\" aria-hidden=\"true\" style=\"position:absolute;left:-9999px;width:1px;height:1px;opacity:0\">\n            <div class=\"interest\" id=\"freeTourWrap\" hidden>\n              <span>Какое направление вас интересует?</span>\n              <div class=\"tourpick\" id=\"tourPick\"></div>\n            </div>\n            <div class=\"prebox\" id=\"preWrap\" hidden>\n              <p class=\"pre-expl\"><b>Предзапись.</b> Окончательные даты выберем, когда наберётся группа.</p>\n              <div class=\"interest pref-wrap\" id=\"resortWrap\" hidden>\n                <span id=\"resortLbl\">Куда хотите поехать?</span>\n                <div class=\"pref\" id=\"resortPick\" role=\"radiogroup\" aria-labelledby=\"resortLbl\">\n                  <button type=\"button\" data-resort=\"polyana\" role=\"radio\" aria-checked=\"false\">Поляна</button>\n                  <button type=\"button\" data-resort=\"sheregesh\" role=\"radio\" aria-checked=\"false\">Шерегеш</button>\n                  <button type=\"button\" data-resort=\"any\" role=\"radio\" aria-checked=\"false\">Всё равно</button>\n                </div>\n              </div>\n              <div class=\"interest pref-wrap\" id=\"prefWrap\">\n                <span id=\"prefLbl\">Какие даты вам удобны?</span>\n                <div class=\"pref\" id=\"prefPick\" role=\"radiogroup\" aria-labelledby=\"prefLbl\">\n                  <button type=\"button\" data-pref=\"ok\" role=\"radio\" aria-checked=\"false\" id=\"prefOk\">Предложенные даты подходят</button>\n                  <button type=\"button\" data-pref=\"shift\" role=\"radio\" aria-checked=\"false\">Могу со сдвигом</button>\n                  <button type=\"button\" data-pref=\"own\" role=\"radio\" aria-checked=\"false\">Свои даты</button>\n                </div>\n                <div class=\"own-dates\" id=\"ownDates\" hidden>\n                  <label class=\"fld\"><span>С</span><input type=\"date\" id=\"fFrom\"></label>\n                  <label class=\"fld\"><span>По</span><input type=\"date\" id=\"fTo\"></label>\n                </div>\n              </div>\n            </div>\n            <div class=\"counts\">\n              <div class=\"fld\"><span>Взрослые</span><div class=\"step\"><button type=\"button\" data-step=\"adults\" data-d=\"-1\" aria-label=\"Меньше взрослых\">−</button><div class=\"mid\"><output id=\"cAdults\">2</output></div><button type=\"button\" data-step=\"adults\" data-d=\"1\" aria-label=\"Больше взрослых\">+</button></div></div>\n              <div class=\"fld\"><span>Дети</span><div class=\"step\"><button type=\"button\" data-step=\"children\" data-d=\"-1\" aria-label=\"Меньше детей\">−</button><div class=\"mid\"><output id=\"cChildren\">0</output></div><button type=\"button\" data-step=\"children\" data-d=\"1\" aria-label=\"Больше детей\">+</button></div></div>\n            </div>\n            <label class=\"fld\"><span>Ваше имя</span><input type=\"text\" id=\"fName\" autocomplete=\"name\" placeholder=\"Как к вам обращаться\"></label>\n            <div class=\"fld\"><span>Как с вами связаться</span>\n              <div class=\"seg\" id=\"chanSeg\" role=\"radiogroup\" aria-label=\"Способ связи\">\n                <button type=\"button\" data-chan=\"telegram\" class=\"on\" role=\"radio\" aria-checked=\"true\">Telegram</button>\n                <button type=\"button\" data-chan=\"whatsapp\" role=\"radio\" aria-checked=\"false\">WhatsApp</button>\n                <button type=\"button\" data-chan=\"phone\" role=\"radio\" aria-checked=\"false\">Телефон</button>\n              </div>\n            </div>\n            <label class=\"fld\"><input type=\"text\" id=\"fContact\" placeholder=\"@username в Telegram\" aria-label=\"Контакт\"></label>\n            <label class=\"check\"><input type=\"checkbox\" id=\"fConsent\"><span>Даю <a href=\"https://mahnuli.com/consent.html\" target=\"_blank\" rel=\"noopener\">согласие на обработку персональных данных</a> и принимаю <a href=\"https://mahnuli.com/privacy.html\" target=\"_blank\" rel=\"noopener\">политику</a></span></label>\n            <p class=\"err\" id=\"fErr\" role=\"alert\" hidden></p>\n            <button type=\"submit\" class=\"btn primary big block\" id=\"bkSubmit\">Забронировать предварительно</button>\n            <p class=\"note-pre\">Предварительная бронь, без оплаты. Заявка придёт нам в Telegram, мы свяжемся с вами.</p>\n          </form>\n        </div>\n        <!-- шаг 3 -->\n        <div class=\"bk2-card\" id=\"step3\" hidden aria-live=\"polite\">\n          <div class=\"done2 done\">\n            <div class=\"ico\" aria-hidden=\"true\">✓</div>\n            <h3 id=\"doneH\">Заявка отправлена!</h3>\n            <p class=\"demo-note\" id=\"doneNote\">Спасибо! Мы получили вашу заявку и скоро свяжемся с вами.</p>\n            <pre class=\"summary\" id=\"doneSummary\"></pre>\n            <a class=\"btn tg big block\" id=\"doneTg\" target=\"_blank\" rel=\"noopener\">Написать Никите в Telegram</a>\n            <a class=\"btn wa block\" id=\"doneWa\" target=\"_blank\" rel=\"noopener\">Отправить в WhatsApp</a>\n            <button type=\"button\" class=\"btn ghost block\" id=\"doneAgain\">Выбрать другой заезд</button>\n            <p class=\"note-pre\">Это предварительная бронь, без оплаты.</p>\n          </div>\n        </div>\n      </div>\n      <aside class=\"bk2-side\" aria-label=\"Ваш выбор\">\n        <div class=\"sum\" id=\"sumPanel\"></div>\n      </aside>\n    </div>\n    <p class=\"disc\" style=\"margin-top:14px\">Город вылета по умолчанию — Нячанг; пересчитаем перелёт из любой страны и города. Даты можно пересмотреть под ваш отпуск. Организатор оставляет за собой право менять отели на равноценные и корректировать программу в случае форс-мажора.</p>\n  </div>\n</section>\n\n\n<div class=\"mbar\" id=\"mbar\" aria-live=\"polite\">\n  <div class=\"mbar-t\"><b id=\"mbarT\"></b><span id=\"mbarS\"></span></div>\n  <button type=\"button\" class=\"btn primary\" id=\"mbarBtn\">Продолжить</button>\n</div>\n<div class=\"lb\" id=\"lb\" hidden role=\"dialog\" aria-modal=\"true\" aria-label=\"Видео тура\">\n  <button type=\"button\" class=\"x\" id=\"lbClose\" aria-label=\"Закрыть видео\">×</button>\n  <video id=\"lbVideo\" controls playsinline preload=\"none\"></video>\n</div>\n";
+  
+/* =====================================================================
+   ДАННЫЕ ТУРОВ — правьте только этот блок.
+   Программа Ханоя добавлена 23.12 из hanoi-ninhbinh-halong-program.html (без цены и названий отелей).
+   Цен здесь не пишем.
+   ===================================================================== */
+/* ===== ЛЕГКО МЕНЯЕМЫЕ ДАТЫ =====
+   Красная Поляна, январь 2027: подтверждена, едем. Никита подтвердил 22.12: даты точные, поездка подтверждена;
+   Даты 3–10 января 2027. Чтобы поменять их, измените только две строки ниже. */
+var POLYANA_JAN_START = "2027-01-03";
+var POLYANA_JAN_END   = "2027-01-10";
+function mbcLabel(a, b) {
+  var MG = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  var x = a.split('-').map(Number), y = b.split('-').map(Number);
+  if (x[1] === y[1]) return x[2] + '–' + y[2] + ' ' + MG[x[1] - 1] + ' ' + x[0];
+  return x[2] + ' ' + MG[x[1] - 1] + ' – ' + y[2] + ' ' + MG[y[1] - 1] + ' ' + y[0];
+}
+
+window.HOME_TOURS = {
+  forceMajeure: "Организатор оставляет за собой право менять отели на равноценные и корректировать программу в случае форс-мажора.",
+  // Порядок туров в блоке «Активные туры»: первый тур — главный.
+  tours: [
+  {
+    id: "thailand", title: "Таиланд", full: "Семейный тур в Таиланд", kicker: "Таиланд · семейный тур · 6 дней",
+    color: "#ff6b4a", status: "recruiting", badge: "Идёт набор", featured: true,
+    video: { loop: "", full: "videos/thailand-full.mp4", poster: "" }, thumb: "images/dest-thailand.webp", cover: "images/cover-thailand.jpg",
+    departures: ["th-2027-01a", "th-2027-01b"],
+    highlights: ["Жирафы и капибары с рук в зоопарке Кхао Кхео", "Аквапарк Ramayana — 21 горка", "Зиплайн над джунглями и свой закатный катамаран"],
+    who: "для семей с детьми · мини-группа 3–5 семей · 1 номер на семью",
+    cta: "Забронировать предварительно",
+    programReady: true,
+    program: [
+      { d: "День 1 · Бангкок", t: "Огни Чао Прайи и круиз-ужин под небоскрёбами", x: "Прямой перелёт из Нячанга, заселение в отель 4★. Вечером круиз-ужин с шоу по реке Чао Прайя." },
+      { d: "День 2 · Бангкок", t: "Приватные лонгтейлы: старый Бангкок без толп", x: "Каналы Бангкока и Ват Арун на приватных лодках, обед с видом на город. Свободный вечер." },
+      { d: "День 3 · Бангкок → Паттайя", t: "Жирафы, бегемоты и капибары на расстоянии вытянутой руки", x: "Открытый зоопарк Кхао Кхео на гольф-карах. Переезд в Паттайю, отель 5★ у моря." },
+      { d: "День 4 · Паттайя", t: "Аквапарк Ramayana", x: "21 горка, ленивая река, бассейн с волнами и детские зоны. Свободный вечер." },
+      { d: "День 5 · Паттайя", t: "Зиплайн над джунглями + свой закатный катамаран", x: "Утром зиплайн, днём приватный закатный катамаран со снорклингом и прощальным ужином." },
+      { d: "День 6 · Возвращение", t: "Завтрак у моря и прямой рейс домой", x: "Завтрак, трансфер в аэропорт и прямой рейс в Нячанг." }
+    ],
+    programNote: "Не только из Нячанга: пересчитаем перелёт из любой страны и города, даты можно пересмотреть."
+  },
+  {
+    id: "ski", title: "Красная Поляна", full: "Лыжный тур в Красную Поляну", kicker: "Россия · лыжный тур · 7 дней",
+    color: "#3f7fa6", status: "confirmed", badge: "Подтверждена · едем",
+    video: { loop: "", full: "videos/polyana-full.mp4", poster: "" }, cover: "images/cover-polyana.jpg",
+    departures: ["ski-2027-01"],
+    highlights: ["4 дня на «Розе Хутор», +2 часа тренировок с тренером каждое утро", "День фрирайда: обкатываем пухляк", "Отель в Эсто-Садке с завтраком и сушкой снаряги, вечером баня"],
+    who: "уверенно катающимся, компаниям и новичкам: им можно добавить тренировок с тренером",
+    cta: "Забронировать предварительно",
+    programReady: true,
+    program: [
+      { d: "День 1", t: "Прилёт", x: "Прилетаем в Сочи, встречаемся в аэропорту и едем в Эсто-Садок. Заселение в отель с завтраком и сушкой снаряги." },
+      { d: "Дни катания", t: "«Роза Хутор»", x: "Каждое утро +2 часа с тренером, чтобы прокачать технику, потом катание на «Розе Хутор»." },
+      { d: "День 5", t: "Фрирайд", x: "День фрирайда с гидом: обкатываем пухляк." },
+      { d: "Вечера", t: "Отдых после склона", x: "Баня, стендап Бебуришвили в RED ARENA, «Чё? Горы!», ужины в ресторанах Поляны." },
+      { d: "Последний день", t: "Выезд", x: "Спокойное утро и дорога в аэропорт." }
+    ],
+    programNote: "Перелёт и прокат снаряжения — отдельно."
+  },
+  {
+    id: "hanoi", title: "Ханой – Ниньбинь – Халонг", full: "Ханой – Ниньбинь – Халонг", kicker: "Северный Вьетнам · 7 дней / 6 ночей",
+    color: "#1a9b8e", status: "prereg", badge: "Предзапись",
+    video: null, image: "images/halong-800.webp", cover: "images/cover-hanoi.jpg",
+    departures: ["hn-2027-01", "hn-2027-02"],
+    highlights: ["Ханой 2 ночи · Ниньбинь 2 ночи · Халонг 2 ночи", "Отели с завтраками, приватные трансферы"],
+    who: "мини-группа · вылет из Нячанга или любого города",
+    programReady: true,
+    program: [
+      { d: "День 1 · Нячанг → Ханой", t: "Старый квартал на велорикшах и ужин на колониальной вилле", x: "Прямой перелёт из Нячанга, встреча в Ханое, заселение в отель в центре (2 ночи с завтраками). Велорикши по Старому кварталу, Красный мост и храм Нгок Шон, дегустация яичного кофе. Приветственный ужин всей компанией." },
+      { d: "День 2 · Ханой", t: "Тысячелетний Ханой с русским гидом и грандиозное шоу на воде", x: "Приватный русскоязычный гид: Храм Литературы, пагода Чан Куок и музей Хоа Ло. Обед в центре. Вечером водное шоу The Quintessence of Tonkin (билеты Gold)." },
+      { d: "День 3 · Ханой → Ниньбинь", t: "Изумрудные пещеры Чангана, закат на горе Муа и утка в Тамкоке", x: "Переезд в Ниньбинь, прогулка на лодках по пещерам Чангана, обед у причала. Заселение в отель в Тамкоке (2 ночи с завтраками). Подъём на гору Муа (~500 ступеней) к каменному дракону на закате. Ужин с фирменной уткой и хрустящим рисом." },
+      { d: "День 4 · Ниньбинь", t: "Байдинь, пагода в скале Битьдонг и вечер по погоде", x: "Комплекс Байдинь на электрокарах с местным гидом, обед. Пещерная пагода Битьдонг. Вечером по погоде: долина птиц Тхунгням на закате (по желанию) или Старая улица Хоалы." },
+      { d: "День 5 · Ниньбинь → Халонг", t: "Панорама бухты с высоты и закатный ужин у моря", x: "Переезд в Халонг, заселение в отель рядом с круизным портом (2 ночи с завтраками). Канатная дорога Королевы, холм Бадео и колесо Sun Wheel. Закатный ужин с морепродуктами и видом на бухту." },
+      { d: "День 6 · Бухта Халонг (ЮНЕСКО)", t: "Полный день на 5★ лайнере среди изумрудных островов", x: "Дневной 5★ круиз: пещера Шунгшот, купание и смотровая 360° на острове Титов, буфет на борту, бамбуковая лодка в лагуне пещеры Луон (по желанию каяк). Свободный вечер." },
+      { d: "День 7 · Халонг → Хайфон → Нячанг", t: "Неспешный завтрак у залива и вылет домой через Хайфон", x: "Спокойный завтрак, приватный трансфер в аэропорт Хайфона (~1 час), прямой рейс в Камрань и трансфер до Нячанга." }
+    ],
+    programNote: "Включено: перелёты, отели с завтраками, трансферы, гид, экскурсии по программе, 4 обеда и 3 ужина. Стоимость — пиши в директ."
+  },
+  {
+    id: "ski-feb", title: "Поляна или Шерегеш", full: "Горнолыжка в феврале: Поляна или Шерегеш", kicker: "Горнолыжка · февраль 2027",
+    color: "#6c63c9", status: "prereg", badge: "Предзапись", quiet: true,
+    video: null, image: "images/card-sochi.webp", cover: "images/card-sochi.webp",
+    departures: ["skifeb-2027-02"],
+    highlights: ["Горнолыжный тур в феврале 2027", "Куда едем — Поляна или Шерегеш — решим вместе с группой"],
+    who: "для тех, кто хочет кататься в феврале",
+    cta: "Предзаписаться",
+    programReady: false,
+    programSoonText: "Программу готовим.",
+    program: [],
+    programNote: ""
+  }
+  ],
+  departures: [
+    { id: "th-2027-01a", tourId: "thailand", start: "2027-01-07", end: "2027-01-12", label: "7–12 января 2027", status: "recruiting" },
+    { id: "hn-2027-01", tourId: "hanoi", start: "2027-01-21", end: "2027-01-27", label: "21–27 января 2027", status: "prereg" },
+    { id: "th-2027-01b", tourId: "thailand", start: "2027-01-27", end: "2027-02-01", label: "27 января – 1 февраля 2027", status: "prereg" },
+    { id: "hn-2027-02", tourId: "hanoi", start: "2027-02-12", end: "2027-02-18", label: "12–18 февраля 2027", status: "prereg" },
+    { id: "ski-2027-01", tourId: "ski", start: POLYANA_JAN_START, end: POLYANA_JAN_END, label: mbcLabel(POLYANA_JAN_START, POLYANA_JAN_END), status: "confirmed" },
+    // без конкретных чисел: в сетке дней не закрашивается, показывается строкой «Февраль, даты открытые»
+    { id: "skifeb-2027-02", tourId: "ski-feb", undated: true, month: "2027-02", label: "Февраль, даты открытые", status: "prereg" }
+  ],
+  // Заезд, выбранный по умолчанию в календаре и форме
+  defaultDeparture: "th-2027-01a",
+  places: [
+    { id: "nhatrang", title: "Нячанг", kicker: "Вьетнам · вся страна", text: "Живём здесь и собираем маршруты по всей стране", img: "images/card-nhatrang.webp" },
+    { id: "dalat", title: "Далат", kicker: "Вьетнам · 3,5 часа от Нячанга", text: "Прохладные горы: кофе, водопады, сосны", img: "images/dalat-800.webp" },
+    { id: "bali", title: "Бали", kicker: "Индонезия · Нуса Пенида", text: "Личный тур или вместе с нами · Келингкинг снимали в нашей поездке", img: "images/card-bali.webp" },
+    { id: "thailand-personal", title: "Таиланд", kicker: "Таиланд · личный тур", text: "Соберём ваш личный тур или отправимся вместе: ретрит или семейное путешествие", img: "images/dest-thailand.webp" },
+    { id: "cambodia", title: "Камбоджа", kicker: "Ангкор-Ват · 2–3 дня", text: "Лучше всего сочетается с Вьетнамом", img: "images/angkor-800.webp" }
+  ],
+  combos: ["Вьетнам + Камбоджа: Сайгон → Пномпень → Сиемреап, 3–4 дня", "Вьетнам + Таиланд: весь Вьетнам и весь Таиланд, прямые рейсы", "Зимовка + Бали: месяц в Нячанге, затем 10 дней на Бали", "Вьетнам: Фукуок, Дананг и Хойан, Муйне, Сайгон, Ханой и Халонг"]
+};
+
+  (function (R) {
+  var D = window.HOME_TOURS;
+  var TG = 'https://t.me/nikstaran', WA = 'https://wa.me/79643426967';
+  var STATUS = { recruiting: 'Идёт набор', confirmed: 'Подтверждена · едем', prereg: 'Предзапись', soon: 'Программа скоро', request: 'Даты по запросу' };
+  var MONTHS = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+  var MG = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  var WD = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+  var tours = {}; D.tours.forEach(function (t) { tours[t.id] = t; });
+  var deps = {}; D.departures.forEach(function (d) { deps[d.id] = d; });
+  var datedDeps = D.departures.filter(isDated);
+  var undatedDeps = D.departures.filter(function (d) { return d.undated; });
+  function undatedInMonth(dt) { var k = monthKey(dt); return undatedDeps.filter(function (d) { return d.month === k; }); }
+  var places = {}; D.places.forEach(function (p) { places[p.id] = p; });
+  var DEFAULT_DEP = D.defaultDeparture || D.departures[0].id;
+
+  function $(s, r) { return (r || R).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || R).querySelectorAll(s)); }
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parseISO(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function todayISO() { return iso(new Date()); }
+  function fmtRange(a, b) {
+    var x = parseISO(a), y = parseISO(b);
+    if (a === b) return x.getDate() + ' ' + MG[x.getMonth()] + ' ' + x.getFullYear();
+    if (x.getMonth() === y.getMonth() && x.getFullYear() === y.getFullYear()) return x.getDate() + '–' + y.getDate() + ' ' + MG[x.getMonth()] + ' ' + x.getFullYear();
+    return x.getDate() + ' ' + MG[x.getMonth()] + ' – ' + y.getDate() + ' ' + MG[y.getMonth()] + ' ' + y.getFullYear();
+  }
+  function nights(a, b) { return Math.round((parseISO(b) - parseISO(a)) / 86400000); }
+  function plural(n, a, b, c) { var x = n % 100, y = x % 10; if (x > 10 && x < 20) return c; if (y === 1) return a; if (y > 1 && y < 5) return b; return c; }
+  function nightsTxt(a, b) { var n = nights(a, b); return n + ' ' + plural(n, 'ночь', 'ночи', 'ночей'); }
+  function tourImg(t) { return t.cover ? t.cover : t.thumb ? t.thumb : t.video ? t.video.poster : t.image; }
+  function monthIndex(d) { return d.getFullYear() * 12 + d.getMonth(); }
+  function isPre(d) { return d && d.status === 'prereg'; }
+  function isDated(d) { return d && !d.undated && d.start && d.end; }
+  function monthKey(dt) { return dt.getFullYear() + '-' + pad(dt.getMonth() + 1); }
+  function approxLegend() { return '<span><i class="approx"></i>предзапись — даты ориентировочные</span>'; }
+  function isDesktop() { return window.matchMedia('(min-width:900px)').matches; }
+
+  /* ---------- карточки туров ---------- */
+  function depPill(id) {
+    var d = deps[id];
+    if (d.undated) return '<button type="button" class="dpill pre undated" data-book-dep="' + id + '"><span class="dl">' + esc(d.label) + '</span> <small>· предзапись</small><em class="ap">даты ориентировочные</em></button>';
+    if (d.status === 'confirmed') return '<button type="button" class="dpill conf" data-book-dep="' + id + '">' + esc(d.label) + ' <small>· подтверждена, едем</small></button>';
+    if (isPre(d)) return '<button type="button" class="dpill pre" data-book-dep="' + id + '"><span class="dl">' + esc(d.label) + '</span> <small>· предзапись</small><em class="ap">даты ориентировочные</em></button>';
+    return '<button type="button" class="dpill" data-book-dep="' + id + '">' + esc(d.label) + ' <small>· идёт набор</small></button>';
+  }
+  function renderCards() {
+    var main = [];
+    D.tours.forEach(function (t, i) {
+      var cover = t.cover || (t.video ? t.video.poster : t.image);
+      var media = '<img class="cover" src="' + esc(cover) + '" alt="' + esc(t.full) + '" loading="lazy">' +
+        (t.video ? '<button type="button" class="play" data-full="' + esc(t.video.full) + '" data-poster="' + esc(cover) + '">▶ Видео со звуком</button>' : '');
+      var prog;
+      if (t.programReady && t.program && t.program.length) {
+        prog = '<details class="prog"><summary>Подробнее · программа по дням</summary><ul class="days">' + t.program.map(function (p) {
+          return '<li><b>' + esc(p.d) + ' · <em>' + esc(p.t) + '</em></b><span>' + esc(p.x) + '</span></li>';
+        }).join('') + '</ul>' + (t.programNote ? '<p class="incl muted">' + esc(t.programNote) + '</p>' : '') + '<p class="disc">' + esc(D.forceMajeure) + '</p></details>';
+      } else {
+        prog = '<details class="prog"><summary>Подробнее · программа по дням</summary><div class="prog-soon">' + (t.programSoonText ? '<b>' + esc(t.programSoonText) + '</b>' : '<b>Программа скоро.</b> Пришлём программу по дням, как только она будет готова, — оставьте предзапись, и мы напишем вам первыми.') + '</div><p class="disc">' + esc(D.forceMajeure) + '</p></details>';
+      }
+      var isReq = t.status === 'request';
+      var badgeCls = (t.status === 'soon' || t.status === 'prereg') ? ' soon' : t.status === 'confirmed' ? ' conf' : isReq ? ' request' : t.featured ? ' hot' : '';
+      var dates = isReq
+        ? '<span class="dpill req">Даты по запросу</span>'
+        : t.departures.map(depPill).join('');
+      var action = isReq
+        ? '<button type="button" class="btn" data-request-tour="' + t.id + '">' + esc(t.cta || 'Оставить заявку') + '</button>'
+        : '<button type="button" class="btn primary" data-book-dep="' + t.departures[0] + '">' + esc(t.cta || (isPre(deps[t.departures[0]]) ? 'Предзаписаться' : 'Забронировать предварительно')) + '</button>';
+      var html = '<article class="tcard' + (t.featured ? ' featured' : '') + (t.quiet ? ' quiet' : '') + '" id="tour-' + t.id + '" data-tour="' + t.id + '">' +
+        '<div class="tcard-media"' + (t.video ? ' data-full="' + esc(t.video.full) + '" data-poster="' + esc(t.cover || t.video.poster) + '"' : '') + '>' + media +
+          '<span class="badge' + badgeCls + '">' + ((t.status === 'soon' || isReq) ? '' : '<span class="pulse"></span>') + esc(t.badge) + '</span>' +
+        '</div>' +
+        '<div class="tcard-body">' +
+          '<div class="media-title"><small>' + esc(t.kicker) + '</small><b>' + esc(t.title) + '</b></div>' +
+          '<div class="dates">' + dates + '</div>' +
+          '<ul class="hl">' + t.highlights.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>' +
+          '<p class="who"><b>Кому подойдёт:</b> ' + esc(t.who) + '</p>' +
+          (isReq && t.requestNote ? '<p class="who">' + esc(t.requestNote) + '</p>' : '') +
+          '<div class="tcard-actions">' + action + '</div>' +
+          prog +
+        '</div></article>';
+      main.push(html);
+    });
+    $('#tourGrid').innerHTML = main.join('');
+    var vids = $$('video[data-loop]');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(function () {}); }
+          else v.pause();
+        });
+      }, { rootMargin: '150px' });
+      vids.forEach(function (v) { io.observe(v); });
+    } else vids.forEach(function (v) { v.src = v.dataset.src; });
+  }
+  function renderPlaces() {
+    $('#tiles').innerHTML = D.places.map(function (p) {
+      return '<button type="button" class="tile" data-want="' + p.id + '"><img src="' + esc(p.img) + '" alt="' + esc(p.title) + '" loading="lazy"><span class="want">Хочу сюда</span>' +
+        '<span class="tt"><small>' + esc(p.kicker) + '</small><b>' + esc(p.title) + '</b><em>' + esc(p.text) + '</em></span></button>';
+    }).join('');
+    $('#combos').innerHTML = D.combos.map(function (c) { return '<button type="button" data-want="combo" data-label="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
+  }
+
+  /* ---------- видео со звуком ---------- */
+  var lb = $('#lb'), lbv = $('#lbVideo'), lbReturn = null;
+  function openFull(src, poster, from) {
+    lbReturn = from || null;
+    lbv.poster = poster || ''; lbv.src = src; lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+    lbv.play().catch(function () {});
+    $('#lbClose').focus();
+  }
+  function closeFull() {
+    lbv.pause(); lbv.removeAttribute('src'); lbv.load(); lb.hidden = true; document.body.style.overflow = '';
+    if (lbReturn && lbReturn.focus) lbReturn.focus();
+  }
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.id === 'lbClose') closeFull(); });
+
+  /* ---------- бронирование: состояние ---------- */
+  var MINM = new Date(2026, 11, 1), MAXM = new Date(2027, 2, 1); // декабрь 2026 … март 2027
+  var state = {
+    step: 1,
+    mode: 'dep',          // dep | free | request
+    dep: DEFAULT_DEP,
+    reqTour: null,
+    freeStart: null, freeEnd: null,
+    interest: '',
+    cursor: null,
+    hover: null,
+    channel: 'telegram', adults: 2, children: 0
+  };
+  function setCursorTo(dayISO) { var d = parseISO(dayISO); state.cursor = new Date(d.getFullYear(), d.getMonth(), 1); }
+  setCursorTo(deps[DEFAULT_DEP].start);
+
+  function depsOn(day) { return datedDeps.filter(function (d) { return d.start <= day && d.end >= day; }); }
+  function requestTours() { return D.tours.filter(function (t) { return t.status === 'request'; }); }
+
+  /* ---------- шаг 1: варианты ---------- */
+  function optHTML(o) {
+    return '<button type="button" class="opt' + (o.cls ? ' ' + o.cls : '') + (o.on ? ' on' : '') + '" role="radio" aria-checked="' + (o.on ? 'true' : 'false') + '" ' + o.attr + '>' +
+      (o.img ? '<img class="opt-img" src="' + esc(o.img) + '" alt="" loading="lazy">' : '<span class="opt-img ph" aria-hidden="true">🗓</span>') +
+      '<span class="opt-body"><span class="opt-k">' + esc(o.k) + '</span><span class="opt-t">' + esc(o.t) + '</span>' +
+      '<span class="opt-d">' + esc(o.d) + '</span>' + (o.s ? '<span class="opt-s">' + esc(o.s) + '</span>' : '') +
+      '<span class="opt-st st-' + o.st + '">' + esc(o.stLabel) + '</span></span>' +
+      '<span class="opt-mark" aria-hidden="true">✓</span></button>';
+  }
+  function renderOpts() {
+    var html = '';
+    datedDeps.slice().sort(function (a, b) { return a.start < b.start ? -1 : 1; }).concat(undatedDeps).forEach(function (d, i) {
+      var t = tours[d.tourId];
+      html += optHTML({
+        cls: d.id === DEFAULT_DEP ? 'main' : '', on: state.mode === 'dep' && state.dep === d.id,
+        attr: 'data-opt-dep="' + d.id + '"', img: tourImg(t),
+        k: t.kicker, t: t.title, d: d.label,
+        s: (d.undated ? 'числа ещё не выбраны' : nightsTxt(d.start, d.end)) + (t.status === 'soon' ? ' · программа скоро' : '') + (t.programSoonText ? ' · ' + t.programSoonText.toLowerCase().replace(/\.$/, '') : '') + (isPre(d) ? ' · даты ориентировочные' : ''),
+        st: d.status === 'confirmed' ? 'confirmed' : d.status, stLabel: STATUS[d.status]
+      });
+    });
+    requestTours().forEach(function (t) {
+      html += optHTML({
+        cls: 'quiet', on: state.mode === 'request' && state.reqTour === t.id,
+        attr: 'data-opt-req="' + t.id + '"', img: tourImg(t),
+        k: t.kicker, t: t.title, d: 'Даты по запросу', s: 'Оставьте контакт — подберём даты',
+        st: 'request', stLabel: 'Даты по запросу'
+      });
+    });
+    html += optHTML({
+      cls: 'free', on: state.mode === 'free',
+      attr: 'data-opt-free="1"', img: null,
+      k: 'Свои даты', t: 'Поездка под ваш отпуск', d: state.mode === 'free' && state.freeStart ? fmtRange(state.freeStart, state.freeEnd || state.freeStart) : 'Выберите начало и конец',
+      s: 'Любое направление из «Куда ещё возим» или свой вариант',
+      st: 'request', stLabel: 'Свободные даты'
+    });
+    $('#opts').innerHTML = html;
+  }
+
+  /* ---------- календарь ---------- */
+  function visibleMonths() {
+    var n = isDesktop() ? 2 : 1, arr = [];
+    for (var i = 0; i < n; i++) arr.push(new Date(state.cursor.getFullYear(), state.cursor.getMonth() + i, 1));
+    return arr;
+  }
+  function selRange() {
+    if (state.mode === 'dep' && state.dep) { var d = deps[state.dep]; return [d.start, d.end]; }
+    if (state.mode === 'free' && state.freeStart) {
+      var b = state.freeEnd || (state.hover && state.hover >= state.freeStart ? state.hover : state.freeStart);
+      return [state.freeStart, b];
+    }
+    return null;
+  }
+  function monthHTML(m) {
+    var y = m.getFullYear(), mo = m.getMonth();
+    var firstDow = (new Date(y, mo, 1).getDay() + 6) % 7;
+    var n = new Date(y, mo + 1, 0).getDate();
+    var today = todayISO();
+    var r = selRange();
+    var h = '<div class="cal2-month"><h4>' + MONTHS[mo] + ' ' + y + '</h4><div class="cal2-week" aria-hidden="true">' +
+      WD.map(function (w, i) { return '<span' + (i > 4 ? ' class="we"' : '') + '>' + w + '</span>'; }).join('') + '</div><div class="cal2-grid" role="grid">';
+    for (var i = 0; i < firstDow; i++) h += '<span class="d2 out" aria-hidden="true"></span>';
+    for (var d = 1; d <= n; d++) {
+      var day = iso(new Date(y, mo, d));
+      var dow = (new Date(y, mo, d).getDay() + 6) % 7;
+      var hits = depsOn(day);
+      var cls = ['d2'], style = '', label = d + ' ' + MG[mo] + ' ' + y;
+      var past = day < today;
+      if (past) cls.push('past');
+      if (day === today) cls.push('today');
+      var dot = '';
+      if (hits.length) {
+        cls.push('tour');
+        var cols = []; hits.forEach(function (x) { if (cols.indexOf(tours[x.tourId].color) < 0) cols.push(tours[x.tourId].color); });
+        if (cols.length > 1) { cls.push('multi'); style += '--tc:' + cols[0] + ';--tc2:' + cols[1] + ';'; }
+        else style += '--tc:' + cols[0] + ';';
+        if (hits.every(isPre)) cls.push('approx');
+        if (hits.some(function (x) { return x.start === day; }) || d === 1 && false) cls.push('ts');
+        if (hits.some(function (x) { return x.end === day; })) cls.push('te');
+        // скругление на краях недели / месяца, если полоса продолжается
+        if (dow === 0 || d === 1) cls.push('ts');
+        if (dow === 6 || d === n) cls.push('te');
+        dot = '<span class="dot" aria-hidden="true"></span>';
+        label += ': ' + hits.map(function (x) { return tours[x.tourId].title + ', ' + x.label + ', ' + STATUS[x.status].toLowerCase() + (isPre(x) ? ', даты ориентировочные' : ''); }).join('; ');
+      }
+      if (r && day >= r[0] && day <= r[1]) {
+        cls.push('sel');
+        if (day === r[0]) cls.push('ss');
+        if (day === r[1]) cls.push('se');
+        if (dow === 0 || d === 1) cls.push('wk-s');
+        if (dow === 6 || d === n) cls.push('wk-e');
+        if (state.mode === 'free') style += '--band:#d8f3f4;';
+        if (state.mode === 'dep' && state.dep && isPre(deps[state.dep])) cls.push('selpre');
+        label += ', выбрано';
+      }
+      if (past) label += ', прошло';
+      h += '<button type="button" class="' + cls.join(' ') + '" role="gridcell" data-day="' + day + '"' + (past ? ' disabled' : '') + ' style="' + style + '" aria-label="' + esc(label) + '"' +
+        (cls.indexOf('sel') >= 0 ? ' aria-selected="true"' : '') + '><span class="n">' + d + '</span>' + dot + '</button>';
+    }
+    h += '</div>';
+    var und = undatedInMonth(m);
+    if (und.length) h += '<div class="cal2-undated">' + und.map(function (u) {
+      var t = tours[u.tourId], on = state.mode === 'dep' && state.dep === u.id;
+      return '<button type="button" class="und' + (on ? ' on' : '') + '" data-opt-dep="' + u.id + '" style="--c:' + t.color + '"><i></i><span><b>' + esc(t.title) + '</b><small>' + esc(u.label) + ' · даты ориентировочные</small></span><em>Предзаписаться</em></button>';
+    }).join('') + '</div>';
+    return h + '</div></div>';
+  }
+  function renderCalendar() {
+    var ms = visibleMonths();
+    var box = $('#calMonths');
+    box.className = 'cal2-months' + (ms.length > 1 ? ' two' : '');
+    box.innerHTML = ms.map(monthHTML).join('');
+    $('#calPrev').disabled = monthIndex(state.cursor) <= monthIndex(MINM);
+    var last = ms[ms.length - 1];
+    $('#calNext').disabled = monthIndex(last) >= monthIndex(MAXM);
+    $('#calRange').textContent = ms.length > 1 ? '' : '';
+    // пустой месяц
+    var first = iso(ms[0]), lastDay = iso(new Date(last.getFullYear(), last.getMonth() + 1, 0));
+    var any = datedDeps.some(function (d) { return d.start <= lastDay && d.end >= first; }) || ms.some(function (m) { return undatedInMonth(m).length; });
+    var em = $('#calEmpty');
+    if (!any) {
+      em.hidden = false;
+      em.innerHTML = '<span>В ' + (ms.length > 1 ? 'этих месяцах' : 'этом месяце') + ' нет заездов туров.</span><span class="cal2-empty-a"><button type="button" data-goto-deps="1">К ближайшим заездам</button><button type="button" data-opt-free="1">Выбрать свои даты</button></span>';
+    } else em.hidden = true;
+    // режим и подсказка
+    var hint = $('#calHint'), mode = $('#calMode');
+    if (state.mode === 'free') {
+      mode.textContent = 'Свои даты';
+      hint.textContent = !state.freeStart ? 'Нажмите день приезда, потом день отъезда.' : !state.freeEnd ? 'Теперь нажмите день отъезда. Если нужен один день — нажмите день приезда ещё раз.' : 'Свои даты выбраны: ' + fmtRange(state.freeStart, state.freeEnd) + '. Чтобы поменять, нажмите новый день приезда.';
+    } else if (state.mode === 'request') {
+      mode.textContent = 'Даты по запросу';
+      hint.textContent = 'Для этого тура дату выбирать не нужно — оставьте контакт, и мы напишем, когда будут даты.';
+    } else {
+      mode.textContent = 'Заезд тура';
+      hint.textContent = 'Нажмите на любой день заезда — выберется весь тур. Светлые дни без цвета свободны: нажмите, чтобы поставить свои даты.';
+    }
+  }
+  function renderLegend() {
+    var seen = {}, items = [];
+    datedDeps.forEach(function (d) { if (!seen[d.tourId]) { seen[d.tourId] = 1; items.push(tours[d.tourId]); } });
+    $('#calLegend').innerHTML = '<span><i class="band" style="background:#ffe3da;box-shadow:inset 14px 0 0 -4px #ff6b4a"></i>выбранный заезд</span>' +
+      items.map(function (t) { return '<span><i class="tc" style="background:' + t.color + '"></i>' + esc(t.title) + '</span>'; }).join('') +
+      approxLegend() + (undatedDeps.length ? '<span><i class="approx und"></i>без чисел — строкой под месяцем</span>' : '') +
+      '<span><i style="background:#fff;border:1px solid var(--line)"></i>свободные дни — свои даты</span>';
+  }
+
+  /* ---------- сводка ---------- */
+  function summary() {
+    // returns {ready, img, k, t, rows:[[k,v]], status, stLabel, btn, mT, mS}
+    if (state.mode === 'dep' && state.dep) {
+      var d = deps[state.dep], t = tours[d.tourId];
+      return { ready: true, img: tourImg(t), k: t.kicker, t: t.full, status: d.status, stLabel: STATUS[d.status],
+        rows: [['Даты', d.label + (isPre(d) ? ' · даты ориентировочные' : '')]].concat(d.undated ? [] : [['Длительность', nightsTxt(d.start, d.end)]]).concat([['Статус', STATUS[d.status]]]),
+        btn: isPre(d) ? 'Предзаписаться' : 'Продолжить', mT: t.title + ' · ' + d.label, mS: STATUS[d.status] + (isPre(d) ? ' · даты ориентировочные' : ' · без оплаты') };
+    }
+    if (state.mode === 'request' && state.reqTour) {
+      var q = tours[state.reqTour];
+      return { ready: true, img: tourImg(q), k: q.kicker, t: q.full, status: 'request', stLabel: 'Даты по запросу',
+        rows: [['Даты', 'по запросу'], ['Что дальше', 'напишем, когда будут даты']],
+        btn: 'Оставить контакт', mT: q.title + ' · даты по запросу', mS: 'Оставьте контакт — подберём даты' };
+    }
+    if (state.mode === 'free') {
+      var ok = !!(state.freeStart && state.freeEnd);
+      var pl = state.interest ? (places[state.interest] ? places[state.interest].title : state.interest) : '';
+      return { ready: ok, img: state.interest && places[state.interest] ? places[state.interest].img : null, k: 'Свои даты', t: 'Поездка под ваш отпуск', status: 'request', stLabel: 'Свободные даты',
+        rows: [['Приезд', state.freeStart ? fmtRange(state.freeStart, state.freeStart) : 'не выбран'], ['Отъезд', state.freeEnd ? fmtRange(state.freeEnd, state.freeEnd) : 'не выбран']].concat(ok ? [['Длительность', nightsTxt(state.freeStart, state.freeEnd)]] : []).concat(pl ? [['Направление', pl]] : []),
+        btn: ok ? 'Продолжить' : (state.freeStart ? 'Выберите отъезд' : 'Выберите приезд'),
+        mT: ok ? 'Свои даты · ' + fmtRange(state.freeStart, state.freeEnd) : 'Свои даты', mS: ok ? 'без оплаты' : (state.freeStart ? 'Теперь нажмите день отъезда' : 'Нажмите день приезда в календаре') };
+    }
+    return { ready: false, btn: 'Выберите заезд', mT: 'Заезд не выбран', mS: '' };
+  }
+  function isPreSel() { return state.mode === 'dep' && state.dep && isPre(deps[state.dep]); }
+  function isSkiFebSel() { return isPreSel() && deps[state.dep].tourId === 'ski-feb'; }
+  function resortValue() { var b = $('#resortPick .on'); return b ? b.getAttribute('data-resort') : ''; }
+  var RESORT = { polyana: 'Поляна', sheregesh: 'Шерегеш', any: 'всё равно' };
+  function renderSummary() {
+    var s = summary();
+    var box = $('#sumPanel');
+    if (state.step === 3) { box.innerHTML = '<div class="sum-empty"><b>Готово.</b><br>' + (leadFailed ? 'Отправьте заявку кнопкой в Telegram или WhatsApp.' : 'Заявка отправлена.') + '</div>'; }
+    else if (!s.t) { box.innerHTML = '<div class="sum-empty">Выберите заезд слева.</div>'; }
+    else {
+      box.innerHTML = (s.img ? '<div class="sum-media"><img src="' + esc(s.img) + '" alt=""><span class="opt-st st-' + s.status + '">' + esc(s.stLabel) + '</span></div>' : '') +
+        '<div class="sum-b"><p class="sum-k">' + (state.step === 2 ? 'Шаг 2 · ваш выбор' : 'Ваш выбор') + '</p><h3 class="sum-t">' + esc(s.t) + '</h3>' +
+        '<dl class="sum-rows">' + s.rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>' +
+        (state.step === 1 ? '<button type="button" class="btn primary big block" data-continue="1"' + (s.ready ? '' : ' disabled style="opacity:.55;cursor:default"') + '>' + esc(s.btn) + '</button>'
+                          : '<button type="button" class="btn ghost block" data-back="1">← Изменить тур или даты</button>') +
+        '<p class="sum-note">' + (isPreSel() ? 'Предзапись, без оплаты.<br>Окончательные даты выберем, когда наберётся группа.<br>' : 'Предварительная бронь, без оплаты.<br>') + 'Заявка придёт нам в Telegram.</p></div>';
+    }
+    var mb = $('#mbar');
+    var show = state.step !== 3;
+    mb.classList.toggle('show', show);
+    document.body.classList.toggle('has-mbar', show);
+    $('#mbarT').textContent = state.step === 2 ? 'Шаг 2 · ' + s.mT : s.mT;
+    $('#mbarS').textContent = s.mS;
+    var b = $('#mbarBtn');
+    b.textContent = state.step === 2 ? (isPreSel() ? 'Предзаписаться' : 'Отправить') : s.btn;
+    b.style.opacity = (state.step === 1 && !s.ready) ? '.6' : '';
+  }
+  function renderSteps() {
+    $$('#steps li').forEach(function (li) {
+      var i = +li.getAttribute('data-step-i');
+      li.classList.toggle('on', i === state.step);
+      li.classList.toggle('done', i < state.step);
+      if (i === state.step) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+  }
+  function renderMiniPick() {
+    var s = summary();
+    $('#miniPick').innerHTML = (s.img ? '<img src="' + esc(s.img) + '" alt="">' : '') +
+      '<div><b>' + esc(s.t) + '</b><span>' + esc(s.rows.map(function (r) { return r[0] === 'Даты' ? 'Даты: ' + r[1] : r[0] === 'Приезд' ? fmtRange(state.freeStart, state.freeEnd) : ''; }).filter(Boolean).join(' · ') || '') + '</span></div>' +
+      '<button type="button" data-back="1">Изменить</button>';
+    var free = state.mode === 'free';
+    $('#freeTourWrap').hidden = !free;
+    if (free) interestOptions();
+    $('#bkSubmit').textContent = state.mode === 'request' ? 'Оставить заявку' : isPreSel() ? 'Предзаписаться' : 'Забронировать предварительно';
+    var pw = $('#preWrap'); if (pw) pw.hidden = !isPreSel();
+    var rw = $('#resortWrap'); if (rw) rw.hidden = !isSkiFebSel();
+    var ok = $('#prefOk'); if (ok) ok.textContent = isSkiFebSel() ? 'Февраль подходит' : 'Предложенные даты подходят';
+    var hd = $('#step2 h3'); if (hd) hd.textContent = isPreSel() ? 'Предзапись: кто едет и как с вами связаться' : 'Кто едет и как с вами связаться';
+    var np = $('#bkSubmit').parentNode.querySelector('.note-pre');
+    if (np) np.textContent = isPreSel() ? 'Предзапись, без оплаты. Заявка придёт нам в Telegram, мы свяжемся с вами.' : 'Предварительная бронь, без оплаты. Заявка придёт нам в Telegram, мы свяжемся с вами.';
+  }
+  function renderAll() { renderOpts(); renderCalendar(); renderSummary(); renderSteps(); if (window.MBCW) window.MBCW.sync(); }
+
+  /* ---------- переходы ---------- */
+  function scrollToEl(el) { var y = el.getBoundingClientRect().top + window.scrollY - 84; window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }
+  function selectDep(id, scroll) {
+    state.mode = 'dep'; state.dep = id; state.reqTour = null; state.freeStart = state.freeEnd = null;
+    if (isDated(deps[id])) setCursorTo(deps[id].start); else if (deps[id].month) { var mp = deps[id].month.split('-'); state.cursor = new Date(+mp[0], +mp[1] - 1, 1); }
+    $('#chooser').hidden = true;
+    if (state.step !== 1) goStep(1, false);
+    renderAll();
+    if (scroll) scrollToEl($('#tour-calendar'));
+  }
+  function selectRequest(tid, scroll) {
+    state.mode = 'request'; state.reqTour = tid; state.dep = null; state.freeStart = state.freeEnd = null;
+    $('#chooser').hidden = true;
+    if (state.step !== 1) goStep(1, false);
+    renderAll();
+    if (scroll) scrollToEl($('#tour-calendar'));
+  }
+  function startFree(interest, scroll) {
+    state.mode = 'free'; state.dep = null; state.reqTour = null; state.freeStart = state.freeEnd = null;
+    if (interest != null) state.interest = interest;
+    $('#chooser').hidden = true;
+    if (state.step !== 1) goStep(1, false);
+    renderAll();
+    if (scroll) scrollToEl($('#calCard'));
+  }
+  function goStep(n, scroll) {
+    state.step = n;
+    $('#step1').hidden = n !== 1;
+    $('#step2').hidden = n !== 2;
+    $('#step3').hidden = n !== 3;
+    if (n === 2) { $('#bkForm').hidden = false; renderMiniPick(); }
+    renderSummary(); renderSteps();
+    if (scroll !== false) scrollToEl($('#tour-calendar'));
+  }
+  function tryContinue() {
+    var s = summary();
+    if (!s.ready) {
+      if (state.mode === 'free') { scrollToEl($('#calCard')); $('#calHint').textContent = state.freeStart ? 'Теперь нажмите день отъезда.' : 'Нажмите день приезда в календаре, потом день отъезда.'; }
+      return;
+    }
+    goStep(2);
+    setTimeout(function () { var f = $('#fName'); }, 0);
+  }
+
+  /* ---------- календарь: клики ---------- */
+  function onDay(day) {
+    if (state.mode === 'free') {
+      if (!state.freeStart || state.freeEnd) { state.freeStart = day; state.freeEnd = null; }
+      else if (day < state.freeStart) { state.freeStart = day; }
+      else state.freeEnd = day; // тот же день = один день
+      $('#chooser').hidden = true;
+      renderAll(); return;
+    }
+    var hits = depsOn(day);
+    if (hits.length === 1) { selectDep(hits[0].id); return; }
+    if (hits.length > 1) {
+      var ch = $('#chooser');
+      ch.hidden = false;
+      ch.innerHTML = '<p>В этот день начинается или идёт несколько заездов — какой выбираете?</p><div class="row">' + hits.map(function (h) {
+        return '<button type="button" data-opt-dep="' + h.id + '"><b>' + esc(tours[h.tourId].title) + '</b><small>' + esc(h.label) + ' · ' + STATUS[h.status].toLowerCase() + (isPre(h) ? ' · даты ориентировочные' : '') + '</small></button>';
+      }).join('') + '</div>';
+      return;
+    }
+    state.mode = 'free'; state.dep = null; state.reqTour = null; state.freeStart = day; state.freeEnd = null;
+    $('#chooser').hidden = true;
+    renderAll();
+  }
+  $('#calMonths').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-day]'); if (!b || b.disabled) return;
+    onDay(b.getAttribute('data-day'));
+  });
+  // клавиатура: стрелки по дням
+  $('#calMonths').addEventListener('keydown', function (e) {
+    var b = e.target.closest('[data-day]'); if (!b) return;
+    var map = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+    if (!(e.key in map)) return;
+    e.preventDefault();
+    var d = parseISO(b.getAttribute('data-day')); d.setDate(d.getDate() + map[e.key]);
+    var t = iso(d);
+    var el = $('#calMonths [data-day="' + t + '"]');
+    if (!el) {
+      if (map[e.key] < 0 && !$('#calPrev').disabled) { moveMonth(-1); }
+      else if (map[e.key] > 0 && !$('#calNext').disabled) { moveMonth(1); }
+      el = $('#calMonths [data-day="' + t + '"]');
+    }
+    if (el) el.focus();
+  });
+  function moveMonth(k) {
+    state.cursor = new Date(state.cursor.getFullYear(), state.cursor.getMonth() + k, 1);
+    $('#chooser').hidden = true;
+    renderCalendar();
+  }
+  $('#calPrev').addEventListener('click', function () { moveMonth(-1); });
+  $('#calNext').addEventListener('click', function () { moveMonth(1); });
+  window.matchMedia('(min-width:900px)').addEventListener('change', function () { renderCalendar(); });
+
+  /* ---------- интерес для своих дат ---------- */
+  function interestOptions() {
+    var opts = D.tours.filter(function (t) { return t.status !== 'request'; }).map(function (t) { return { id: t.id, label: t.title }; })
+      .concat(D.places.map(function (p) { return { id: p.id, label: p.title }; }))
+      .concat([{ id: 'other', label: 'Другое направление' }]);
+    if (state.interest && !opts.some(function (o) { return o.label === state.interest || o.id === state.interest; })) opts.push({ id: 'custom', label: state.interest });
+    $('#tourPick').innerHTML = opts.map(function (o) {
+      var on = state.interest === o.id || state.interest === o.label;
+      return '<button type="button" data-int="' + esc(o.id) + '" data-label="' + esc(o.label) + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(o.label) + '</button>';
+    }).join('');
+  }
+  function interestLabel() {
+    if (!state.interest) return '';
+    if (tours[state.interest]) return tours[state.interest].title;
+    if (places[state.interest]) return places[state.interest].title;
+    if (state.interest === 'other') return 'Другое направление';
+    return state.interest;
+  }
+
+  R.addEventListener('click', function (e) {
+    var t;
+    if ((t = e.target.closest('[data-goto-deps]'))) { setCursorTo(deps[DEFAULT_DEP].start); renderCalendar(); return; }
+    if ((t = e.target.closest('[data-opt-dep]'))) { selectDep(t.getAttribute('data-opt-dep')); return; }
+    if ((t = e.target.closest('[data-opt-req]'))) { selectRequest(t.getAttribute('data-opt-req')); return; }
+    if ((t = e.target.closest('[data-opt-free]'))) { startFree(null); return; }
+    if ((t = e.target.closest('[data-book-dep]'))) { selectDep(t.getAttribute('data-book-dep'), true); return; }
+    if ((t = e.target.closest('[data-request-tour]'))) { selectRequest(t.getAttribute('data-request-tour'), true); return; }
+    if ((t = e.target.closest('[data-want]'))) {
+      var lab = t.getAttribute('data-want') === 'combo' ? t.getAttribute('data-label') : t.getAttribute('data-want');
+      startFree(lab, true);
+      return;
+    }
+    if ((t = e.target.closest('[data-continue]'))) { tryContinue(); return; }
+    if ((t = e.target.closest('[data-back]'))) { goStep(1); return; }
+    if ((t = e.target.closest('[data-int]'))) {
+      state.interest = t.getAttribute('data-int') === 'custom' ? t.getAttribute('data-label') : t.getAttribute('data-int');
+      $('#freeTourWrap').classList.remove('bad'); interestOptions(); renderSummary(); return;
+    }
+    if ((t = e.target.closest('[data-full]'))) { openFull(t.getAttribute('data-full'), t.getAttribute('data-poster'), t.tagName === 'BUTTON' ? t : null); return; }
+    if ((t = e.target.closest('[data-resort]'))) {
+      $$('#resortPick button').forEach(function (b) { var on = b === t; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+      $('#resortWrap').classList.remove('bad');
+      return;
+    }
+    if ((t = e.target.closest('[data-pref]'))) {
+      var pv = t.getAttribute('data-pref');
+      $$('#prefPick button').forEach(function (b) { var on = b === t; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+      $('#ownDates').hidden = pv !== 'own';
+      $('#prefWrap').classList.remove('bad');
+      return;
+    }
+    if ((t = e.target.closest('[data-chan]'))) {
+      state.channel = t.getAttribute('data-chan');
+      $$('#chanSeg button').forEach(function (b) { var on = b === t; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+      var inp = $('#fContact');
+      inp.placeholder = state.channel === 'telegram' ? '@username в Telegram' : state.channel === 'whatsapp' ? 'Номер WhatsApp' : 'Номер телефона';
+      inp.type = state.channel === 'telegram' ? 'text' : 'tel';
+      return;
+    }
+    if ((t = e.target.closest('[data-step]'))) {
+      var k = t.getAttribute('data-step'), v = state[k] + (+t.getAttribute('data-d'));
+      var min = k === 'adults' ? 1 : 0, max = k === 'adults' ? 10 : 8;
+      state[k] = Math.max(min, Math.min(max, v));
+      $('#cAdults').textContent = state.adults; $('#cChildren').textContent = state.children;
+      return;
+    }
+  });
+  $('#backTo1').addEventListener('click', function () { goStep(1); });
+  $('#mbarBtn').addEventListener('click', function () {
+    if (state.step === 1) {
+      var s = summary();
+      if (!s.ready && state.mode === 'free') { scrollToEl($('#calCard')); return; }
+      tryContinue();
+    }
+    else if (state.step === 2) { if ($('#bkForm').requestSubmit) $('#bkForm').requestSubmit(); else $('#bkSubmit').click(); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) closeFull(); });
+
+  /* ---------- форма: заявка уходит Никите в Telegram через серверный обработчик (токен бота только на сервере) ---------- */
+  var leadFailed = false;
+  var LEAD_ENDPOINT = 'https://d5d1uimfg8kp3kfqp6h8.sive1a5y.apigw.yandexcloud.net/';
+  function chanName() { return state.channel === 'telegram' ? 'Telegram' : state.channel === 'whatsapp' ? 'WhatsApp' : 'телефон'; }
+  function prefValue() { var b = $('#prefPick .on'); return b ? b.getAttribute('data-pref') : ''; }
+  function prefText() {
+    var v = prefValue();
+    if (v === 'ok') return isSkiFebSel() ? 'февраль подходит' : 'предложенные даты подходят';
+    if (v === 'shift') return 'могу со сдвигом';
+    if (v === 'own') return 'свои даты: ' + fmtRange($('#fFrom').value, $('#fTo').value || $('#fFrom').value);
+    return '';
+  }
+  function buildText() {
+    if (isPreSel()) {
+      var d = deps[state.dep];
+      return ['Предзапись · Махнули',
+        'Тур: ' + tours[d.tourId].full,
+        'Предложенные даты: ' + d.label + ' (даты ориентировочные, предзапись)',
+      ].concat(isSkiFebSel() ? ['Куда: ' + (RESORT[resortValue()] || 'не указано')] : []).concat([
+        'Удобные даты: ' + prefText(),
+        'Состав: взрослых ' + state.adults + ', детей ' + state.children,
+        'Контакт: ' + $('#fName').value.trim() + ', ' + chanName() + ' — ' + $('#fContact').value.trim(),
+        'Предзапись, без оплаты. Окончательные даты выберем, когда наберётся группа.']).join('\n');
+    }
+    var L = ['Предварительная бронь · Махнули'];
+    if (state.mode === 'dep') { var d = deps[state.dep]; L.push('Тур: ' + tours[d.tourId].full); L.push('Даты: ' + d.label + ' (' + STATUS[d.status].toLowerCase() + ')'); }
+    else if (state.mode === 'request') { L.push('Тур: ' + tours[state.reqTour].full); L.push('Даты: по запросу'); }
+    else { L.push('Даты: ' + fmtRange(state.freeStart, state.freeEnd || state.freeStart) + ' (свои даты)'); if (interestLabel()) L.push('Интересует: ' + interestLabel()); }
+    L.push('Имя: ' + $('#fName').value.trim());
+    L.push('Связь: ' + chanName() + ' — ' + $('#fContact').value.trim());
+    L.push('Состав: взрослых ' + state.adults + ', детей ' + state.children);
+    L.push('Это предварительная бронь, без оплаты.');
+    return L.join('\n');
+  }
+  function fail(msg, el) { var er = $('#fErr'); er.hidden = false; er.textContent = msg; if (el) { el.classList.add('bad'); el.focus(); } }
+  $('#bkForm').addEventListener('input', function (e) { e.target.classList && e.target.classList.remove('bad'); });
+  $('#bkForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('#fErr').hidden = true;
+    if (state.mode === 'free' && !(state.freeStart && state.freeEnd)) return fail('Сначала выберите свои даты в календаре.');
+    if (isSkiFebSel() && !resortValue()) return fail('Выберите, куда хотите: Поляна, Шерегеш или всё равно.', $('#resortWrap'));
+    if (isPreSel()) {
+      var pv = prefValue();
+      if (!pv) return fail('Отметьте, какие даты вам удобны.', $('#prefWrap'));
+      if (pv === 'own') {
+        var f1 = $('#fFrom').value, f2 = $('#fTo').value;
+        if (!f1 || !f2) return fail('Укажите свои даты: с какого и по какое число.', !f1 ? $('#fFrom') : $('#fTo'));
+        if (f2 < f1) return fail('Дата «по» раньше даты «с» — проверьте.', $('#fTo'));
+      }
+    }
+    if (state.mode === 'free' && !state.interest) { $('#freeTourWrap').classList.add('bad'); return fail('Выберите, какое направление вас интересует.'); }
+    if (!$('#fName').value.trim()) return fail('Напишите, как к вам обращаться.', $('#fName'));
+    var c = $('#fContact').value.trim();
+    if (!c) return fail('Оставьте один контакт: ' + chanName() + '.', $('#fContact'));
+    if (state.channel !== 'telegram' && (c.replace(/\D/g, '').length < 7)) return fail('Проверьте номер: нужно не меньше 7 цифр.', $('#fContact'));
+    if (state.channel === 'telegram' && c.replace(/\D/g, '').length < 7 && !/^@?[A-Za-z0-9_]{4,}$/.test(c) && !/t\.me\//.test(c)) return fail('Проверьте Telegram: @username или номер телефона.', $('#fContact'));
+    if (!$('#fConsent').checked) return fail('Отметьте согласие на обработку персональных данных.', $('#fConsent'));
+    var text = buildText();
+    var btn = $('#bkSubmit'), btnLabel = btn.textContent;
+    $('#doneSummary').textContent = text;
+    $('#doneTg').href = TG + '?text=' + encodeURIComponent(text);
+    $('#doneWa').href = WA + '?text=' + encodeURIComponent(text);
+    var dn = $('#step3 .note-pre'); if (dn) dn.textContent = isPreSel() ? 'Предзапись, без оплаты. Окончательные даты выберем, когда наберётся группа.' : 'Это предварительная бронь, без оплаты.';
+    btn.disabled = true; btn.textContent = 'Отправляем…';
+    var hp = $('#fWebsite');
+    var payload = { text: text, name: $('#fName').value.trim(), contact: $('#fContact').value.trim(), website: hp ? hp.value : '', page: location.href.split('#')[0] };
+    if (/[?&]test=1(&|$)/.test(location.search)) payload.test = true;
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+    fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j && j.ok; }); })
+      .catch(function () { return false; })
+      .then(function (ok) {
+        if (timer) clearTimeout(timer);
+        btn.disabled = false; btn.textContent = btnLabel;
+        leadFailed = !ok;
+        renderSummary();
+        if (ok) {
+          $('#doneH').textContent = isPreSel() ? 'Предзапись отправлена!' : 'Заявка отправлена!';
+          $('#doneNote').innerHTML = 'Спасибо! Мы получили вашу заявку и скоро свяжемся с вами. Если хотите написать сами — кнопки ниже, текст уже готов.';
+          $('#doneTg').textContent = 'Написать Никите в Telegram';
+          $('#doneWa').hidden = false;
+        } else {
+          $('#doneH').textContent = 'Остался один шаг';
+          $('#doneNote').innerHTML = '<b>Не получилось отправить автоматически.</b> Нажмите кнопку ниже — откроется Telegram или WhatsApp с готовым текстом заявки, останется нажать «Отправить».';
+          $('#doneTg').textContent = 'Отправить в Telegram Никите';
+        }
+        goStep(3);
+      });
+  });
+  $('#doneAgain').addEventListener('click', function () { selectDep(DEFAULT_DEP); goStep(1); });
+
+  var secVisible = false;
+  function updateMbar() {
+    var show = state.step !== 3 && secVisible;
+    $('#mbar').classList.toggle('show', show);
+    document.body.classList.toggle('has-mbar', show);
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { secVisible = es[0].isIntersecting; updateMbar(); }, { rootMargin: '-20% 0px -10% 0px' }).observe($('#tour-calendar'));
+  } else { secVisible = true; }
+  var _rs = renderSummary;
+  renderSummary = function () { _rs(); updateMbar(); };
+
+  renderCards(); renderLegend(); renderAll();
+  window.BK = { isDated: isDated, state: state, selectDep: selectDep, selectRequest: selectRequest, onDay: onDay, depsOn: depsOn, renderAll: renderAll, goStep: goStep, root: R, tours: tours, deps: deps };
+    if (window.MBCW) window.MBCW.sync();
+})(R);
+  R.__mbcBlocksInit = function(){};
+})();
+</script>
+
+<div id="mbcw" ></div>
+<script>
+(function () {
+  var host = document.getElementById('mbcw');
+  var hero = document.getElementById('hero');
+  hero.appendChild(host);
+  var R = host.attachShadow({ mode: 'open' });
+  R.innerHTML = '<style>' + ":host{all:initial}\n.calbtn{box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 12px 10px 12px;border-radius:20px;text-decoration:none;color:#0c3b46;font-family:Manrope,system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;\n  background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);\n  border:1px solid rgba(255,255,255,.8);box-shadow:0 18px 40px -16px rgba(3,25,32,.65),0 2px 0 rgba(255,255,255,.6) inset;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}\n.calbtn:hover{transform:translateY(-2px);background:#fff;box-shadow:0 24px 46px -16px rgba(3,25,32,.7)}\n.calbtn:focus-visible{outline:3px solid #ffc857;outline-offset:3px}\n.calbtn-ico{flex:0 0 auto;width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#ff7a59,#ff5a3c);box-shadow:0 8px 18px -8px rgba(255,107,74,.9)}\n.calbtn-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}\n.calbtn-txt b{font-family:Unbounded,Manrope,sans-serif;font-weight:600;font-size:.93rem;line-height:1.2;white-space:nowrap}\n.calbtn-txt small{font-size:.8rem;font-weight:700;color:#4d6a72;line-height:1.25}\n.calbtn-arr{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff3ee;color:#ff6b4a;transition:transform .18s ease}\n.calbtn:hover .calbtn-arr{transform:translateY(2px)}\n:host(.mob) .calbtn{min-height:54px;padding:7px 10px;border-radius:16px;gap:10px}\n:host(.mob) .calbtn-ico{width:38px;height:38px;border-radius:12px}\n:host(.mob) .calbtn-ico svg{width:21px;height:21px}\n:host(.mob) .calbtn-txt b{font-size:.88rem}\n:host(.mob) .calbtn-txt small{font-size:.76rem}\n:host(.mob) .calbtn-arr{width:32px;height:32px}@media(max-width:379px){:host(.mob) .calbtn-txt b{font-size:.76rem}:host(.mob) .calbtn-txt small{font-size:.68rem}}\n" + '</style>' + "<a class=\"calbtn\" id=\"calBtn\" href=\"#tour-calendar\" aria-label=\"\u041a\u0430\u043b\u0435\u043d\u0434\u0430\u0440\u044c \u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044f \u2014 \u043f\u0435\u0440\u0435\u0439\u0442\u0438 \u043a \u0432\u044b\u0431\u043e\u0440\u0443 \u0434\u0430\u0442\">\n  <span class=\"calbtn-ico\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"8\" cy=\"14.5\" r=\"1.5\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"14.5\" r=\"1.5\" fill=\"currentColor\"/><circle cx=\"16\" cy=\"14.5\" r=\"1.5\" fill=\"currentColor\"/></svg></span>\n  <span class=\"calbtn-txt\"><b>\u041a\u0430\u043b\u0435\u043d\u0434\u0430\u0440\u044c \u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044f</b><small>\u0422\u0430\u0438\u043b\u0430\u043d\u0434, \u041f\u043e\u043b\u044f\u043d\u0430, \u0425\u0430\u043d\u043e\u0439: \u0432\u044b\u0431\u0440\u0430\u0442\u044c \u0434\u0430\u0442\u044b</small></span>\n  <span class=\"calbtn-arr\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\"><path d=\"M12 5v14M6 13l6 6 6-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n</a>\n";
+  window.__MBCW_ROOT = R; window.__MBCW_HOST = host;
+  (function (R, host) {
+  'use strict';
+  function target() {
+    var hb = document.getElementById('mbc-blocks');
+    var sr = hb && hb.shadowRoot;
+    return (sr && sr.querySelector('#tour-calendar')) || hb;
+  }
+  function place() {
+    var tb = document.querySelector('#topbar');
+    var row = document.getElementById('mbcNavrow');
+    var top = (tb ? tb.getBoundingClientRect().bottom : 60) + 12;
+    if (row) top = Math.max(top, row.getBoundingClientRect().bottom + 8);
+    if (window.innerWidth < 960) {
+      host.classList.add('mob');
+      host.style.top = top + 'px'; host.style.left = '12px'; host.style.right = '12px'; host.style.width = 'auto';
+      return;
+    }
+    host.classList.remove('mob');
+    var right = document.documentElement.clientWidth - Math.max(28, (document.documentElement.clientWidth - 1280) / 2 + 28);
+    host.style.width = (window.innerWidth >= 1600 ? 404 : 380) + 'px';
+  }
+  R.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('#calBtn');
+    if (!a) return;
+    e.preventDefault();
+    var el = target();
+    if (!el) return;
+    var off = (window.MBCNAV ? window.MBCNAV.offset() : 140);
+    var y = el.getBoundingClientRect().top + window.scrollY - off;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  });
+  window.addEventListener('resize', place);
+  window.addEventListener('scroll', function(){ if (window.innerWidth < 960) place(); }, {passive:true});
+  window.addEventListener('load', place);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  place();
+})(window.__MBCW_ROOT, window.__MBCW_HOST);
+
+})();
+</script>
+
+<script>
+/* ===== 23.12: меню-кнопки, якоря в Shadow DOM, плавающие кнопки над формой ===== */
+(function () {
+  var row = document.getElementById('mbcNavrow'), tb = document.getElementById('topbar');
+  function blocksRoot() { var h = document.getElementById('mbc-blocks'); return h && h.shadowRoot; }
+  function resolve(key) {
+    var R = blocksRoot();
+    if (key.indexOf('mbc:') === 0) return R ? R.querySelector(key.slice(4)) : null;
+    if (key === 'mbc-thailand') return R ? R.querySelector('#tour-thailand') : null;
+    if (key === 'mbc-ski') return R ? R.querySelector('#tour-ski') : null;
+    return document.getElementById(key);
+  }
+  function offset() {
+    var b = tb ? tb.getBoundingClientRect().bottom : 60;
+    if (row) b = Math.max(b, row.getBoundingClientRect().bottom);
+    return b + 14;
+  }
+  function setVars() {
+    var h = tb ? tb.offsetHeight : 62;
+    document.documentElement.style.setProperty('--mbc-topbar-h', h + 'px');
+    document.documentElement.style.setProperty('--mbc-anchor-off', Math.round(offset()) + 'px');
+  }
+  function go(el) {
+    var y = el.getBoundingClientRect().top + window.scrollY - offset();
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  }
+  window.MBCNAV = { resolve: resolve, go: go, offset: offset };
+  setVars(); addEventListener('resize', setVars); addEventListener('load', setVars);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"], a[href^="mbc:"]');
+    if (!a) return;
+    var href = a.getAttribute('href');
+    var key = href === '#mbc-thailand' ? 'mbc-thailand' : href === '#mbc-ski' ? 'mbc-ski' : (a.getAttribute('data-mbc-go') ? (href.indexOf('mbc:') === 0 ? href : href.slice(1)) : null);
+    if (!key && href.charAt(0) === '#' && href.length > 1) key = href.slice(1);
+    if (href.indexOf('mbc:') === 0) key = href;
+    var el = resolve(key);
+    if (!el) return;
+    e.preventDefault();
+    var menu = document.getElementById('mobNav');
+    if (menu && !menu.hidden) { menu.hidden = true; document.body.classList.remove('nav-open'); var t = document.getElementById('navToggle'); if (t) t.setAttribute('aria-expanded', 'false'); }
+    setVars();
+    go(el);
+    if (el.classList && el.classList.contains('nx-strip')) { try { el.click(); } catch (x) {} }
+    try { history.replaceState(null, '', href.indexOf('mbc:') === 0 ? '#active-tours' : href); } catch (x) {}
+  }, true);
+  // стартовый хэш
+  addEventListener('load', function () {
+    setVars();
+    var h = location.hash; if (!h || h.length < 2) return;
+    var key = h === '#mbc-thailand' ? 'mbc-thailand' : h === '#mbc-ski' ? 'mbc-ski' : h === '#active-tours' ? 'mbc:#active-tours' : h.slice(1);
+    var el = resolve(key); if (el) setTimeout(function () { go(el); }, 60);
+  });
+  // плавающие кнопки прячем, пока на экране календарь/форма брони
+  var hb = document.getElementById('mbc-blocks');
+  var cal = hb && hb.shadowRoot && hb.shadowRoot.querySelector('#tour-calendar');
+  if (cal && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (x) { document.body.classList.toggle('mbc-floats-hide', x.isIntersecting); });
+    }, { threshold: 0, rootMargin: '-10% 0px -10% 0px' }).observe(cal);
+    var act = hb.shadowRoot.querySelector('#active-tours');
+    if (act && window.innerWidth < 1000) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (x) { document.body.classList.toggle('mbc-floats-hide-act', x.isIntersecting); });
+      }, { threshold: 0, rootMargin: '-15% 0px -15% 0px' }).observe(act);
+    }
+  }
+})();
+</script>
+<script>
+/* 23.12 01:21: кнопка календаря у правого края (как «Собрать поездку»), по высоте — с рядом кнопок */
+(function(){
+  var host=document.getElementById('mbcw'), row=document.getElementById('mbcNavrow');
+  var sc=document.getElementById('mbcNavscroll'), tb=document.getElementById('topbar');
+  if(!host||!row||!sc) return;
+  function vis(e){ if(!e) return false; var cs=getComputedStyle(e); var r=e.getBoundingClientRect(); return cs.display!=='none' && r.width>0; }
+  function layout(){
+    if (window.innerWidth < 960) { sc.style.removeProperty('--mbc-nav-max'); sc.style.maxWidth=''; return; }
+    var vw=document.documentElement.clientWidth;
+    var cta=document.querySelector('.hdr-cta'), tg=document.getElementById('navToggle');
+    var right;
+    if (vis(cta)) right = vw - cta.getBoundingClientRect().right;
+    else if (vis(tg)) right = vw - tg.getBoundingClientRect().right;
+    else right = 16;
+    var left = 16; var logo=document.querySelector('.topbar .logo'); if (logo) left = logo.getBoundingClientRect().left;
+    var btns=[].slice.call(sc.querySelectorAll('.mbc-nb'));
+    var gap=9, nat=0; btns.forEach(function(b,i){ nat += b.getBoundingClientRect().width + (i?gap:0); });
+    var calW = vw >= 1600 ? 404 : 380;
+    var avail = vw - right - calW - 24 - left;
+    var maxw;
+    if (nat <= avail + 1) maxw = nat + 2;
+    else {
+      maxw = avail;
+      // если строк ровно две — делим поровну, чтобы во второй строке не оставалась одна кнопка
+      if (linesFor(btns, avail, gap) === 2) {
+        var best = null;
+        for (var k = 1; k < btns.length; k++) {
+          var w1 = 0, w2 = 0;
+          for (var i = 0; i < k; i++) w1 += btns[i].getBoundingClientRect().width + (i ? gap : 0);
+          for (var j = k; j < btns.length; j++) w2 += btns[j].getBoundingClientRect().width + (j > k ? gap : 0);
+          var m = Math.max(w1, w2);
+          if (m <= avail + 0.5 && (best === null || Math.abs(w1 - w2) < best.diff)) best = { m: m, diff: Math.abs(w1 - w2) };
+        }
+        if (best) maxw = best.m + 2;
+      }
+    }
+    sc.style.maxWidth = Math.floor(maxw) + 'px';
+    var below = window.innerWidth < 1100;
+    if (below) { sc.style.maxWidth = ''; calW = 380; }
+    host.style.width = calW + 'px';
+    host.style.right = Math.round(right) + 'px';
+    host.style.left = 'auto';
+    var rb = row.getBoundingClientRect();
+    var h = host.getBoundingClientRect().height || 64;
+    var top;
+    if (below) { var sb = sc.getBoundingClientRect(); top = sb.bottom + 8; }
+    else {
+      var bs = btns.map(function(b){ return b.getBoundingClientRect(); });
+      var bt = Math.min.apply(null, bs.map(function(r){ return r.top; })), bb = Math.max.apply(null, bs.map(function(r){ return r.bottom; }));
+      top = (bt + bb) / 2 - h / 2;
+    }
+    var tbB = tb ? tb.getBoundingClientRect().bottom : 60;
+    if (top < tbB + 4 && rb.top > tbB - 2) top = Math.max(top, tbB + 4);
+    host.style.top = Math.round(top) + 'px';
+  }
+  function linesFor(btns, width, gap){
+    var cum=0, lines=1;
+    btns.forEach(function(x,i){ var w=x.getBoundingClientRect().width; if (i && cum + gap + w > width + 0.5) { lines++; cum = w; } else cum += (i?gap:0)+w; });
+    return lines;
+  }
+  window.MBCEDGE = { layout: layout };
+  addEventListener('resize', layout); addEventListener('load', layout); addEventListener('scroll', layout, {passive:true});
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  layout(); setTimeout(layout, 300);
+})();
+</script>
 </body>
 </html>
