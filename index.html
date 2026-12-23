@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#0c3b46">
 <link rel="preload" href="fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Unbounded.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=202612231235">
+<link rel="stylesheet" href="styles.css?v=202612231255">
 <!-- Travelpayouts Drive -->
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
@@ -667,9 +667,9 @@ body.nav-open .topbar .logo,body.nav-open .topbar:not(.scrolled) .logo{color:#0c
   </article>
 </div>
 
-<script src="config.js?v=202612231235"></script>
-<script src="programs.js?v=202612231235"></script>
-<script src="app.js?v=202612231235"></script>
+<script src="config.js?v=202612231255"></script>
+<script src="programs.js?v=202612231255"></script>
+<script src="app.js?v=202612231255"></script>
 <div id="mbcw-anchor" hidden></div>
 
 <style id="mbc-host-css">
@@ -1517,6 +1517,7 @@ window.HOME_TOURS = {
     if (key.indexOf('mbc:') === 0) return R ? R.querySelector(key.slice(4)) : null;
     if (key === 'mbc-thailand') return R ? R.querySelector('#tour-thailand') : null;
     if (key === 'mbc-ski') return R ? R.querySelector('#tour-ski') : null;
+    if (key === 'tour-calendar') return R ? R.querySelector('#tour-calendar') : null;
     return document.getElementById(key);
   }
   function offset() {
