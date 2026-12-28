@@ -21,7 +21,7 @@ window.SITE_CONFIG = {
   instagram: "https://www.instagram.com/niks.taran",   // Instagram Никиты
   instagramWife: "https://www.instagram.com/irina_noskova_design", // Instagram Иры; пусто = ссылка скрыта
   siteUrl: "https://mahnuli.com",                            // адрес сайта после выбора домена (для документов)
-  responseHours: 24,                      // «ответим в течение N часов»
+  responseHours: 1,                       // «отвечаем в течение часа»
 
   // ===== Исполнитель и оператор ПД (для документов) =====
   operator: "Никита и Ира («Махнули»)",
