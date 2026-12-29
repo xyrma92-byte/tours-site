@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://xyrma92-byte.github.io/tours-site/sitemap.xml
+Host: https://mahnuli.com
+Sitemap: https://mahnuli.com/sitemap.xml
