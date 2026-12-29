@@ -756,12 +756,29 @@ function submit(opts) {
   try { const h = JSON.parse(localStorage.getItem('tours-orders') || '[]'); h.push({ id, createdAt: o.createdAt, pack: S.pack }); localStorage.setItem('tours-orders', JSON.stringify(h.slice(-20))); } catch (e) {}
   const tg = tgLink(o.summary);
   const wa = (CFG.whatsapp || '') + '?text=' + encodeURIComponent(o.summary);
-  const copyFull = () => { let ok = false; try { const ta = document.createElement('textarea'); ta.value = o.text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (e) {} if (!ok && navigator.clipboard) { navigator.clipboard.writeText(o.text).catch(() => {}); ok = true; } return ok; };
-  const toTelegram = btn => {
-    const ok = copyFull();
+  const copyFull = async () => {
+    const ta = document.createElement('textarea');
+    ta.value = o.text;
+    ta.readOnly = true;
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    try {
+      document.body.appendChild(ta);
+      ta.select();
+      if (document.execCommand('copy')) return true;
+    } catch (_) {
+      // Try the browser clipboard API below.
+    } finally { ta.remove(); }
+    try {
+      await navigator.clipboard.writeText(o.text);
+      return true;
+    } catch (_) { return false; }
+  };
+  const toTelegram = async btn => {
+    const copied = copyFull();
     window.open(tg, '_blank', 'noopener');
+    const ok = await copied;
     if (btn) btn.textContent = '✈️ Открыть чат ещё раз';
-    const st = $('#tgState'); if (st) st.textContent = `Открыли чат с ${CFG.telegramUser || 'нами'}: в поле сообщения — краткая заявка, нажмите «Отправить». ${ok ? 'Полный текст уже скопирован: вставьте его в чат вторым сообщением.' : 'Полный текст скопируйте кнопкой «Скопировать полную заявку» и вставьте в чат вторым сообщением.'}`;
+    const st = $('#tgState'); if (st) st.textContent = `В чате с ${CFG.telegramUser || 'нами'} в поле сообщения — краткая заявка, нажмите «Отправить». ${ok ? 'Полный текст уже скопирован: вставьте его в чат вторым сообщением.' : 'Полный текст скопируйте кнопкой «Скопировать полную заявку» и вставьте в чат вторым сообщением.'}`;
   };
   const done = $('#done');
   done.innerHTML = `<div class="big-ok">🌴</div><h3>Заявка готова — отправьте её нам в Telegram</h3>
@@ -774,7 +791,7 @@ function submit(opts) {
   $('#wizard').hidden = true; done.hidden = false;
   scrollTo({ top: $('#plan').getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' });
   $('#sendTg').onclick = () => { trackEvent('tg_lead_click', { order_id: id }); toTelegram($('#sendTg')); };
-  $('#copyFull').onclick = () => { trackEvent('copy_lead', { order_id: id }); const ok = copyFull(); const st = $('#tgState'); if (st) st.textContent = ok ? 'Полная заявка скопирована — вставьте её в чат вторым сообщением.' : 'Не удалось скопировать автоматически: откройте «Текст заявки» ниже и скопируйте вручную.'; };
+  $('#copyFull').onclick = async () => { trackEvent('copy_lead', { order_id: id }); const ok = await copyFull(); const st = $('#tgState'); if (st) st.textContent = ok ? 'Полная заявка скопирована — вставьте её в чат вторым сообщением.' : 'Не удалось скопировать автоматически: откройте «Текст заявки» ниже и скопируйте вручную.'; };
   $('#restart').onclick = () => { S = clone(DEF); save(); step = 0; done.hidden = true; $('#wizard').hidden = false; renderStep(); renderAI(true); };
   if (opts && opts.openTelegram) toTelegram($('#sendTg'));
   window.__lastOrder = o;
@@ -1083,6 +1100,15 @@ $$('[data-slot]').forEach(function (el) {
     var v = document.createElement('video');
     v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
     v.preload = 'none'; v.setAttribute('aria-hidden', 'true'); if (m.poster) v.poster = m.poster; v.setAttribute('data-vsrc', src);
+    if (el.dataset.slot === 'aboutUs') {
+      v.controls = true;
+      v.removeAttribute('aria-hidden');
+      v.setAttribute('aria-label', m.alt);
+      if (reduce || !('IntersectionObserver' in window)) {
+        v.src = src;
+        v.removeAttribute('data-vsrc');
+      }
+    }
     el.appendChild(v); vids.push(v);
   } else {
     var im = document.createElement('img');
@@ -1274,27 +1300,12 @@ if (hero) {
     var keys = heroPacks(key); if (!keys.length) return;
     e.textContent = keys.map(function (k) { return pkLabel(k); }).filter(Boolean).join(' · ');
   });
-  function fitPlace() {
-    var pl = $('#hPlace'); if (!pl) return;
-    var box = pl.parentElement; if (!box) return;
-    pl.style.fontSize = '';
-    var max = box.clientWidth; if (!max) return;
-    var size = parseFloat(getComputedStyle(pl).fontSize) || 40;
-    var guard = 0;
-    while (pl.scrollWidth > max + 1 && size > 22 && guard < 60) {
-      size -= 1;
-      pl.style.fontSize = size + 'px';
-      guard++;
-    }
-  }
   var layers = $$('.nx-layer', hero), cards = $$('.nx-dcard', hero), cur = 0, timer = null;
   var go = function (i, user) {
     i = (i + D.length) % D.length; cur = i; var d = D[i];
     layers.forEach(function (l, k) { l.classList.toggle('on', k === i); });
     cards.forEach(function (c, k) { c.classList.toggle('on', k === i); c.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
     $('#hKick').textContent = d.kick;
-    var pl = $('#hPlace'); pl.style.fontSize = ''; pl.textContent = d.name; (pl.closest('.nx-place') || pl).classList.toggle('long', d.name.length > 6);
-    $('#hLead').textContent = d.lead;
     $('#hMeta').innerHTML = d.chips.map(function (c) {
       var cls = 'nx-chip' + (c.sun ? ' sun' : '');
       if (c.href === 'tg:ski') return '<a class="' + cls + '" data-tg="Здравствуйте! Интересует лыжный тур в Красную Поляну 3–10 января 2027. Подскажите, пожалуйста, стоимость." target="_blank" rel="noopener">' + esc(c.text) + '</a>';
@@ -1302,7 +1313,6 @@ if (hero) {
     }).join('');
     var rec = $('#hRecruit');
     if (rec) { rec.hidden = !d.recruit; rec.innerHTML = d.recruit ? '<a href="' + esc(d.recruitHref || '#mbc-ski') + '">' + esc(d.recruit) + '</a>' : ''; }
-    fitPlace();
     $('#hCount').innerHTML = '0' + (i + 1) + '<small> / 0' + D.length + '</small>';
     $('#hBar').style.transform = 'translateX(' + (i * 100) + '%)';
     var slot = layers[i] && $('.mslot', layers[i]), note = $('#hSlot');
@@ -1315,14 +1325,12 @@ if (hero) {
     c.addEventListener('click', function () { go(k, true); });
     c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(k, true); } });
   });
-  addEventListener('resize', fitPlace);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPlace);
   var pv = $('#hPrev'), nx = $('#hNext');
   if (pv) pv.addEventListener('click', function () { go(cur - 1, true); });
   if (nx) nx.addEventListener('click', function () { go(cur + 1, true); });
   var q = new URLSearchParams(location.search);
   go(parseInt(q.get('d') || '0', 10) || 0);
-  if (!reduce && !q.has('still')) timer = setInterval(function () { if (!document.hidden) go(cur + 1); }, 7500);
+  if (!reduce && q.has('autoplay')) timer = setInterval(function () { if (!document.hidden) go(cur + 1); }, 7500);
 }
 
 /* ---------- пакеты: где какой формат доступен ---------- */
