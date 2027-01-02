@@ -1047,6 +1047,10 @@ body.nav-open .topbar .logo,body.nav-open .topbar:not(.scrolled) .logo{color:#0c
       <a data-insta="instagramWife" target="_blank" rel="noopener">Ира @irina_noskova_design</a>
     </div>
     <div class="nx-fcol">
+      <h3 class="nx-fh">Архив туров</h3>
+      <a id="ski-archive" href="/tours/polyana/">Красная Поляна · 3–10 января 2027</a>
+    </div>
+    <div class="nx-fcol">
       <h3 class="nx-fh">Документы</h3>
       <a href="terms.html">Условия оказания услуг</a>
       <a href="privacy.html">Политика обработки персональных данных</a>
@@ -1216,7 +1220,7 @@ body.nav-open .topbar .logo,body.nav-open .topbar:not(.scrolled) .logo{color:#0c
 
 <script src="config.js?v=20261229"></script>
 <script src="programs.js?v=202612231255"></script>
-<script src="app.js?v=hosts-4"></script>
+<script src="app.js?v=archive-1"></script>
 <div id="mbcw-anchor" hidden></div>
 
 <style id="jan-plaque-css">
@@ -1279,18 +1283,6 @@ body.nav-open .topbar .logo,body.nav-open .topbar:not(.scrolled) .logo{color:#0c
    Программа Ханоя добавлена 23.12 из hanoi-ninhbinh-halong-program.html (без цены и названий отелей).
    Цен здесь не пишем.
    ===================================================================== */
-/* ===== ЛЕГКО МЕНЯЕМЫЕ ДАТЫ =====
-   Красная Поляна, январь 2027: подтверждена, едем. Никита подтвердил 22.12: даты точные, поездка подтверждена;
-   Даты 3–10 января 2027. Чтобы поменять их, измените только две строки ниже. */
-var POLYANA_JAN_START = "2027-01-03";
-var POLYANA_JAN_END   = "2027-01-10";
-function mbcLabel(a, b) {
-  var MG = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-  var x = a.split('-').map(Number), y = b.split('-').map(Number);
-  if (x[1] === y[1]) return x[2] + '–' + y[2] + ' ' + MG[x[1] - 1] + ' ' + x[0];
-  return x[2] + ' ' + MG[x[1] - 1] + ' – ' + y[2] + ' ' + MG[y[1] - 1] + ' ' + y[0];
-}
-
 window.HOME_TOURS = {
   forceMajeure: "Организатор оставляет за собой право менять отели на равноценные и корректировать программу в случае форс-мажора.",
   // Порядок туров в блоке «Активные туры»: первый тур — главный.
@@ -1336,24 +1328,6 @@ window.HOME_TOURS = {
     programNote: "Включено: перелёты, отели с завтраками, трансферы, гид, экскурсии по программе, 4 обеда и 3 ужина. Стоимость — пиши в директ."
   },
   {
-    id: "ski", title: "Красная Поляна", full: "Лыжный тур в Красную Поляну", kicker: "Россия · лыжный тур · 7 дней",
-    color: "#3f7fa6", status: "confirmed", badge: "Подтверждена · едем",
-    video: { loop: "", full: "videos/polyana-full.mp4", poster: "" }, cover: "images/cover-polyana.jpg",
-    departures: ["ski-2027-01"],
-    highlights: ["4 дня на «Розе Хутор», +2 часа тренировок с тренером каждое утро", "День фрирайда: обкатываем пухляк", "Отель в Эсто-Садке с завтраком и сушкой снаряги, вечером баня"],
-    who: "уверенно катающимся, компаниям и новичкам: им можно добавить тренировок с тренером",
-    cta: "Забронировать предварительно",
-    programReady: true,
-    program: [
-      { d: "День 1", t: "Прилёт", x: "Прилетаем в Сочи, встречаемся в аэропорту и едем в Эсто-Садок. Заселение в отель с завтраком и сушкой снаряги." },
-      { d: "Дни катания", t: "«Роза Хутор»", x: "Каждое утро +2 часа с тренером, чтобы прокачать технику, потом катание на «Розе Хутор»." },
-      { d: "День 5", t: "Фрирайд", x: "День фрирайда с гидом: обкатываем пухляк." },
-      { d: "Вечера", t: "Отдых после склона", x: "Баня, стендап Бебуришвили в RED ARENA, «Чё? Горы!», ужины в ресторанах Поляны." },
-      { d: "Последний день", t: "Выезд", x: "Спокойное утро и дорога в аэропорт." }
-    ],
-    programNote: "Перелёт и прокат снаряжения — отдельно."
-  },
-  {
     id: "ski-feb", title: "Поляна или Шерегеш", full: "Горнолыжка в феврале: Поляна или Шерегеш", kicker: "Горнолыжка · февраль 2027",
     color: "#6c63c9", status: "prereg", badge: "Предзапись", quiet: true,
     video: null, image: "images/card-sochi.webp", cover: "images/card-sochi.webp",
@@ -1372,7 +1346,6 @@ window.HOME_TOURS = {
     { id: "hn-2027-01", tourId: "hanoi", start: "2027-01-21", end: "2027-01-27", label: "21–27 января 2027", status: "recruiting", deadline: "2027-01-15", note: "набор до 15 января" },
     { id: "th-2027-01b", tourId: "thailand", start: "2027-01-27", end: "2027-02-01", label: "27 января – 1 февраля 2027", status: "prereg" },
     { id: "hn-2027-02", tourId: "hanoi", start: "2027-02-12", end: "2027-02-18", label: "12–18 февраля 2027", status: "prereg" },
-    { id: "ski-2027-01", tourId: "ski", start: POLYANA_JAN_START, end: POLYANA_JAN_END, label: mbcLabel(POLYANA_JAN_START, POLYANA_JAN_END), status: "confirmed" },
     // без конкретных чисел: в сетке дней не закрашивается, показывается строкой «Февраль, даты открытые»
     { id: "skifeb-2027-02", tourId: "ski-feb", undated: true, month: "2027-02", label: "Февраль, даты открытые", status: "prereg" }
   ],
@@ -2138,7 +2111,7 @@ window.HOME_TOURS = {
     var R = blocksRoot();
     if (key.indexOf('mbc:') === 0) return R ? R.querySelector(key.slice(4)) : null;
     if (key === 'mbc-thailand') return R ? R.querySelector('#tour-thailand') : null;
-    if (key === 'mbc-ski') return R ? R.querySelector('#tour-ski') : null;
+    if (key === 'mbc-ski') return document.getElementById('ski-archive');
     if (key === 'tour-calendar') return R ? R.querySelector('#tour-calendar') : null;
     return document.getElementById(key);
   }
